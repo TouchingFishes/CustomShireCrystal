@@ -20,7 +20,7 @@ TriteHexagon for ZinniaBattle, FRLGChampionBattle and FRLGEliteFourBattle theme.
 
 Eeveeee1999 for many Pokemon icons.
 
-DeoxysSage for Voltorb, Electrode, Gyarados, Dratini, Cleffa, Clefairy, Clefable, Charizard, Volcarona, Talonflame, Shedinja, Lileep, Cradily, Reuniclus, Duosion and Solosis sprites.
+DeoxysSage for Voltorb, Electrode, Gyarados, Dratini, Cleffa, Clefairy, Clefable, Charizard, Tangela, Volcarona, Talonflame, Shedinja, Lileep, Cradily, Reuniclus, Duosion and Solosis sprites.
 
 Bloodless, BlueEmerald, Rainbowdevs, Scarlax Nuuk and Brolunite for Absol, Anorith, Armaldo, Baltoy, Banette, Barboach, Chimecho, Claydol, Flygon.
 
