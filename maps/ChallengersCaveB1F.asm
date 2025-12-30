@@ -146,21 +146,6 @@ TrainerVeteranFJulie:
 	closetext
 	end
 
-;BurnedTower1FHiddenUltraBall:
-;	hiddenitem ULTRA_BALL, EVENT_BURNED_TOWER_1F_HIDDEN_ULTRA_BALL
-
-Challengerscaveb1fPotion:
-	itemball HP_UP
-
-Challengerscaveb1fFullHeal:
-	itemball HP_UP
-
-Challengerscaveb1fHyperPotion:
-	itemball HP_UP
-
-Challengerscaveb1fDireHit:
-	itemball HP_UP
-
 AceTrainerFNaomiSeenText:
     text "Challengers Cave"
     line "is where we prove"
@@ -351,7 +336,7 @@ ChallengersCaveB1F_MapEvents:
 
 	def_warp_events
 	warp_event  9, 25, DIGLETTS_CAVE, 7
-	warp_event 19, 26, ROUTE_46, 3
+	warp_event 19, 25, CHALLENGERS_CAVE_B2F, 1
 
 	def_coord_events
 
@@ -361,9 +346,9 @@ ChallengersCaveB1F_MapEvents:
 	def_object_events
 	object_event 12, 22, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChallengersCaveb1fRock, -1
 	object_event  6,  3, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChallengersCaveb1fRock, -1
-	object_event  2, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Challengerscaveb1fFullHeal, EVENT_DARK_CAVE_VIOLET_ENTRANCE_FULL_HEAL
+	object_event  2, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb1fFullHeal, EVENT_DARK_CAVE_VIOLET_ENTRANCE_FULL_HEAL
 	object_event 15,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb1fDragonClaw, EVENT_GOT_TM_DRAGON_CLAW
-	object_event 15, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Challengerscaveb1fDireHit, EVENT_DARK_CAVE_VIOLET_ENTRANCE_DIRE_HIT
+	object_event 15, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb1fDireHit, EVENT_DARK_CAVE_VIOLET_ENTRANCE_DIRE_HIT
 	object_event 21, 26, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerAceTrainerFNaomi, -1
 	object_event 23,  8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerAceTrainerFAlexa, -1
 	object_event 31, 16, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerAceTrainerMTerry, -1

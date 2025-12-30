@@ -268,7 +268,10 @@
 	const EVENT_DANA_GAVE_THUNDERSTONE
 	const EVENT_TULLY_GAVE_WATER_STONE
 	const EVENT_TIFFANY_GAVE_PINK_BOW
-; Unused: next 339 events
+	const EVENT_GOT_TM_SHEER_COLD
+	const EVENT_CHALLENGERS_CAVE_B2F_KINGS_ROCK
+	const EVENT_GOT_TM_METRONOME
+; Unused: next 336 events
 
 	const_next 600
 ; Kurt Apricorn events
@@ -1054,7 +1057,7 @@
 	const EVENT_BEAT_SAGE_GAKU
 	const EVENT_BEAT_SAGE_MASA
 	const EVENT_BEAT_SAGE_KOJI
-; Newly added trainers (84 unused events left)
+; Newly added trainers (83 unused events left)
 ; Bato	
 	const EVENT_BEAT_BATO
 ; Steven
@@ -1080,6 +1083,7 @@
 	const EVENT_BEAT_VETERAN_M_LEON
 	const EVENT_BEAT_VETERAN_M_RAYNOR
 	const EVENT_BEAT_VETERAN_M_MORIMOTO
+	const EVENT_BEAT_VETERAN_M_SHAUN
 ; Bug Maniac
 	const EVENT_BEAT_BUG_MANIAC_FRED
 	const EVENT_BEAT_BUG_MANIAC_ARTHUR

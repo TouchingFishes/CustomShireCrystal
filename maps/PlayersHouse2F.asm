@@ -270,7 +270,7 @@ PlayersHouse2F_MapEvents:
 
 	def_warp_events
 	warp_event  7,  0, PLAYERS_HOUSE_1F, 3
-	;warp_event  7,  0, CINNABAR_ISLAND, 1
+	;warp_event  7,  0, VIRIDIAN_FOREST, 1
 
 	def_coord_events
 

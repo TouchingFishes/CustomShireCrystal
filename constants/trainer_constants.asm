@@ -257,7 +257,7 @@ DEF KRIS EQU __trainer_class__
 	const GAVEN3
 	const BLAKE
 	const BRIAN
-	const ERICK ; unused
+	const ERICK
 	const ANDY ; unused
 	const TERRY ; unused
 	const SEAN
@@ -696,7 +696,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass MEDIUM ; 39
 	const MARTHA
 	const GRACE
-	const BETHANY ; unused
+	const BETHANY
 	const MARGRET ; unused
 	const ETHEL
 	const REBECCA

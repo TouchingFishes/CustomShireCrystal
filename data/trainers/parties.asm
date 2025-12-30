@@ -2542,12 +2542,18 @@ AceTrainerMGroup:
 	dw LAPRAS
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERM (5) unused
+	next_list_item ; ACE_TRAINERM (5)
 	db "MIKE@", TRAINERTYPE_NORMAL
-	db 42 ;37
-	dw VIBRAVA
-	db 42 ;new mon
-	dw GLIGAR
+	db 63 ;37
+	dw FLYGON
+	db 63 ;new mon
+	dw SMOKOMODO
+	db 63 ;new mon
+	dw PILOSWINE
+	db 63 ;new mon
+	dw SCYTHER
+	db 68 ;new mon
+	dw GLISCOR
 	db -1 ; end
 
 	next_list_item ; ACE_TRAINERM (6) 2 champion
@@ -2671,7 +2677,7 @@ AceTrainerMGroup:
 	dw EARTHQUAKE, POISON_STING, SLASH, SWIFT
 	db 42 ;35
 	dw YANMEGA
-	dw OMINOUS_WIND, RAZOR_WIND, DRAGONBREATH, SIGNAL_BEAM ;signal beam here is illegal
+	dw OMINOUS_WIND, RAZOR_WIND, DRAGONBREATH, POUNCE
 	db 45 ;35
 	dw URSARING
 	dw EARTHQUAKE, FAINT_ATTACK, MEGA_KICK, ROCK_TOMB
@@ -2680,14 +2686,18 @@ AceTrainerMGroup:
 	dw SURF, SYNTHESIS, LEECH_SEED, PROTECT
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERM (13)
+	next_list_item ; ACE_TRAINERM (13) challengers cave b2f
 	db "ERICK@", TRAINERTYPE_NORMAL
-	db 10
-	dw BULBASAUR
-	db 10
-	dw CHARMANDER
-	db 10
-	dw SQUIRTLE
+	db 63
+	dw TORKOAL
+	db 65
+	dw VAPOREON
+	db 63
+	dw VANILLUXE
+	db 63
+	dw SCYTHER
+	db 68
+	dw TYPHLOSION
 	db -1 ; end
 
 	next_list_item ; ACE_TRAINERM (14) unused
@@ -2700,12 +2710,12 @@ AceTrainerMGroup:
 	dw SQUIRTLE
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERM (15) challengers cave
+	next_list_item ; ACE_TRAINERM (15) challengers cave b1f
 	db "TERRY@", TRAINERTYPE_NORMAL
 	db 63
 	dw SUDOWOODO
 	db 63
-	dw YANMEGA
+	dw VENUSAUR
 	db 63
 	dw FLYGON
 	db 63
@@ -2761,7 +2771,7 @@ AceTrainerMGroup:
 	dw DRAGONAIR
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERM (21) challengers cave
+	next_list_item ; ACE_TRAINERM (21) challengers cave b1f
 	db "COLBY@", TRAINERTYPE_MOVES
 	db 62 ;27
 	dw KINGLER
@@ -3055,7 +3065,7 @@ AceTrainerFGroup:
 	dw GROWTH, SAND_ATTACK, WATERFALL, AURORA_BEAM
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERF (22) challengers cave
+	next_list_item ; ACE_TRAINERF (22) challengers cave b1f
 	db "NAOMI@", TRAINERTYPE_MOVES
 	db 68
 	dw NINETALES 
@@ -3074,10 +3084,10 @@ AceTrainerFGroup:
 	dw GROWTH, SAND_ATTACK, WATERFALL, AURORA_BEAM
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERF (23) challengers cave
+	next_list_item ; ACE_TRAINERF (23) challengers cave b1f
 	db "ALEXA@", TRAINERTYPE_MOVES
 	db 65
-	dw CLEFAIRY
+	dw CLEFABLE
 	dw LIGHT_SCREEN, REFLECT, THUNDERBOLT, ICE_BEAM
 	db 65
 	dw WIGGLYTUFF
@@ -3136,11 +3146,11 @@ BeautyGroup:
 	dw BUTTERFREE
 	db -1 ; end
 
-	next_list_item ; BEAUTY (6) challengers cave
+	next_list_item ; BEAUTY (6) challengers cave b2f
 	db "CAROLINE@", TRAINERTYPE_MOVES
 	db 68
-	dw GRANBULL
-	dw SOLARBEAM, SLUDGE_BOMB, SUNNY_DAY, SLAM
+	dw EXEGGUTOR
+	dw SOLARBEAM, SHADOW_BALL, SUNNY_DAY, PSYCHIC_M
 	db 69
 	dw VERTUGA
 	dw EGG_BOMB, SURF, POWER_WHIP, BITE
@@ -3342,7 +3352,7 @@ PokemaniacGroup:
 	dw NIDOQUEEN
 	db -1 ; end
 
-	next_list_item ; POKEMANIAC (16) challengers cave
+	next_list_item ; POKEMANIAC (16) challengers cave b1f
 	db "VINCE@", TRAINERTYPE_NORMAL
 	db 65
 	dw SLAKING
@@ -4847,12 +4857,12 @@ SuperNerdGroup:
 	dw SLOWKING
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (4) challengers cave
+	next_list_item ; SUPER_NERD (4) challengers cave b1f
 	db "JAY@", TRAINERTYPE_NORMAL
 	db 65
 	dw MAGNEZONE
 	db 65
-	dw REUNICLUS
+	dw DITTO
 	db 65
 	dw YANMEGA
 	db 65
@@ -5508,7 +5518,7 @@ HikerGroup:
 	dw KARATE_CHOP, VITAL_THROW, HEADBUTT, DIG
 	db -1 ; end
 
-	next_list_item ; HIKER (23) challengers cave
+	next_list_item ; HIKER (23) challengers cave b1f
 	db "DAWSON@", TRAINERTYPE_NORMAL
 	db 67
 	dw SMOKOMODO
@@ -5867,7 +5877,7 @@ JugglerGroup:
 	dw ELECTRODE
 	db -1 ; end
 
-	next_list_item ; JUGGLER (7) challengers cave
+	next_list_item ; JUGGLER (7) challengers cave b1f
 	db "NELSON@", TRAINERTYPE_NORMAL
 	db 63
 	dw FORRETRESS
@@ -5988,23 +5998,18 @@ BlackbeltGroup:
 	dw HARIYAMA
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (10) challengers cave 
-	db "DAI@", TRAINERTYPE_MOVES
+	next_list_item ; BLACKBELT_T (10) challengers cave b1f
+	db "DAI@", TRAINERTYPE_NORMAL
 	db 62
 	dw HARIYAMA
-	dw SWAGGER, DOUBLE_KICK, HI_JUMP_KICK, FORESIGHT
 	db 62
 	dw HARIYAMA
-	dw SWAGGER, DOUBLE_KICK, HI_JUMP_KICK, FORESIGHT
 	db 62
 	dw MEDICHAM
-	dw THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, MACH_PUNCH
 	db 62
 	dw PRIMEAPE
-	dw SWAGGER, DOUBLE_KICK, HI_JUMP_KICK, FORESIGHT
 	db 65
 	dw HITMONTOP
-	dw PURSUIT, QUICK_ATTACK, DIG, DETECT
 	db -1 ; end
 
 	end_list_items
@@ -6696,7 +6701,7 @@ CamperGroup:
 	dw SHUCKLE
 	db -1 ; end
 
-	next_list_item ; CAMPER (23) challengers cave
+	next_list_item ; CAMPER (23) challengers cave b2f
 	db "GEORGIE@", TRAINERTYPE_MOVES
 	db 63
 	dw SUNFLORA
@@ -6897,10 +6902,20 @@ MediumGroup:
 	dw SHUPPET
 	db -1 ; end
 
-	next_list_item ; MEDIUM (3)
+	next_list_item ; MEDIUM (3) challengers cave b2f
 	db "BETHANY@", TRAINERTYPE_NORMAL
-	db 25
+	db 67
+	dw CRENJOBO
+	db 65
+	dw ARBOK
+	db 65
 	dw HAUNTER
+	db 66
+	dw JYNX
+	db 67
+	dw MAROWAK
+	db 69
+	dw DUSCLOPS
 	db -1 ; end
 
 	next_list_item ; MEDIUM (4)
@@ -7736,7 +7751,7 @@ VeteranFGroup:
 	dw TOTODILE
 	db -1 ; end
 
-	next_list_item; VETERAN_F (4) challengers cave
+	next_list_item; VETERAN_F (4) challengers cave b1f
 	db "JULIE@", TRAINERTYPE_MOVES
 	db 64
 	dw RAPIDASH
@@ -7872,32 +7887,32 @@ VeteranMGroup:
 	dw DRAGON_PULSE, BLIZZARD, FIRE_BLAST, THUNDER
 	db -1 ; end
 
-	next_list_item; VETERAN_M (7) challengers cave
+	next_list_item; VETERAN_M (7) challengers cave b2f
 	db "SHAUN@", TRAINERTYPE_ITEM_MOVES
 	db 65
-	dw GYARADOS
+	dw STARMIE
 	dw MINT_BERRY
-	dw FAKE_OUT, BITE, OUTRAGE, DIZZY_PUNCH
+	dw SURF, PSYCHIC_M, THUNDERBOLT, ICE_BEAM
 	db 67
-	dw MAROWAK
+	dw RHYDON
 	dw MINT_BERRY
-	dw QUICK_ATTACK, BURNING_SAND, DOUBLE_KICK, FLAMETHROWER
+	dw EARTHQUAKE, ROCK_WRECKER, BRICK_BREAK, MEGAHORN
 	db 67
 	dw MASQUERAIN
 	dw MINT_BERRY
-	dw QUICK_ATTACK, HYDRO_PUMP, DOUBLE_KICK, BLIZZARD
+	dw SILVER_WIND, HYDRO_PUMP, AERIAL_ACE, BLIZZARD
 	db 67
 	dw PENDRAGON
 	dw MINT_BERRY
-	dw QUICK_ATTACK, THUNDER, DOUBLE_KICK, SHADOW_BALL
+	dw STEAMROLLER, POISON_TAIL, IRON_TAIL, DIG
 	db 65
 	dw HAXORUS
 	dw MINT_BERRY
-	dw SUPERPOWER, FLAMETHROWER, EARTHQUAKE, ROCK_SLIDE
+	dw DRAGON_CLAW, X_SCISSOR, EARTHQUAKE, ROCK_SLIDE
 	db 69
 	dw TORTERRA
-	dw MINT_BERRY
-	dw DRAGON_PULSE, BLIZZARD, FIRE_BLAST, THUNDER
+	dw LEFTOVERS
+	dw EARTHQUAKE, WOOD_HAMMER, CURSE, CRUNCH
 	db -1 ; end
 
 	end_list_items
@@ -8012,7 +8027,7 @@ DragonTamerGroup:
 	dw ALTARIA
 	db -1 ; end
 
-	next_list_item ; DRAGON_TAMER (5) challenger cave
+	next_list_item ; DRAGON_TAMER (5) challenger cave b2f
 	db "ZED@", TRAINERTYPE_NORMAL
 	db 67
 	dw CHARIZARD
@@ -8096,23 +8111,23 @@ RichBoyGroup:
 	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
 	db -1 ; end
 
-	next_list_item ; RICH_BOY (4)
+	next_list_item ; RICH_BOY (4) challengers cave b2f
 	db "DAMIAN@", TRAINERTYPE_MOVES
 	db 67
 	dw GRANBULL
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw DOUBLE_EDGE, CRUNCH, BRICK_BREAK, EARTHQUAKE
 	db 67
 	dw PURGISLUG
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw ANCIENTPOWER, SLUDGE_BOMB, HYPER_BEAM, PSYCHIC_M
 	db 67
-	dw BANETTE
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw MISDREAVUS
+	dw SHADOW_BALL, PSYCHIC_M, THUNDERBOLT, DESTINY_BOND
 	db 69
 	dw HOUNDOOM
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw FLAMETHROWER, CRUNCH, SHADOW_BALL, ROAR
 	db 69
 	dw GRIMMSNARL
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw HAMMER_ARM, NIGHT_SLASH, HYPER_BEAM, EARTHQUAKE
 	db -1 ; end
 
 ;	next_list_item ; RICH_BOY (5)
@@ -8520,16 +8535,15 @@ CollectorGroup:
 	db -1 ; end
 
 	next_list_item ; COLLECTOR (6)
-	db "MINTY@", TRAINERTYPE_MOVES
-	db 77
-	dw KINGDRA
-	dw DRAGON_PULSE, SURF, ICE_BEAM, TWISTER
-	db 77
-	dw VOLCARONA
-	dw FLAMETHROWER, SILVER_WIND, PSYCHIC_M, GIGA_DRAIN
-	db 79
-	dw MEGANIUM
-	dw MAGICAL_LEAF, GRASSWHISTLE, EARTHQUAKE, ANCIENTPOWER
+	db "MINTY@", TRAINERTYPE_NORMAL
+	db 67
+	dw MANTINE
+	db 67
+	dw GIRAFARIG
+	db 67
+	dw PRIMEAPE
+	db 69
+	dw GLISCOR
 	db -1 ; end
 
 	end_list_items
