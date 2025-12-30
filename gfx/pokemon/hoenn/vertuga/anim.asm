@@ -1,10 +1,9 @@
-	frame 1, 08
-	frame 2, 04
-	frame 0, 12
-	setrepeat 2
-	frame 3, 10
-	frame 0, 10
-	frame 4, 10
-	frame 0, 10
-	dorepeat 4
-	endanim
+frame 5, 7
+frame 6, 14
+frame 5, 7
+frame 4, 7
+frame 3, 7
+frame 1, 7
+frame 2, 21
+frame 1, 7
+endanim
