@@ -844,6 +844,8 @@ DEF KRIS EQU __trainer_class__
 	const BOBBY
 	const DWIGHT
 	const GABOR
+	const BERNIE
+	const FLINT
 
 	trainerclass MASTER ; 52
 	const YAMA1

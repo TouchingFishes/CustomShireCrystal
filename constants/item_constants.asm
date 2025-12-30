@@ -319,8 +319,8 @@ DEF TM01 EQU const_value
 	add_tm THUNDER_WAVE ; 0445 blackthorn city
 	add_tm RAZOR_WIND   ; 0446
 	add_tm CURSE        ; 0447 celadon mansion curse guy
-	add_tm DOUBLE_EDGE  ; 0448
-	add_tm DRAGON_CLAW  ; 0449
+	add_tm DOUBLE_EDGE  ; 0448 vermillion city
+	add_tm DRAGON_CLAW  ; 0449 challengers cave
 	add_tm OVERHEAT     ; 044A
 DEF NUM_TMS EQU __tmhm_value__ - 1
 

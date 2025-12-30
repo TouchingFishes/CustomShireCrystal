@@ -5,6 +5,7 @@
 	const VERMILIONCITY_SUPER_NERD
 	const VERMILIONCITY_BIG_SNORLAX
 	const VERMILIONCITY_POKEFAN_M
+	const VERMILIONCITY_FAT_GUY
 
 VermilionCity_MapScripts:
 	def_scene_scripts
@@ -96,6 +97,37 @@ VermilionGymBadgeGuy:
 	writetext VermilionCityBadgeGuyBattleEdgeText
 	waitbutton
 .Done:
+	closetext
+	end
+
+OlivineDoubleEdgeGuyScript:
+	faceplayer
+	opentext
+	writetext DoubleEdgeGuyIntroText
+	yesorno
+	iffalse .Refused
+
+	checkmoney YOUR_MONEY, 10000
+	ifequal HAVE_LESS, .NotEnoughMoney
+
+	writetext DoubleEdgeGuyAcceptText
+	promptbutton
+	takemoney YOUR_MONEY, 10000
+	playsound SFX_TRANSACTION
+	waitbutton
+	verbosegiveitem TM_DOUBLE_EDGE
+	closetext
+	end
+
+.Refused:
+	writetext DoubleEdgeGuyRefuseText
+	waitbutton
+	closetext
+	end
+
+.NotEnoughMoney:
+	writetext DoubleEdgeGuyPoorText
+	waitbutton
 	closetext
 	end
 
@@ -233,6 +265,67 @@ VermilionCityBadgeGuyBattleEdgeText:
 	cont "help you."
 	done
 
+DoubleEdgeGuyIntroText:
+	text "HEY."
+
+	para "You look like a"
+	line "trainer who"
+	cont "appreciates"
+	cont "POWER."
+
+	para "I am offering"
+	line "THE BEST MOVE"
+	cont "EVER."
+
+	para "It hurts the foe."
+	line "It hurts YOU."
+
+	para "That's how you"
+	line "KNOW it's good."
+
+	para "Only ¥10000."
+
+	para "A BARGAIN."
+	done
+
+DoubleEdgeGuyAcceptText:
+	text "YES."
+
+	para "A wise financial"
+	line "decision."
+
+	para "Money comes and"
+	line "goes."
+
+	para "DOUBLE-EDGE is"
+	line "FOREVER."
+	done
+
+DoubleEdgeGuyRefuseText:
+	text "Huh?"
+
+	para "You're saying no?"
+
+	para "That doesn't make"
+	line "sense."
+
+	para "It's the BEST"
+	line "MOVE EVER."
+	done
+
+DoubleEdgeGuyPoorText:
+	text "WAIT."
+
+	para "You don't have"
+	line "¥10000?"
+
+	para "Then you are not"
+	line "READY for the"
+	cont "BEST MOVE EVER."
+
+	para "Come back richer."
+	done
+
 VermilionCitySignText:
 	text "VERMILION CITY"
 
@@ -295,7 +388,8 @@ VermilionCity_MapEvents:
 	def_object_events
 	object_event 18,  9, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
 	object_event 23,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
-	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
+	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
 	object_event 14, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
 	object_event 34,  8, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
 	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1
+	object_event 27, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, OlivineDoubleEdgeGuyScript, -1
