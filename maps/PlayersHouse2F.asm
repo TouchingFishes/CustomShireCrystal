@@ -60,7 +60,7 @@ if DEF(_DEBUG)
 	; useful items
 	;giveitem RARE_CANDY, 99
 	;giveitem HP_UP, 99
-	;giveitem MAX_REPEL, 99
+	giveitem MAX_REPEL, 99
 	;giveitem TIMER_BALL, 99
 	;giveitem PREMIER_BALL, 99
 	;giveitem MASTER_BALL, 99
@@ -270,7 +270,7 @@ PlayersHouse2F_MapEvents:
 
 	def_warp_events
 	warp_event  7,  0, PLAYERS_HOUSE_1F, 3
-	;warp_event  7,  0, VIRIDIAN_FOREST, 1
+	;warp_event  7,  0, DIGLETTS_CAVE, 1
 
 	def_coord_events
 

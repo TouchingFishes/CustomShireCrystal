@@ -271,7 +271,8 @@
 	const EVENT_GOT_TM_SHEER_COLD
 	const EVENT_CHALLENGERS_CAVE_B2F_KINGS_ROCK
 	const EVENT_GOT_TM_METRONOME
-; Unused: next 336 events
+	const EVENT_GOT_HONEDGE_FROM_CHALLENGERS_CAVE
+; Unused: next 335 events
 
 	const_next 600
 ; Kurt Apricorn events
