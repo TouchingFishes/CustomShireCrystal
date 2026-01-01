@@ -64,6 +64,9 @@ MoveTutor:
 	cp MOVETUTOR_SOFTBOILED
 	ld hl, SOFTBOILED
 	jr z, .ok
+	cp MOVETUTOR_HEADBUTT
+	ld hl, HEADBUTT
+	jr z, .ok
 .ok
 	jmp GetMoveIDFromIndex
 

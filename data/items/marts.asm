@@ -135,7 +135,7 @@ MartGoldenrod5F2:
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
-	dw TM_HEADBUTT
+	dw TM_SWEET_SCENT
 
 MartGoldenrod5F3:
 	db 4 ; # items
@@ -149,7 +149,7 @@ MartGoldenrod5F4:
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
-	dw TM_HEADBUTT
+	dw TM_SWEET_SCENT
 	dw TM_ROCK_SMASH
 
 MartOlivine:

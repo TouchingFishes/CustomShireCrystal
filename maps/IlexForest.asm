@@ -371,17 +371,28 @@ IlexForestCharcoalMasterScript:
 IlexForestHeadbuttGuyScript:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_TM02_HEADBUTT
-	iftrue .AlreadyGotHeadbutt
 	writetext Text_HeadbuttIntro
-	promptbutton
-	verbosegiveitem TM_HEADBUTT
-	iffalse .BagFull
-	setevent EVENT_GOT_TM02_HEADBUTT
-.AlreadyGotHeadbutt:
+	yesorno
+	iffalse .Refused
+
+	setval MOVETUTOR_HEADBUTT
+	special MoveTutor
+	ifequal FALSE, .Taught
+
+	writetext Text_HeadbuttNope
+	waitbutton
+	closetext
+	end
+
+.Taught:
 	writetext Text_HeadbuttOutro
 	waitbutton
-.BagFull:
+	closetext
+	end
+
+.Refused:
+	writetext Text_HeadbuttRefused
+	waitbutton
 	closetext
 	end
 
@@ -824,13 +835,29 @@ Text_HeadbuttIntro:
 
 	para "It's fun. Here,"
 	line "you try it too!"
+
+	para "Are you ready?"
+	done
+
+Text_HeadbuttRefused:
+	text "You sure?"
+
+	para "You're really"
+	line "missing out."
+	done
+
+Text_HeadbuttNope:
+	text "That #MON can't"
+	line "learn HEADBUTT!"
 	done
 
 Text_HeadbuttOutro:
-	text "Rattle trees with"
-	line "HEADBUTT. Some-"
-	cont "times, sleeping"
-	cont "#MON fall out."
+	text "Now go on and"
+	line "rattle trees with"
+	cont "HEADBUTT." 
+	
+	para "Sometimes sleeping"
+	line "#MON fall out."
 	done
 
 Text_IlexForestLass:

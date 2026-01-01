@@ -269,8 +269,8 @@ PlayersHouse2F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  7,  0, PLAYERS_HOUSE_1F, 3
-	;warp_event  7,  0, DIGLETTS_CAVE, 1
+	;warp_event  7,  0, PLAYERS_HOUSE_1F, 3
+	warp_event  7,  0, ROUTE_34_ILEX_FOREST_GATE, 1
 
 	def_coord_events
 

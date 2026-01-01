@@ -248,7 +248,7 @@ DEF FIRST_TMHM_ITEM EQU const_value
 ; see data/moves/tmhm_moves.asm for moves
 DEF TM01 EQU const_value
 	add_tm DYNAMICPUNCH ; 0400 cianwoood gym 
-	add_tm HEADBUTT     ; 0401 ilex froest ~> maybe this should be a tutor move? -> Sweet Scent				
+	add_tm SWEET_SCENT  ; 0401 route 34 forest gate (swap with bullet_seed)			
 	add_tm WATER_PULSE  ; 0402
 	add_tm SUBSTITUTE   ; 0403
 	add_tm ROAR         ; 0404 route 32
@@ -258,7 +258,7 @@ DEF TM01 EQU const_value
 	add_tm BULLET_SEED  ; 0408 route 35 					
 	add_tm HIDDEN_POWER ; 0409 lake of rage + celadon mart		
 	add_tm SUNNY_DAY    ; 040A radio tower 3 + celadon mart		
-	add_tm TAUNT        ; 040B route 34 forest gate (swap with bullet_seed)
+	add_tm TAUNT        ; 040B 
 	add_tm HAIL         ; 040C dark cave black thorn entrance
 	add_tm BLIZZARD     ; 040D goldenrod game corner
 	add_tm HYPER_BEAM   ; 040E goldenrod game corner
@@ -367,6 +367,7 @@ DEF MT01 EQU const_value
 	add_mt FLAMETHROWER ; golrenrod tutor
 	add_mt ICE_BEAM     ; golrenrod tutor
 	add_mt THUNDERBOLT  ; golrenrod tutor
+	add_mt HEADBUTT     ; ilex forest
 DEF NUM_TUTORS = __tmhm_value__ - NUM_TMS - NUM_HMS - 1
 
 DEF NUM_TM_HM_TUTOR EQU NUM_TMS + NUM_HMS + NUM_TUTORS

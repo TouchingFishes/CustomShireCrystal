@@ -25,23 +25,23 @@ GoldenrodDeptStore5FCheckIfSundayCallback:
 GoldenrodDeptStore5FClerkScript:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_TM02_HEADBUTT
-	iftrue .headbutt
+	checkevent EVENT_GOT_TM_SWEET_SCENT
+	iftrue .sweetscent
 	checkevent EVENT_GOT_TM_ROCK_SMASH
 	iftrue .onlyrocksmash
 	sjump .neither
 
-.headbutt
+.sweetscent
 	checkevent EVENT_GOT_TM_ROCK_SMASH
 	iftrue .both
-	sjump .onlyheadbutt
+	sjump .onlysweetscent
 
 .neither
 	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_1
 	closetext
 	end
 
-.onlyheadbutt
+.onlysweetscent
 	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_2
 	closetext
 	end
