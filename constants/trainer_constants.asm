@@ -304,9 +304,9 @@ DEF KRIS EQU __trainer_class__
 	const RACHAEL ; unused
 	const ANGELICA ; unused
 	const KENDRA ; unused
-	const VERONICA ; unused
+	const VERONICA
 	const JULIA
-	const THERESA ; unused
+	const THERESA
 	const VALERIE
 	const OLIVIA
 
@@ -317,7 +317,7 @@ DEF KRIS EQU __trainer_class__
 	const SHANE
 	const BEN
 	const BRENT1
-	const RON ; unused
+	const RON
 	const ETHAN
 	const BRENT2
 	const BRENT3
@@ -548,6 +548,12 @@ DEF KRIS EQU __trainer_class__
 	const ANTHONY4
 	const ANTHONY5
 	const DAWSON
+	const BRICE
+	const CLARK
+	const LENNY
+	const MAURICE ; unused
+	const REGINALD ; unused
+	const NICHOLAS ; unused
 
 	trainerclass BIKER ; 2d
 	const BIKER_BENNY ; unused
@@ -660,7 +666,7 @@ DEF KRIS EQU __trainer_class__
 	const DEAN
 	const SID
 	const HARVEY
-	const DALE ; unused
+	const DALE
 	const TED
 	const TODD2
 	const TODD3
@@ -697,7 +703,7 @@ DEF KRIS EQU __trainer_class__
 	const MARTHA
 	const GRACE
 	const BETHANY
-	const MARGRET ; unused
+	const MARGRET
 	const ETHEL
 	const REBECCA
 	const DORIS

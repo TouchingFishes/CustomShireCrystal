@@ -1399,15 +1399,15 @@ ChampionGroup:
 BrockGroup:
 	next_list_item ; BROCK (1)
 	db "BROCK@", TRAINERTYPE_ITEM_MOVES
-	db 66
+	db 68
 	dw GOLEM
 	dw NO_ITEM
 	dw DEFENSE_CURL, ROCK_SLIDE, ROLLOUT, EARTHQUAKE
-	db 66
+	db 68
 	dw RHYDON
 	dw NO_ITEM
 	dw STOMP, ROCK_SLIDE, EARTHQUAKE, HORN_DRILL
-	db 66
+	db 68
 	dw STEELIX
 	dw NO_ITEM
 	dw CRUNCH, ROCK_SLIDE, EARTHQUAKE, IRON_TAIL
@@ -1419,7 +1419,7 @@ BrockGroup:
 	dw KABUTOPS
 	dw NO_ITEM
 	dw SLASH, SURF, ENDURE, GIGA_DRAIN
-	db 66
+	db 71
 	dw AERODACTYL
 	dw NO_ITEM
 	dw WING_ATTACK, BITE, EARTHQUAKE, ANCIENTPOWER
@@ -1745,11 +1745,9 @@ YoungsterGroup:
 	db 53 ;33
 	dw RATICATE
 	db 55 ;new mon
-	dw GOLDUCK
-	db 55 ;new mon
 	dw PRIMEAPE
-	db 57 ;33
-	dw MUK
+	db 57 ;new mon
+	dw ELECTRODE
 	db -1 ; end
 
 	next_list_item ; YOUNGSTER (11)
@@ -3195,10 +3193,10 @@ BeautyGroup:
 	dw SENTRET
 	db -1 ; end
 
-	next_list_item ; BEAUTY (12)
+	next_list_item ; BEAUTY (12) route 3
 	db "VERONICA@", TRAINERTYPE_NORMAL
-	db 15
-	dw SENTRET
+	db 64
+	dw NIDOQUEEN
 	db -1 ; end
 
 	next_list_item ; BEAUTY (13)
@@ -3211,10 +3209,18 @@ BeautyGroup:
 	dw PARASECT
 	db -1 ; end
 
-	next_list_item ; BEAUTY (14)
+	next_list_item ; BEAUTY (14) rock tunnel 1f
 	db "THERESA@", TRAINERTYPE_NORMAL
-	db 15
-	dw SENTRET
+	db 60
+	dw QUAGSIRE
+	db 63
+	dw GLISCOR
+	db 62
+	dw GOLEM
+	db 62
+	dw RHYDON
+	db 65
+	dw DONPHAN
 	db -1 ; end
 
 	next_list_item ; BEAUTY (15)
@@ -3276,10 +3282,16 @@ PokemaniacGroup:
 	dw SLAKOTH
 	db -1 ; end
 
-	next_list_item ; POKEMANIAC (7)
+	next_list_item ; POKEMANIAC (7) rock tunnel b1f
 	db "RON@", TRAINERTYPE_NORMAL
-	db 28 ;19
+	db 56 ;19
+	dw SLOWBRO
+	db 59 ;new mon
 	dw MAROWAK
+	db 56 ;new mon
+	dw SLOWBRO
+	db 61 ;new mon
+	dw CHARIZARD
 	db -1 ; end
 
 	next_list_item ; POKEMANIAC (8)
@@ -4967,66 +4979,66 @@ SuperNerdGroup:
 Rival2Group:
 	next_list_item ; RIVAL2 (1)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw AERIAL_ACE, NIGHT_SLASH, BRICK_BREAK, CUT
-	db 62 ;42
-	dw GOLBAT
+	db 67 ;42
+	dw CROBAT
 	dw LEECH_LIFE, BITE, CONFUSE_RAY, WING_ATTACK
-	db 61 ;41
+	db 66 ;41
 	dw AGGRON
 	dw IRON_TAIL, EARTHQUAKE, DRAGONBREATH, THUNDERBOLT
-	db 63 ;43
+	db 68 ;43
 	dw DUSCLOPS
 	dw WILL_O_WISP, ICE_BEAM, SHADOW_PUNCH, CONFUSE_RAY
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw THUNDERPUNCH, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw MEGANIUM
 	dw RAZOR_LEAF, POISONPOWDER, BODY_SLAM, LIGHT_SCREEN
 	db -1 ; end
 
 	next_list_item ; RIVAL2 (2)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw AERIAL_ACE, NIGHT_SLASH, BRICK_BREAK, CUT
-	db 62 ;42
-	dw GOLBAT
+	db 67 ;42
+	dw CROBAT
 	dw LEECH_LIFE, BITE, CONFUSE_RAY, WING_ATTACK
-	db 61 ;41
+	db 66 ;41
 	dw AGGRON
 	dw IRON_TAIL, EARTHQUAKE, DRAGONBREATH, THUNDERBOLT
-	db 63 ;43
+	db 68 ;43
 	dw DUSCLOPS
 	dw WILL_O_WISP, ICE_BEAM, SHADOW_PUNCH, CONFUSE_RAY
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw DISABLE, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw TYPHLOSION
 	dw SMOKESCREEN, QUICK_ATTACK, FLAME_WHEEL, SWIFT
 	db -1 ; end
 
 	next_list_item ; RIVAL2 (3)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw AERIAL_ACE, NIGHT_SLASH, BRICK_BREAK, CUT
-	db 62 ;42
-	dw GOLBAT
+	db 67 ;42
+	dw CROBAT
 	dw LEECH_LIFE, BITE, CONFUSE_RAY, WING_ATTACK
-	db 61 ;41
+	db 66 ;41
 	dw AGGRON
 	dw IRON_TAIL, EARTHQUAKE, DRAGONBREATH, THUNDERBOLT
-	db 63 ;43
+	db 68 ;43
 	dw DUSCLOPS
 	dw WILL_O_WISP, ICE_BEAM, SHADOW_PUNCH, CONFUSE_RAY
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw DISABLE, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw FERALIGATR
 	dw RAGE, WATER_GUN, SCARY_FACE, SLASH
 	db -1 ; end
@@ -5099,66 +5111,66 @@ Rival2Group:
 	
 	next_list_item ; RIVAL2 (7)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw AERIAL_ACE, NIGHT_SLASH, BRICK_BREAK, CUT
-	db 62 ;42
+	db 67 ;42
 	dw TALONFLAME
 	dw FLAMETHROWER, RAZOR_WIND, SWORDS_DANCE, QUICK_ATTACK
-	db 61 ;41
+	db 66 ;41
 	dw AGGRON
 	dw IRON_TAIL, EARTHQUAKE, DRAGONBREATH, THUNDERBOLT
-	db 63 ;43
+	db 68 ;43
 	dw DUSCLOPS
 	dw WILL_O_WISP, ICE_BEAM, SHADOW_PUNCH, CONFUSE_RAY
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw THUNDERPUNCH, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw VENUSAUR
 	dw SLUDGE_BOMB, RAZOR_LEAF, SWORDS_DANCE, EARTHQUAKE
 	db -1 ; end
 
 	next_list_item ; RIVAL2 (8)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw CUT, NIGHT_SLASH, BRICK_BREAK, ICE_PUNCH
-	db 62 ;42
+	db 67 ;42
 	dw LUXRAY
 	dw THUNDER, CRUNCH, CHARGE_BEAM, IRON_TAIL
-	db 61 ;41
+	db 66 ;41
 	dw URSARING
 	dw DOUBLE_EDGE, EARTHQUAKE, BRICK_BREAK, AERIAL_ACE
-	db 63 ;43
+	db 68 ;43
 	dw GENGAR
 	dw PSYCHIC_M, THUNDERBOLT, SHADOW_BALL, HYPNOSIS
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw DISABLE, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw CHARIZARD
 	dw WING_ATTACK, EARTHQUAKE, FIRE_BLAST, DRAGON_CLAW
 	db -1 ; end
 
 	next_list_item ; RIVAL2 (9)
 	db "?@", TRAINERTYPE_MOVES
-	db 61 ;41
-	dw SNEASEL
+	db 66 ;41
+	dw WEAVILE
 	dw AERIAL_ACE, NIGHT_SLASH, BRICK_BREAK, CUT
-	db 62 ;42
-	dw GOLBAT
+	db 67 ;42
+	dw CROBAT
 	dw POISON_FANG, BITE, CONFUSE_RAY, WING_ATTACK
-	db 61 ;41
+	db 66 ;41
 	dw MAGNEZONE
 	dw THUNDERBOLT, SUPERSONIC, MIRROR_SHOT, THUNDER_WAVE
-	db 63 ;43
+	db 68 ;43
 	dw DUSCLOPS
 	dw WILL_O_WISP, ICE_BEAM, SHADOW_PUNCH, CONFUSE_RAY
-	db 63 ;43
+	db 68 ;43
 	dw ALAKAZAM
 	dw DISABLE, RECOVER, FUTURE_SIGHT, PSYCHIC_M
-	db 65 ;45
+	db 70 ;45
 	dw BLASTOISE
 	dw ICE_BEAM, HYDRO_PUMP, BITE, SKULL_BASH
 	db -1 ; end
@@ -5532,6 +5544,64 @@ HikerGroup:
 	dw GEKOPON
 	db -1 ; end
 
+	next_list_item ; HIKER (24)
+	db "BRICE@", TRAINERTYPE_NORMAL
+	db 56
+	dw ONIX
+	db 56
+	dw ONIX
+	db 58
+	dw HARIYAMA
+	db -1 ; end
+
+	next_list_item ; HIKER (25)
+	db "CLARK@", TRAINERTYPE_NORMAL
+	db 57
+	dw GRAVELER
+	db 57
+	dw GRAVELER
+	db 59
+	dw MAGCARGO
+	db -1 ; end
+
+	next_list_item ; HIKER (26)
+	db "LENNY@", TRAINERTYPE_NORMAL
+	db 55
+	dw MACHOKE
+	;db 58
+	;dw FEAROW
+	db 55
+	dw MACHOKE
+	db 58
+	dw QUAGSIRE
+	db -1 ; end
+
+	next_list_item ; HIKER (27)
+	db "MAURICE@", TRAINERTYPE_NORMAL
+	db 23
+	dw GEODUDE
+	db 25
+	dw LUXIO
+	db -1 ; end
+
+	next_list_item ; HIKER (28) 
+	db "REGINALD@", TRAINERTYPE_NORMAL
+	db 11
+	dw GEODUDE
+	db 11
+	dw MACHOP
+	db -1 ; end
+
+	next_list_item ; HIKER (29)
+	db "NICHOLAS@", TRAINERTYPE_NORMAL
+	db 18 ;14
+	dw ARON
+	db 18 ;14
+	dw ARON
+	db 28 ;16
+	dw DUGTRIO
+	db -1 ; end
+
 	end_list_items
 
 BikerGroup:
@@ -5726,15 +5796,15 @@ BurglarGroup:
 	end_list_items
 
 FirebreatherGroup:
-	next_list_item ; FIREBREATHER (1)
+	next_list_item ; FIREBREATHER (1) route 3
 	db "OTIS@", TRAINERTYPE_NORMAL
-	db 59 ;29
-	dw MAGMAR
-	db 52 ;32
+	;db 59 ;29
+	;dw MAGMAR
+	db 56 ;32
 	dw WEEZING
-	db 52 ;new mon
+	db 56 ;new mon
 	dw WEEZING
-	db 52 ;new mon
+	db 56 ;new mon
 	dw WEEZING
 	db 59 ;29
 	dw MAGMAR
@@ -5756,16 +5826,14 @@ FirebreatherGroup:
 	dw KOFFING
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (4)
+	next_list_item ; FIREBREATHER (4) rock tunnel
 	db "BURT@", TRAINERTYPE_NORMAL
-	db 53 ;new mon
+	db 56 ;new mon
 	dw TORKOAL
 	db 53 ;32
 	dw WEEZING
 	db 53 ;new mon
 	dw WEEZING
-	db 56 ;32
-	dw SMOKOMODO
 	db -1 ; end
 
 	next_list_item ; FIREBREATHER (5)
@@ -6552,10 +6620,14 @@ CamperGroup:
 	dw GOLDUCK
 	db -1 ; end
 
-	next_list_item ; CAMPER (10)
+	next_list_item ; CAMPER (10) rock tunnel b1f
 	db "DALE@", TRAINERTYPE_NORMAL
-	db 15
-	dw NIDORINO
+	db 58
+	dw PIDGEOT
+	db 55
+	dw RATICATE
+	db 60
+	dw VICTREEBEL
 	db -1 ; end
 
 	next_list_item ; CAMPER (11)
@@ -6920,8 +6992,14 @@ MediumGroup:
 
 	next_list_item ; MEDIUM (4)
 	db "MARGRET@", TRAINERTYPE_NORMAL
-	db 25
-	dw MISDREAVUS
+	db 55
+	dw HAUNTER
+	db 55
+	dw GOLBAT
+	db 55
+	dw HAUNTER
+	db 60
+	dw PERSIAN
 	db -1 ; end
 
 	next_list_item ; MEDIUM (5)
@@ -8190,6 +8268,20 @@ EngineerGroup:
 	dw VOLTORB
 	db -1 ; end
 
+	next_list_item; ENGINEER (5)
+	db "BERNIE@", TRAINERTYPE_NORMAL
+	db 25 ;20
+	dw VOLTORB
+	db -1 ; end
+
+	next_list_item; ENGINEER (6)
+	db "FLINT@", TRAINERTYPE_NORMAL
+	db 55
+	dw TINKATUFF
+	db 55
+	dw TINKATUFF
+	db -1 ; end
+
 	end_list_items
 
 MasterGroup:
@@ -8463,14 +8555,10 @@ RuinManiacGroup:
 
 	next_list_item ; RUIN_MANIAC (4)
 	db "ANDRES@", TRAINERTYPE_NORMAL
-	db 55 
-	dw ONIX
-	db 55 
-	dw ONIX
-	db 59
-	dw ARMALDO
-	db 59
-	dw CRADILY
+	db 64
+	dw RELICANTH
+	db 64
+	dw RELICANTH
 	db -1 ; end
 
 	next_list_item ; RUIN_MANIAC (5)
@@ -8587,10 +8675,14 @@ PokerangerFGroup:
 
 	next_list_item ; POKERANGER_F (4)
 	db "NORA@", TRAINERTYPE_NORMAL
-	db 11
-	dw MANKEY
-	db 11 
-	dw MANKEY
+	db 62
+	dw GOLBAT
+	db 57
+	dw AIPOM
+	db 57
+	dw SANDSLASH
+	db 60
+	dw RAICHU
 	db -1 ; end
 
 	next_list_item ; POKERANGER_F (5)
@@ -8658,10 +8750,14 @@ PokerangerMGroup:
 
 	next_list_item ; POKERANGER_M (6)
 	db "ALAIN@", TRAINERTYPE_NORMAL
-	db 11
-	dw MANKEY
-	db 11 
-	dw MANKEY
+	db 61
+	dw LUXRAY
+	db 62 
+	dw VIGOROTH
+	db 63 
+	dw SMOKOMODO
+	db 64
+	dw SKARMORY
 	db -1 ; end
 
 	end_list_items

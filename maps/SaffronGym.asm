@@ -35,6 +35,7 @@ SaffronGymSabrinaScript:
 	setflag ENGINE_MARSHBADGE
 	writetext SabrinaMarshBadgeText
 	waitbutton
+	verbosegiveitem TM_CALM_MIND
 	closetext
 	end
 
@@ -69,6 +70,7 @@ SaffronGymSabrinaScript:
     opentext
     writetext SabrinaRematchAfterText
     waitbutton
+	verbosegiveitem TM_CALM_MIND
     closetext
     end
 
@@ -196,6 +198,18 @@ SabrinaMarshBadgeText:
 	para "your subliminal"
 	line "powers…"
 
+	para "I will also give"
+	line "you this…"
+
+	para "It is the CALM"
+	line "MIND TM, this move"
+
+	para "will strengthen"
+	line "its user's SP.ATK"
+	cont "and SP.DEF."
+
+	para "Use it Wisely."
+
 	para "Although I failed"
 	line "to accurately pre-"
 	cont "dict your power,"
@@ -254,6 +268,10 @@ SabrinaRematchAfterText:
     text "I know… you will"
 	line "challenge me again"
 	cont "sometime."
+
+	para "I can sense that"
+	line "this TM will help"
+	cont "you grow further."
 	done 
 
 MediumRebeccaSeenText:

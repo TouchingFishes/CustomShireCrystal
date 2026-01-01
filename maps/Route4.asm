@@ -42,6 +42,62 @@ TrainerPicnickerSharon:
 	closetext
 	end
 
+Route4BlackbeltMegaPunchScript:
+	faceplayer
+	opentext
+	writetext Route4MegaPunchIntroText
+	yesorno
+	iffalse .Refused
+
+	setval MOVETUTOR_MEGA_PUNCH
+	special MoveTutor
+	ifequal FALSE, .Taught
+
+	writetext Route4MegaPunchNopeText
+	waitbutton
+	closetext
+	end
+
+.Taught:
+	writetext Route4MegaPunchAfterText
+	waitbutton
+	closetext
+	end
+
+.Refused:
+	writetext Route4MegaPunchRefuseText
+	waitbutton
+	closetext
+	end
+
+Route4BlackbeltMegaKickScript:
+	faceplayer
+	opentext
+	writetext Route4MegaKickIntroText
+	yesorno
+	iffalse .Refused
+
+	setval MOVETUTOR_MEGA_KICK
+	special MoveTutor
+	ifequal FALSE, .Taught
+
+	writetext Route4MegaKickNopeText
+	waitbutton
+	closetext
+	end
+
+.Taught:
+	writetext Route4MegaKickAfterText
+	waitbutton
+	closetext
+	end
+
+.Refused:
+	writetext Route4MegaKickRefuseText
+	waitbutton
+	closetext
+	end
+
 MtMoonSquareSign:
 	jumptext MtMoonSquareSignText
 
@@ -111,6 +167,69 @@ PicnickerSharonAfterBattleText:
 	line "some more…"
 	done
 
+Route4MegaPunchIntroText:
+	text "I am a KARATE"
+	line "MASTER!"
+
+	para "I will teach your"
+	line "#MON a powerful"
+	cont "move!"
+
+	para "MEGA PUNCH!"
+
+	para "Want me to teach"
+	line "it?"
+	done
+
+Route4MegaPunchAfterText:
+	text "MEGA PUNCH is a"
+	line "straightforward"
+	cont "attack!"
+
+	para "Train hard!"
+	done
+
+Route4MegaPunchRefuseText:
+	text "Hah! Power fears"
+	line "the hesitant!"
+	done
+
+Route4MegaPunchNopeText:
+	text "That #MON lacks"
+	line "the discipline!"
+	done
+
+Route4MegaKickIntroText:
+	text "I am a KARATE"
+	line "MASTER!"
+
+	para "I will teach your"
+	line "#MON a deadly"
+	cont "move!"
+
+	para "MEGA KICK!"
+
+	para "Shall I teach it?"
+	done
+
+Route4MegaKickAfterText:
+	text "MEGA KICK is"
+	line "devastating!"
+
+	para "But it demands"
+	line "focus!"
+	done
+
+Route4MegaKickRefuseText:
+	text "A true fighter"
+	line "never hesitates!"
+	done
+
+Route4MegaKickNopeText:
+	text "That #MON can't"
+	line "handle the power!"
+	done
+
 MtMoonSquareSignText:
 	text "MT.MOON SQUARE"
 
@@ -131,7 +250,9 @@ Route4_MapEvents:
 	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenUltraBall
 
 	def_object_events
-	object_event 17,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
+	object_event 16,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
 	object_event  9,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerPicnickerHope, -1
-	object_event 21,  6, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerPicnickerSharon, -1
-	object_event 26,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route4HPUp, EVENT_ROUTE_4_HP_UP
+	object_event 27,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerPicnickerSharon, -1
+	object_event 43,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route4HPUp, EVENT_ROUTE_4_HP_UP
+	object_event 22,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route4BlackbeltMegaPunchScript, -1
+	object_event 19,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route4BlackbeltMegaKickScript, -1

@@ -248,9 +248,9 @@ DEF FIRST_TMHM_ITEM EQU const_value
 ; see data/moves/tmhm_moves.asm for moves
 DEF TM01 EQU const_value
 	add_tm DYNAMICPUNCH ; 0400 cianwoood gym 
-	add_tm HEADBUTT     ; 0401 ilex froest 				
-	add_tm WATER_PULSE  ; 0402 ???
-	add_tm SUBSTITUTE   ; 0403 ??? 						
+	add_tm HEADBUTT     ; 0401 ilex froest ~> maybe this should be a tutor move? -> Sweet Scent				
+	add_tm WATER_PULSE  ; 0402
+	add_tm SUBSTITUTE   ; 0403
 	add_tm ROAR         ; 0404 route 32
 	add_tm TOXIC        ; 0405 fuchsia gym
 	add_tm ZAP_CANNON   ; 0406 power plant 		
@@ -300,28 +300,28 @@ DEF TM01 EQU const_value
 	add_tm BRICK_BREAK  ; 0432 celadon mart
 	add_tm SKILL_SWAP   ; 0433
 	add_tm GRASS_KNOT   ; 0434
-	add_tm DIVE         ; 0435
-	add_tm CALM_MIND    ; 0436
+	add_tm DIVE         ; 0435 given by misty(?)
+	add_tm CALM_MIND    ; 0436 saffron gym
 	add_tm AVALANCHE    ; 0437
 	add_tm METRONOME    ; 0438
 	add_tm REFLECT      ; 0439
 	add_tm ENERGY_BALL  ; 043A
 	add_tm COUNTER      ; 043B
 	add_tm HEX          ; 043C
-	add_tm GYRO_BALL    ; 043D
+	add_tm GYRO_BALL    ; 043D route 3
 	add_tm LIGHT_SCREEN ; 043E
 	add_tm POUNCE       ; 043F
 	add_tm ROCK_SLIDE   ; 0440
 	add_tm FLAME_CHARGE ; 0441
 	add_tm BULK_UP      ; 0442
 	add_tm SEISMIC_TOSS ; 0443
-	add_tm SHEER_COLD   ; 0444
+	add_tm SHEER_COLD   ; 0444 challengers cave
 	add_tm THUNDER_WAVE ; 0445 blackthorn city
 	add_tm RAZOR_WIND   ; 0446
 	add_tm CURSE        ; 0447 celadon mansion curse guy
 	add_tm DOUBLE_EDGE  ; 0448 vermillion city
 	add_tm DRAGON_CLAW  ; 0449 challengers cave
-	add_tm OVERHEAT     ; 044A
+	add_tm OVERHEAT     ; 044A blaine
 DEF NUM_TMS EQU __tmhm_value__ - 1
 
 MACRO add_hm
@@ -357,16 +357,16 @@ MACRO add_mt
 ENDM
 
 DEF MT01 EQU const_value
-	add_mt FRENZY_PLANT
-	add_mt BLAST_BURN
-	add_mt HYDRO_CANNON
-	add_mt FOCUS_PUNCH
-	add_mt MEGA_PUNCH
-	add_mt MEGA_KICK
-	add_mt SOFTBOILED
-	add_mt FLAMETHROWER
-	add_mt ICE_BEAM
-	add_mt THUNDERBOLT
+	add_mt FRENZY_PLANT ; kiwame
+	add_mt BLAST_BURN   ; kiwame
+	add_mt HYDRO_CANNON ; kiwame
+	add_mt FOCUS_PUNCH  ;
+	add_mt MEGA_PUNCH   ; route 4
+	add_mt MEGA_KICK    ; route 4
+	add_mt SOFTBOILED   ; celadon city
+	add_mt FLAMETHROWER ; golrenrod tutor
+	add_mt ICE_BEAM     ; golrenrod tutor
+	add_mt THUNDERBOLT  ; golrenrod tutor
 DEF NUM_TUTORS = __tmhm_value__ - NUM_TMS - NUM_HMS - 1
 
 DEF NUM_TM_HM_TUTOR EQU NUM_TMS + NUM_HMS + NUM_TUTORS

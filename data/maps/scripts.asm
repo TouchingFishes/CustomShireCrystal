@@ -487,6 +487,9 @@ INCLUDE "maps/CherrygroveBay.asm"
 INCLUDE "maps/SeafoamGym.asm"
 INCLUDE "maps/ChallengersCaveB1F.asm"
 INCLUDE "maps/ChallengersCaveB2F.asm"
+
+SECTION "Map Scripts 26", ROMX
+INCLUDE "maps/MountMoonPokecenter1F.asm"
 INCLUDE "maps/ViridianForest.asm"
 
 ENDSECTION

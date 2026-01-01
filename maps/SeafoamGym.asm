@@ -34,6 +34,7 @@ SeafoamGymBlaineScript:
 	setflag ENGINE_VOLCANOBADGE
 	writetext BlaineAfterBattleText
 	waitbutton
+	verbosegiveitem TM_OVERHEAT
 	closetext
 	end
 
@@ -67,7 +68,8 @@ SeafoamGymBlaineScript:
     reloadmapafterbattle
     opentext
     writetext BlaineRematchAfterText
-    waitbutton
+	waitbutton
+	verbosegiveitem TM_OVERHEAT
     closetext
     end
 
@@ -136,6 +138,28 @@ BlaineAfterBattleText:
 	para "going to win the"
 	line "next time."
 
+	para "Your spirit burned"
+	line "hotter than my"
+	cont "flames!"
+
+	para "Take that TM."
+
+	para "OVERHEAT is the"
+	line "ultimate blast of"
+	cont "fire power."
+
+	para "It scorches"
+	line "everything at"
+	cont "once…"
+
+	para "But such heat can't"
+	line "be sustained."
+
+	para "After using it,"
+	line "even the strongest"
+	cont "#MON lose some"
+	cont "of their SP.ATK!"
+
 	para "When I rebuild my"
 	line "CINNABAR GYM,"
 
@@ -185,6 +209,10 @@ BlaineRematchAfterText:
     text "Excellent! Come"
 	line "challenge me"
 	cont "again!"
+
+	para "Take another TM,"
+	line "it will keep your"
+	cont "#MON fired up."
 	done 
 
 SeafoamGymGuideWinText:
