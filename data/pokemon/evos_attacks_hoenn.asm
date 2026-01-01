@@ -291,6 +291,7 @@ EmpoleonEvosAttacks:
 	dbw 20, BUBBLEBEAM
 	dbw 25, SWAGGER
 	dbw 31, MIRROR_SHOT
+	dbw 36, FLASH_CANNON
 	dbw 39, DIVE
 	dbw 46, MIST
 	dbw 52, DRILL_PECK
