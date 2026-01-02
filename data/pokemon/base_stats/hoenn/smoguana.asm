@@ -1,11 +1,11 @@
 	db 0 ; species ID placeholder
 
 	db  63,  81,  48,  57,  68,  53
-	evs  0,   0,   0,   0,   1,   0
+	evs  0,   1,   0,   0,   0,   0
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, GROUND ; type
-	db 255 ; catch rate
+	db 180 ; catch rate
 	db 88 ; base exp
 	dw NO_ITEM, NO_ITEM ; items
 	db GENDER_F50 ; gender ratio

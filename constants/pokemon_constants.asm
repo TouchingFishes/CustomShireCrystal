@@ -298,13 +298,13 @@ DEF HOENN_POKEMON EQU const_value
 	const MAGMORTAR  ; 112
 	const VOLTREL    ; 113
 	const VOLTREAN   ; 114
-	const SOLOSIS	 ; 115 DARUMAKA
-	const DUOSION    ; 116 DARMANITAN
-	const REUNICLUS  ; 117 LICKILICKY
+	const SOLOSIS	 ; 115
+	const DUOSION    ; 116
+	const REUNICLUS  ; 117
 	const SURSKIT    ; 118
 	const MASQUERAIN ; 119
-	const IRON_PENGU ; 11a
-	const IRON_THORN ; 11b
+	const IRON_PENGU ; 11a DARUMAKA / LUNATONE
+	const IRON_THORN ; 11b DARMANITAN / SOLROCK
 	const SLAKOTH    ; 11c 
 	const VIGOROTH   ; 11d
 	const SLAKING    ; 11e
@@ -322,7 +322,7 @@ DEF HOENN_POKEMON EQU const_value
 	const TALONFLAME ; 12a
 	const SKITTY     ; 12b
 	const DELCATTY   ; 12c
-	const TROPIUS    ; 12b
+	const TROPIUS    ; 12b LICKILICKY
 	const TANGROWTH  ; 12c
 	const ARON       ; 12d
 	const LAIRON     ; 12e
@@ -333,20 +333,20 @@ DEF HOENN_POKEMON EQU const_value
 	const LUXIO      ; 133
 	const LUXRAY     ; 134
 	const GEKOPON    ; 135
-	const TYNAMO     ; 136 TOTEMORN
-	const EELEKTRIK  ; 137 LUNATONE
-	const EELEKTROSS ; 138 SOLROCK
+	const TYNAMO     ; 136 FLABEBE
+	const EELEKTRIK  ; 137 FLOETTE
+	const EELEKTROSS ; 138 FLORGES
 	const CORSOREEF  ; 139
 	const DUNDRAG    ; 13a
 	const CARVANHA   ; 13b
 	const SHARPEDO   ; 13c
-	const BARBOACH   ; 13d
-	const WHISCASH   ; 13e
+	const BARBOACH   ; 13d CLAUNCHER
+	const WHISCASH   ; 13e CLAWITZER
 	const BRONZOR	 ; 13f
 	const BRONZONG   ; 140
 	const SMOGUANA   ; 141
 	const SMOKOMODO  ; 142
-	const TORKOAL    ; 143
+	const TORKOAL    ; 143 TOTEMORN
 	const VANILLITE  ; 144
 	const VANILLISH  ; 145
 	const VANILLUXE  ; 146
@@ -373,9 +373,9 @@ DEF HOENN_POKEMON EQU const_value
 	const FEEBAS     ; 15b
 	const MILOTIC    ; 15c
 	const CASTFORM   ; 15d
-	const LITWICK    ; 15e HONEDGE
-	const LAMPENT    ; 15f DOUBLADE
-	const CHANDELURE ; 160 AEGISLASH
+	const LITWICK    ; 15e HONEDGE / FLABEBE
+	const LAMPENT    ; 15f DOUBLADE / FLOETTE
+	const CHANDELURE ; 160 AEGISLASH / FLORGES
 	const DUSKULL    ; 161
 	const DUSCLOPS   ; 162
 	const DECIBELLE  ; 163 
@@ -403,11 +403,11 @@ DEF HOENN_POKEMON EQU const_value
 	const METAGROSS  ; 179
 	const LATIAS     ; 17a
 	const LATIOS     ; 17b
-	const KYOGRE     ; 17c hoopa
-	const GROUDON    ; 17d meloetta
-	const RAYQUAZA   ; 18e marshadow
+	const KYOGRE     ; 17c DARKRAI
+	const GROUDON    ; 17d VOLCANION / CRESSELIA
+	const RAYQUAZA   ; 18e RAMNAROK
 	const JIRACHI    ; 18f
-	const DEOXYS     ; 182 darkrai
+	const DEOXYS     ; 182 HOOPA
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3
