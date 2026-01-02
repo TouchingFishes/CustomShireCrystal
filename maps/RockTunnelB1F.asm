@@ -64,6 +64,12 @@ TrainerHikerLenny:
 	closetext
 	end
 
+RockTunnelB1FHiddenMaxPotion:
+	hiddenitem MAX_POTION, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
+
+RockTunnelB1FHiddenTMEarthquake:
+	hiddenitem TM_EARTHQUAKE, EVENT_ROCK_TUNNEL_B1F_HIDDEN_TM_EARTHQUAKE
+
 PokerangerFNoraSeenText:
 	text "I keep watch so"
 	line "no one gets lost."
@@ -150,9 +156,6 @@ HikerLennyAfterBattleText:
 	cont "granted again."
 	done
 
-RockTunnelB1FHiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
-
 RockTunnelB1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -168,6 +171,7 @@ RockTunnelB1F_MapEvents:
 
 	def_bg_events
 	bg_event  4, 14, BGEVENT_ITEM, RockTunnelB1FHiddenMaxPotion
+	bg_event 32, 30, BGEVENT_ITEM, RockTunnelB1FHiddenTMEarthquake
 
 	def_object_events
 	object_event  7, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FIron, EVENT_ROCK_TUNNEL_B1F_IRON

@@ -61,6 +61,12 @@ TrainerMediumMargret:
 	closetext
 	end
 
+RockTunnel1FHiddenXAccuracy:
+	hiddenitem X_ACCURACY, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
+
+RockTunnel1FHiddenXDefend:
+	hiddenitem X_DEFEND, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
+
 BeautyTheresaSeenText:
 	text "Rock TUNNEL…"
 	line "A fitting place."
@@ -165,12 +171,6 @@ MediumMargretAfterBattleText:
 	line "whispers to those"
 	cont "who listen."
 	done
-
-RockTunnel1FHiddenXAccuracy:
-	hiddenitem X_ACCURACY, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
-
-RockTunnel1FHiddenXDefend:
-	hiddenitem X_DEFEND, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
 
 RockTunnel1F_MapEvents:
 	db 0, 0 ; filler

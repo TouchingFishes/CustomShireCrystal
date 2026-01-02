@@ -104,8 +104,11 @@ MtMoonSquareSign:
 Route4HPUp:
 	itemball HP_UP
 
-Route4HiddenUltraBall:
-	hiddenitem ULTRA_BALL, EVENT_ROUTE_4_HIDDEN_ULTRA_BALL
+Route4HiddenWaterStone:
+	hiddenitem WATER_STONE, EVENT_ROUTE_4_HIDDEN_WATER_STONE
+
+Route4HiddenTMWaterPulse:
+	hiddenitem TM_WATER_PULSE, EVENT_ROUTE_4_HIDDEN_TM_WATER_PULSE
 
 BirdKeeperHankSeenText:
 	text "I'm raising my"
@@ -247,7 +250,8 @@ Route4_MapEvents:
 
 	def_bg_events
 	bg_event  3,  7, BGEVENT_READ, MtMoonSquareSign
-	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenUltraBall
+	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenWaterStone
+	bg_event 31, 14, BGEVENT_ITEM, Route4HiddenTMWaterPulse
 
 	def_object_events
 	object_event 16,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
