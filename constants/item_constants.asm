@@ -300,7 +300,7 @@ DEF TM01 EQU const_value
 	add_tm BRICK_BREAK  ; 0432 celadon mart
 	add_tm SKILL_SWAP   ; 0433
 	add_tm GRASS_KNOT   ; 0434
-	add_tm DIVE         ; 0435 given by misty(?)
+	add_tm DIVE         ; 0435 cerluean gym
 	add_tm CALM_MIND    ; 0436 saffron gym
 	add_tm AVALANCHE    ; 0437
 	add_tm METRONOME    ; 0438

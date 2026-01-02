@@ -82,6 +82,7 @@ CeruleanGymMistyScript:
 	if_greater_than 15, .OfferRematch
 	writetext MistyFightDoneText
 	waitbutton
+	verbosegiveitem TM_DIVE
 	closetext
 	end
 	
@@ -108,6 +109,7 @@ CeruleanGymMistyScript:
     opentext
     writetext MistyRematchAfterText
     waitbutton
+	verbosegiveitem TM_DIVE
     closetext
     end
 
@@ -299,16 +301,34 @@ ReceivedCascadeBadgeText:
 	done
 
 MistyFightDoneText:
-	text "MISTY: Are there"
-	line "many strong train-"
-	cont "ers in JOHTO? Like"
-	cont "you, I mean."
+	text "MISTY: There are"
+	line "strong trainers"
+	cont "in JOHTO, right?"
 
-	para "I'm going to"
-	line "travel one day, so"
+	para "You're proof of"
+	line "that."
 
-	para "I can battle some"
-	line "skilled trainers."
+	para "Battling you got"
+	line "me fired up again."
+
+	para "Take that TM."
+
+	para "DIVE lets #MON"
+	line "slip beneath the"
+	cont "surface."
+
+	para "They vanish for a"
+	line "moment…"
+
+	para "Then strike when"
+	line "the foe can't see"
+	cont "it coming."
+
+	para "Water's like that."
+
+	para "Calm on top."
+
+	para "Dangerous below."
 	done
 
 MistyRematchText:
@@ -340,11 +360,22 @@ MistyRematchLossText:
 	done 
 	
 MistyRematchAfterText:
-    text "You are really"
-	line "strong."
+    text "MISTY: You are"
+	line "really strong."
 	
 	para "But I'll beat"
 	line "you next time!"
+
+	para "You should take"
+	line "this TM again."
+
+	para "It will help you."
+
+	para "I have to travel"
+	line "to JOHTO one day,"
+
+	para "so I can battle"
+	line "skilled trainers!"
 	done 
 
 SwimmerfDianaSeenText:
