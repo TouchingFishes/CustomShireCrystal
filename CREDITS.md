@@ -26,6 +26,10 @@ Bloodless, BlueEmerald, Rainbowdevs, Scarlax Nuuk and Brolunite for Absol, Anori
 
 BlueEmerald, Rainbowdevs and Rosie for Milotic.
 
+JaceDeane for Honedge.
+
+Bummer for Doublade and Aegislash.
+
 French Orange for all Forest and Snow related tiles.
 
 Luna for her great Temple tiles.
