@@ -30,13 +30,13 @@ TrainerPokefanmRobert:
 	closetext
 	end
 
-TrainerHexManiacTasha:
-	trainer HEX_MANIAC, TASHA, EVENT_BEAT_HEX_MANIAC_TASHA, HexManiacTashaSeenText, HexManiacTashaBeatenText, 0, .Script
+TrainerHexManiacPeggy:
+	trainer HEX_MANIAC, PEGGY, EVENT_BEAT_HEX_MANIAC_PEGGY, HexManiacPeggySeenText, HexManiacPeggyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext HexManiacTashaAfterBattleText
+	writetext HexManiacPeggyAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -78,21 +78,32 @@ PokefanmRobertAfterBattleText:
 	line "this…"
 	done
 
-HexManiacTashaSeenText:
-	text "Get ready for the"
-	line "witching hour!"
+HexManiacPeggySeenText:
+	text "…Do you feel it?"
+
+	para "The air grows"
+	line "heavy near"
+	cont "LAVENDER."
+
+	para "Spirits linger."
+	line "So do I."
 	done
 
-HexManiacTashaBeatenText:
-	text "I'm bedazzled…"
+HexManiacPeggyBeatenText:
+	text "Ah…"
+	line "They've gone"
+	cont "silent…"
 	done
 
-HexManiacTashaAfterBattleText:
-	text "You should try out"
-	line "doing a séance."
-	
-	para "It'd open your"
-	line "eyes."
+HexManiacPeggyAfterBattleText:
+	text "I stay close to"
+	line "LAVENDER TOWN."
+
+	para "It's a place where"
+	line "voices fade…"
+
+	para "But memories"
+	line "never do."
 	done
 
 Route10SignText:
@@ -106,14 +117,15 @@ Route10South_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  6,  1, ROCK_TUNNEL_1F, 2
+	warp_event  6,  3, ROCK_TUNNEL_1F, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  3, BGEVENT_READ, Route10Sign
+	bg_event  5,  5, BGEVENT_READ, Route10Sign
 
 	def_object_events
-	object_event 17,  3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerHikerJim, -1
-	object_event  4, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmRobert, -1
-	object_event 17, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 1, TrainerHexManiacTasha, -1
+	object_event 17,  8, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerHikerJim, -1
+	object_event  6, 18, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmRobert, -1
+	object_event  2, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 1, TrainerHexManiacPeggy, -1
+	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1

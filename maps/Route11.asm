@@ -147,6 +147,8 @@ Route11_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
+	warp_event 33,  8, ROUTE_11_ROUTE_12_GATE, 1
+	warp_event 33,  9, ROUTE_11_ROUTE_12_GATE, 2
 
 	def_coord_events
 

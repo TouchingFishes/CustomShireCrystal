@@ -3,6 +3,7 @@
 	const LAVENDERTOWN_HEX_MANIAC
 	const LAVENDERTOWN_GRAMPS
 	const LAVENDERTOWN_YOUNGSTER
+	const LAVENDERTOWN_GENTLEMAN
 
 LavenderTown_MapScripts:
 	def_scene_scripts
@@ -25,6 +26,42 @@ LavenderTownGrampsScript:
 
 LavenderTownYoungsterScript:
 	jumptextfaceplayer LavenderTownYoungsterText
+
+LavenderTownHexScholarScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_HEX_MANIAC_LUNA
+	iffalse .NotReady
+	checkevent EVENT_GOT_TM_HEX
+	iftrue .AlreadyGotIt
+
+	writetext HexScholarReadyText
+	verbosegiveitem TM_HEX
+	iffalse .BagFull
+	setevent EVENT_GOT_TM_HEX
+
+	writetext HexScholarAfterGiveText
+	waitbutton
+	closetext
+	end
+
+.NotReady:
+	writetext HexScholarNotReadyText
+	waitbutton
+	closetext
+	end
+
+.AlreadyGotIt:
+	writetext HexScholarRepeatText
+	waitbutton
+	closetext
+	end
+
+.BagFull:
+	writetext HexScholarBagFullText
+	waitbutton
+	closetext
+	end
 
 LavenderTownSign:
 	jumptext LavenderTownSignText
@@ -53,8 +90,24 @@ LavenderTownPokefanMText:
 	done
 
 LavenderTownHexManiacText:
-	text "KANTO has many"
-	line "good radio shows."
+	text "They tore down"
+	line "#MON TOWER and"
+
+	para "built the RADIO"
+	line "TOWER to boost"
+	cont "the signal around"
+	cont "LAVENDER TOWN."
+
+	para "Not everyone was"
+	line "happy about it."
+
+	para "Some folks started"
+	line "dressing like"
+	cont "witches…"
+
+	para "A quiet way to"
+	line "remember what was"
+	cont "lost."
 	done
 
 LavenderTownGrampsText:
@@ -74,6 +127,68 @@ LavenderTownYoungsterText:
 	para "Every trainer has"
 	line "to know that!"
 	done
+
+HexScholarNotReadyText:
+	text "…You feel it,"
+	line "don't you?"
+
+	para "Something disturbs"
+	line "ROUTE 8 at night."
+
+	para "Come back after"
+	line "you've witnessed"
+	cont "it."
+	done
+
+HexScholarReadyText:
+	text "So."
+
+	para "You stopped their"
+	line "pointless séance…"
+
+	para "That is great!"
+
+	para "Then this belongs"
+	line "with you."
+	done
+
+HexScholarAfterGiveText:
+	text "TM HEX grows"
+	line "stronger when the"
+	cont "target is already"
+	cont "suffering."
+
+	para "Poison."
+
+	para "Burn."
+
+	para "Sleep."
+
+	para "Pain calls to"
+	line "pain."
+	done
+
+HexScholarRepeatText:
+	text "HEX is very use-"
+	line "ful. It helped me"
+	cont "win many battles,"
+
+	para "when I was still"
+	line "young and traveled"
+	cont "around the world."
+	done
+
+HexScholarBagFullText:
+	text "Your bag is too"
+	line "heavy."
+
+	para "Make space."
+
+	para "Some things don't"
+	line "like being kept"
+	cont "waiting."
+	done
+
 
 LavenderTownSignText:
 	text "LAVENDER TOWN"
@@ -129,4 +244,5 @@ LavenderTown_MapEvents:
 	object_event 12,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavenderTownPokefanMScript, -1
 	object_event  2, 15, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LavenderTownHexManiacScript, -1
 	object_event 14, 12, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownGrampsScript, -1
-	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
+	object_event  7, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
+	object_event  6,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, LavenderTownHexScholarScript, -1

@@ -4,8 +4,10 @@
 	const ROUTE8_BIKER3
 	const ROUTE8_SUPER_NERD1
 	const ROUTE8_SUPER_NERD2
+	const ROUTE8_HEX_MANIAC1
+	const ROUTE8_HEX_MANIAC2
+	const ROUTE8_HEX_MANIAC3
 	const ROUTE8_FRUIT_TREE
-	const ROUTE8_HEX_MANIAC
 
 Route8_MapScripts:
 	def_scene_scripts
@@ -67,13 +69,35 @@ TrainerSupernerdTom:
 	closetext
 	end
 
-TrainerHexManiacPeggy:
-	trainer HEX_MANIAC, PEGGY, EVENT_BEAT_HEX_MANIAC_PEGGY, HexManiacPeggySeenText, HexManiacPeggyBeatenText, 0, .Script
+TrainerHexManiacLeah:
+	trainer HEX_MANIAC, LEAH, EVENT_BEAT_HEX_MANIAC_LEAH, HexManiacLeahSeenText, HexManiacLeahBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext HexManiacPeggyAfterBattleText
+	writetext HexManiacLeahAfterText
+	waitbutton
+	closetext
+	end
+
+TrainerHexManiacTammy:
+	trainer HEX_MANIAC, TAMMY, EVENT_BEAT_HEX_MANIAC_TAMMY, HexManiacTammySeenText, HexManiacTammyBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext HexManiacTammyAfterText
+	waitbutton
+	closetext
+	end
+
+TrainerHexManiacLuna:
+	trainer HEX_MANIAC, LUNA, EVENT_BEAT_HEX_MANIAC_LUNA, HexManiacLunaSeenText, HexManiacLunaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext HexManiacLunaAfterText
 	waitbutton
 	closetext
 	end
@@ -83,6 +107,9 @@ Route8LockedDoor:
 
 Route8UndergroundPathSign:
 	jumptext Route8UndergroundPathSignText
+
+Route8Sign:
+	jumptext Route8SignText
 
 Route8FruitTree:
 	fruittree FRUITTREE_ROUTE_8
@@ -171,34 +198,89 @@ SupernerdTomAfterBattleText:
 	cont "battles."
 	done
 
-HexManiacPeggySeenText:
-	text "…Do you feel it?"
+HexManiacLeahSeenText:
+	text "You aren't part"
+	line "of the circle."
 
-	para "The air grows"
-	line "heavy near"
-	cont "LAVENDER."
-
-	para "Spirits linger."
-	line "So do I."
+	para "That won't do."
 	done
 
-HexManiacPeggyBeatenText:
-	text "Ah…"
-	line "They've gone"
-	cont "silent…"
+HexManiacLeahBeatenText:
+	text "The spirits didn't"
+	line "warn me…"
 	done
 
-HexManiacPeggyAfterBattleText:
-	text "I stay close to"
-	line "LAVENDER TOWN."
+HexManiacLeahAfterText:
+	text "The veil is thin"
+	line "tonight."
 
-	para "It's a place where"
-	line "voices fade…"
+	para "When the sun sets,"
+	line "we begin the"
+	cont "seance."
 
-	para "But memories"
-	line "never do."
+	para "If you keep"
+	line "walking…"
+
+	para "The others will"
+	line "notice you too."
 	done
 
+HexManiacTammySeenText:
+	text "Can you feel the"
+	line "presence?"
+
+	para "I won't just let"
+	line "someone wander in."
+	done
+
+HexManiacTammyBeatenText:
+	text "No…"
+
+	para "You're disturbing"
+	line "the séance…"
+	done
+
+HexManiacTammyAfterText:
+	text "Do you hear that?"
+
+	para "No?"
+
+	para "Good."
+
+	para "It means they're"
+	line "watching us…"
+
+	para "Not you."
+	done
+
+HexManiacLunaSeenText:
+	text "So."
+
+	para "You passed the"
+	line "others."
+
+	para "Then the spirits"
+	line "have already"
+	cont "noticed you."
+	done
+
+HexManiacLunaBeatenText:
+	text "…As foretold."
+	done
+
+HexManiacLunaAfterText:
+	text "This road is con-"
+	line "nected to spirits."
+
+	para "At night, they"
+	line "answer when we"
+	cont "call."
+
+	para "You should leave."
+
+	para "Before something"
+	line "answers you back."
+	done
 
 Route8LockedDoorText:
 	text "It's locked…"
@@ -209,6 +291,13 @@ Route8UndergroundPathSignText:
 
 	para "It's impossible to"
 	line "read…"
+	done
+
+Route8SignText:
+	text "ROUTE 8"
+
+	para "WEST TO LAVENDER"
+	line "EAST TO SAFFRON"
 	done
 
 Route8_MapEvents:
@@ -223,12 +312,17 @@ Route8_MapEvents:
 	def_bg_events
 	bg_event 11,  7, BGEVENT_READ, Route8UndergroundPathSign
 	bg_event 10,  5, BGEVENT_READ, Route8LockedDoor
+	bg_event 54,  8, BGEVENT_READ, Route8Sign
 
 	def_object_events
 	object_event 10,  8, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerBikerDwayne, -1
 	object_event 10,  9, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerBikerHarris, -1
 	object_event 10, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerBikerZeke, -1
-	object_event 23,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdSam, -1
-	object_event 27,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdTom, -1
-	object_event 33,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route8FruitTree, -1
-	object_event 31, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerHexManiacPeggy, -1
+	object_event 25,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdSam, -1
+	object_event 46,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdTom, -1
+	object_event 38, 14, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 4, TrainerHexManiacLeah, -1
+	object_event 33, 14, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 4, TrainerHexManiacTammy, -1
+	object_event 36, 15, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_UP, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 0, TrainerHexManiacLuna, -1
+	object_event 22,  6, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route8FruitTree, -1
+	
+

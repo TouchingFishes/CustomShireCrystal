@@ -478,6 +478,34 @@ KantoGrassWildMons:
 	dbw 56, HYPNO
 	end_grass_wildmons
 
+	def_grass_wildmons ROUTE_12 ;new
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 43, SKIPLOOM
+	dbw 43, GLOOM
+	dbw 45, PIDGEOTTO
+	dbw 45, WEEPINBELL
+	dbw 47, FARFETCH_D
+	dbw 47, DITTO
+	dbw 55, CHANSEY
+	; day
+	dbw 43, SKIPLOOM
+	dbw 43, GLOOM
+	dbw 45, PIDGEOTTO
+	dbw 45, WEEPINBELL
+	dbw 47, FARFETCH_D
+	dbw 47, DITTO
+	dbw 55, CHANSEY
+	; nite
+	dbw 43, LUXIO
+	dbw 43, QUAGSIRE
+	dbw 45, NOCTOWL
+	dbw 45, VENOMOTH
+	dbw 45, WEEPINBELL
+	dbw 45, DITTO
+	dbw 55, CHANSEY
+	end_grass_wildmons
+
 	def_grass_wildmons ROUTE_13
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn

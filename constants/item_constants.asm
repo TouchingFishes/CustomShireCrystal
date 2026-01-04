@@ -282,7 +282,7 @@ DEF TM01 EQU const_value
 	add_tm ICE_PUNCH    ; 0420 goldenrod mart
 	add_tm SHOCK_WAVE   ; 0421 olivine lighthouse
 	add_tm MUD_SLAP     ; 0422 violet gym
-	add_tm SLUDGE_BOMB  ; 0423 route 43 gate
+	add_tm SLUDGE_BOMB  ; 0423 route 43 gate, route 12
 	add_tm SANDSTORM    ; 0424 route 27 + celadon mart
 	add_tm FIRE_BLAST   ; 0425 goldenrod game corner
 	add_tm ROCK_TOMB    ; 0426 burned tower
@@ -307,7 +307,7 @@ DEF TM01 EQU const_value
 	add_tm REFLECT      ; 0439
 	add_tm ENERGY_BALL  ; 043A
 	add_tm COUNTER      ; 043B
-	add_tm HEX          ; 043C
+	add_tm HEX          ; 043C lavender town
 	add_tm GYRO_BALL    ; 043D route 3
 	add_tm LIGHT_SCREEN ; 043E
 	add_tm POUNCE       ; 043F

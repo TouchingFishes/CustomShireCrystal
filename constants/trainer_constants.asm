@@ -220,6 +220,8 @@ DEF KRIS EQU __trainer_class__
 	const VANCE2
 	const VANCE3
 	const ANDERS
+	const BECK ; unused
+	const JACOB ; unused
 
 	trainerclass LASS ; 19
 	const CARRIE
@@ -429,6 +431,11 @@ DEF KRIS EQU __trainer_class__
 	const RALPH5
 	const TULLY4
 	const NOLAN
+	const TYLOR ; unused
+	const KADEN ; unused
+	const JOSEPH ; unused
+	const TRAVIS
+	const ZACHARY
 
 	trainerclass SWIMMERM ; 26
 	const HAROLD
@@ -441,7 +448,7 @@ DEF KRIS EQU __trainer_class__
 	const MATHEW
 	const HAL
 	const PATON
-	const DARYL ; unused
+	const DARYL
 	const WALTER ; unused
 	const TONY ; unused
 	const JEROME
@@ -523,6 +530,8 @@ DEF KRIS EQU __trainer_class__
 	const LYDIA
 	const MOA
 	const SUZU
+	const MOMO
+	const NANA ; unused
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -627,12 +636,14 @@ DEF KRIS EQU __trainer_class__
 	const GILBERT
 	const JARED
 	const RODNEY
+	const CORBIN ; unused
+	const ELIJAH ; unused
 
 	trainerclass PICNICKER ; 35
 	const LIZ1
 	const GINA1
 	const BROOKE
-	const KIM ;unused
+	const KIM ; unused
 	const CINDY
 	const HOPE
 	const SHARON
@@ -670,7 +681,7 @@ DEF KRIS EQU __trainer_class__
 	const TED
 	const TODD2
 	const TODD3
-	const THOMAS ; unused
+	const THOMAS
 	const LEROY ; unused
 	const DAVID ; unused
 	const JOHN ; unused
@@ -802,6 +813,9 @@ DEF KRIS EQU __trainer_class__
 	const LILI
 	const MALIA
 	const PEGGY
+	const LEAH
+	const TAMMY
+	const LUNA
 
 	trainerclass VETERAN_F ; 4a
 	const MONICA

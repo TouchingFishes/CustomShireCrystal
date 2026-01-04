@@ -169,7 +169,6 @@ if DEF(_DEBUG)
 	givepokemove CUT,  wPartyMon3, 3
 	givepokemove FLY,  wPartyMon3, 3
 	; misc pokemon for testing
-	givepokemove SURF,   wPartyMon4, 2
 	givepokemove HEAVY_SLAM,  wPartyMon1, 0
 	givepokemove PSYCHIC_M,  wPartyMon1, 0
 	givepokemove THUNDERBOLT,  wPartyMon1, 1
@@ -181,6 +180,10 @@ if DEF(_DEBUG)
 	givepoke VENUSAUR, PLAIN_FORM, 99
 	givepoke CHARIZARD, PLAIN_FORM, 99
 	givepoke BLASTOISE, PLAIN_FORM, 99
+	givepokemove STRENGTH, wPartyMon3, 0
+	givepokemove CUT,  wPartyMon3, 1
+	givepokemove FLY,  wPartyMon3, 3
+	givepokemove SURF,   wPartyMon4, 2
 	; intro events
 	addcellnum PHONE_MOM
 	setmapscene PLAYERS_HOUSE_1F, $1
@@ -269,8 +272,8 @@ PlayersHouse2F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	;warp_event  7,  0, PLAYERS_HOUSE_1F, 3
-	warp_event  7,  0, ROUTE_34_ILEX_FOREST_GATE, 1
+	warp_event  7,  0, PLAYERS_HOUSE_1F, 3
+	;warp_event  7,  0, LAVENDER_TOWN, 1
 
 	def_coord_events
 

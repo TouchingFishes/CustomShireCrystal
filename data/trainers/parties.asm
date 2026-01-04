@@ -2265,6 +2265,26 @@ BirdKeeperGroup:
 	dw FEAROW
 	db -1 ; end
 
+	next_list_item ; BIRD_KEEPER (17)
+	db "BECK@", TRAINERTYPE_NORMAL
+	db 36
+	dw FLETCHINDA
+	db 34
+	dw SWABLU
+	db 36
+	dw FLETCHINDA
+	db 40
+	dw FEAROW
+	db -1 ; end
+
+	next_list_item ; BIRD_KEEPER (18)
+	db "JACOB@", TRAINERTYPE_NORMAL
+	db 58
+	dw DODRIO
+	db 58
+	dw DODRIO
+	db -1 ; end
+
 	end_list_items
 
 LassGroup:
@@ -4046,12 +4066,10 @@ FisherGroup:
 	db "KYLE@", TRAINERTYPE_NORMAL
 	db 57 ;28
 	dw SEAKING
-	db 56 ;31
-	dw KUJINOUGHT
 	db 57 ;31
 	dw SEAKING
-	db 58 ;new mon
-	dw VAPOREON
+	db 58 ;31
+	dw SHARPEDO
 	db -1 ; end
 
 	next_list_item ; FISHER (5)
@@ -4144,29 +4162,23 @@ FisherGroup:
 	next_list_item ; FISHER (13) Route 12
 	db "MARTIN@", TRAINERTYPE_NORMAL
 	db 54 ;32
-	dw RELICANTH
-	db 54 ;32
-	dw RELICANTH
-	db 54 ;new mon
-	dw MANTINE
-	db 57 ;new mon
 	dw QWILFISH
+	db 54 ;32
+	dw QWILFISH
+	db 57 ;new mon
+	dw OCTILLERY
 	db -1 ; end
 
 	next_list_item ; FISHER (14) Route 12
 	db "STEPHEN@", TRAINERTYPE_NORMAL
 	db 55 ;25
 	dw OCTILLERY
-	db 56 ;25
-	dw GYARADOS
+	db 54 ;31
+	dw OCTILLERY
 	db 54 ;31
 	dw QWILFISH
-	db 54 ;31
-	dw TENTACRUEL
-	db 55 ;31
-	dw SHARPEDO
 	db 58 ;new mon
-	dw QWILFISH
+	dw POLITOED
 	db -1 ; end
 
 	next_list_item ; FISHER (15) Route 12
@@ -4175,13 +4187,11 @@ FisherGroup:
 	dw GYARADOS
 	db 60 ;30
 	dw GYARADOS
-	db 60 ;30
-	dw GYARADOS
 	db -1 ; end
 
 	next_list_item ; FISHER (16) 2 after reaching exruteak
 	db "RALPH@", TRAINERTYPE_NORMAL
-	db 17
+	db 19 ; 17
 	dw GOLDEEN
 	db -1 ; end
 
@@ -4189,7 +4199,7 @@ FisherGroup:
 	db "RALPH@", TRAINERTYPE_NORMAL
 	db 19 ;17
 	dw QWILFISH
-	db 21 ;19
+	db 22 ;19
 	dw GOLDEEN
 	db -1 ; end
 
@@ -4327,6 +4337,44 @@ FisherGroup:
 	dw SPIKE_CANNON, SURF, HEADBUTT, AURORA_BEAM
 	db -1 ; end
 
+	next_list_item ; FISHER (27)
+	db "TYLOR@", TRAINERTYPE_NORMAL
+	db 50
+	dw LANTURN
+	db 50
+	dw LANTURN
+	db 50
+	dw LANTURN
+	db -1 ; end
+
+	next_list_item ; FISHER (28)
+	db "KADEN@", TRAINERTYPE_NORMAL
+	db 50
+	dw KINGLER
+	db -1 ; end
+
+	next_list_item ; FISHER (29)
+	db "JOSEPH@", TRAINERTYPE_NORMAL
+	db 50
+	dw TENTACRUEL
+	db 50
+	dw TENTACRUEL
+	db -1 ; end
+
+	next_list_item ; FISHER (30)
+	db "TRAVIS@", TRAINERTYPE_NORMAL
+	db 67
+	dw RELICANTH
+	db -1 ; end
+
+	next_list_item ; FISHER (31)
+	db "ZACHARY@", TRAINERTYPE_NORMAL
+	db 65
+	dw MANTINE
+	db 65
+	dw MANTINE
+	db -1 ; end
+
 	end_list_items
 
 SwimmerMGroup:
@@ -4430,12 +4478,8 @@ SwimmerMGroup:
 
 	next_list_item ; SWIMMERM (11)
 	db "DARYL@", TRAINERTYPE_NORMAL
-	db 24
-	dw SHELLDER
-	db 25
+	db 67
 	dw CLOYSTER
-	db 24
-	dw SHELLDER
 	db -1 ; end
 
 	next_list_item ; SWIMMERM (12)
@@ -5273,6 +5317,26 @@ GuitaristGroup:
 
 	next_list_item ; GUITARIST (3)
 	db "SUZU@", TRAINERTYPE_NORMAL
+	db 25
+	dw GRIMER
+	db 25
+	dw GRIMER
+	db 27
+	dw ELECTABUZZ
+	db -1 ; end
+
+	next_list_item ; GUITARIST (4)
+	db "MOMO@", TRAINERTYPE_NORMAL
+	db 65
+	dw VOLTREAN
+	db 65
+	dw VOLTREAN
+	db 65
+	dw ARCANINE
+	db -1 ; end
+
+	next_list_item ; GUITARIST (5)
+	db "NANA@", TRAINERTYPE_NORMAL
 	db 25
 	dw GRIMER
 	db 25
@@ -6270,6 +6334,22 @@ PsychicGroup:
 	dw HYPNO
 	db -1 ; end
 
+	next_list_item ; PSYCHIC_T (13)
+	db "CORBIN@", TRAINERTYPE_NORMAL
+	db 29
+	dw DROWZEE
+	db 33
+	dw HYPNO
+	db -1 ; end
+
+	next_list_item ; PSYCHIC_T (14)
+	db "ELIJAH@", TRAINERTYPE_NORMAL
+	db 29
+	dw DROWZEE
+	db 33
+	dw HYPNO
+	db -1 ; end
+
 	end_list_items
 
 PicnickerGroup:
@@ -6660,15 +6740,13 @@ CamperGroup:
 	dw GOLDUCK
 	db -1 ; end
 
-	next_list_item ; CAMPER (14)
+	next_list_item ; CAMPER (14) route 12
 	db "THOMAS@", TRAINERTYPE_NORMAL
-	db 33
-	dw GRAVELER
-	db 36
-	dw GRAVELER
-	db 40
-	dw GOLBAT
-	db 42
+	db 56
+	dw AIPOM
+	db 56
+	dw AIPOM
+	db 62
 	dw GOLDUCK
 	db -1 ; end
 
@@ -7760,8 +7838,6 @@ HexManiacGroup:
 	db "TASHA@", TRAINERTYPE_NORMAL
 	db 57
 	dw PURGISLUG
-	db 55
-	dw NOCTOWL
 	db 57
 	dw BANETTE
 	db -1 ; end
@@ -7790,6 +7866,40 @@ HexManiacGroup:
 	dw HAUNTER
 	db 59
 	dw PERSIAN
+	db -1 ; end
+
+	next_list_item; HEX_MANIAC (5)
+	db "LEAH@", TRAINERTYPE_NORMAL
+	db 58
+	dw HAUNTER
+	db 58
+	dw NOCTOWL
+	db 58
+	dw HAUNTER
+	db -1 ; end
+
+	next_list_item; HEX_MANIAC (6)
+	db "TAMMY@", TRAINERTYPE_NORMAL
+	db 58
+	dw MISDREAVUS
+	db 58
+	dw NOCTOWL
+	db 58
+	dw MISDREAVUS
+	db -1 ; end
+
+	next_list_item; HEX_MANIAC (7)
+	db "LUNA@", TRAINERTYPE_NORMAL
+	db 60
+	dw GRIMMSNARL
+	db 58
+	dw BUTTERFREE
+	db 60
+	dw DUSCLOPS
+	db 62
+	dw GENGAR
+	db 62
+	dw PURGISLUG
 	db -1 ; end
 
 	end_list_items

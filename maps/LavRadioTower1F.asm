@@ -4,6 +4,7 @@
 	const LAVRADIOTOWER1F_SUPER_NERD1
 	const LAVRADIOTOWER1F_GENTLEMAN
 	const LAVRADIOTOWER1F_POKEMANIAC
+	const LAVRADIOTOWER1F_ENGINEER
 
 LavRadioTower1F_MapScripts:
 	def_scene_scripts
@@ -65,6 +66,9 @@ LavRadioTower1FPokemaniac2Script:
 	waitbutton
 	closetext
 	end
+
+LavRadioTower1FEngineerScript:
+	jumptextfaceplayer LavRadioTower1FEngineerText
 
 LavRadioTower1FDirectory:
 	jumptext LavRadioTower1FDirectoryText
@@ -188,6 +192,25 @@ LavRadioTower1FPokemaniac2Text_GotExpnCard:
 	cont "off the air!"
 	done
 
+LavRadioTower1FEngineerText:
+	text "…I worked on the"
+	line "RADIO TOWER."
+
+	para "Used to be #MON"
+	line "TOWER, you know."
+
+	para "They said the new"
+	line "tower would help"
+	cont "the signal."
+
+	para "But tearing the"
+	line "old place down…"
+
+	para "Some jobs stay"
+	line "with you."
+	done
+
+
 LavRadioTower1FDirectoryText:
 	text "1F RECEPTION"
 	line "2F SALES"
@@ -226,3 +249,4 @@ LavRadioTower1F_MapEvents:
 	object_event  1,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd1Script, -1
 	object_event  9,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FGentlemanScript, -1
 	object_event 14,  6, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FPokemaniac2Script, -1
+	object_event 10,  6, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FEngineerScript, -1
