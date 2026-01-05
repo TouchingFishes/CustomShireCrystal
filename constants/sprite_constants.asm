@@ -84,7 +84,7 @@
 	const SPRITE_BIG_ONIX ; 50
 	const SPRITE_N64 ; 51
 	const SPRITE_SUDOWOODO ; 52
-	const SPRITE_SURF ; 53
+	const SPRITE_LAPRAS ; 53
 	const SPRITE_POKE_BALL ; 54
 	const SPRITE_POKEDEX ; 55
 	const SPRITE_PAPER ; 56
@@ -137,6 +137,8 @@
 	const SPRITE_ACE_TRAINER_F ; 85
 	const SPRITE_CAMPER ; 86
 	const SPRITE_PICNICKER ; 87
+	const SPRITE_CHRIS_SURF ; 88
+	const SPRITE_KRIS_SURF ; 89
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
@@ -169,34 +171,33 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_TAUROS ; ad
 	const SPRITE_MACHOP ; ae
 	const SPRITE_VOLTORB ; af
-	const SPRITE_LAPRAS ; b0
-	const SPRITE_RHYDON ; b1
-	const SPRITE_MOLTRES ; b2
-	const SPRITE_SNORLAX ; b3
-	const SPRITE_GYARADOS ; b4
-	const SPRITE_LUGIA ; b5
-	const SPRITE_HO_OH ; b6
-	const SPRITE_GEKOPON ; b7
-	const SPRITE_ARTICUNO ; b8
-	const SPRITE_ZAPDOS ; b9
-	const SPRITE_SPEAROW ; ba
-	const SPRITE_MURKROW ; bb
-	const SPRITE_PIDGEY ; bc
-	const SPRITE_DODRIO ; bd
-	const SPRITE_FEAROW ; be
-	const SPRITE_NIDORAN_M ; bf
-	const SPRITE_NIDORAN_F ; c0
-	const SPRITE_NIDORINO ; c1
-	const SPRITE_RATTATA ; c2
-	const SPRITE_MEOWTH ; c3
-	const SPRITE_PERSIAN ; c4
-	const SPRITE_PSYDUCK ; c5
-	const SPRITE_ABRA ; c6
-	const SPRITE_POLIWRATH ; c7
-	const SPRITE_TROPIUS ;c8
-	const SPRITE_SKITTY ;c9
-	const SPRITE_ALTARIA ;ca
-	const SPRITE_DRATINI ;cb
+	const SPRITE_RHYDON ; b0
+	const SPRITE_MOLTRES ; b1
+	const SPRITE_SNORLAX ; b2
+	const SPRITE_GYARADOS ; b3
+	const SPRITE_LUGIA ; b4
+	const SPRITE_HO_OH ; b5
+	const SPRITE_GEKOPON ; b6
+	const SPRITE_ARTICUNO ; b7
+	const SPRITE_ZAPDOS ; b8
+	const SPRITE_SPEAROW ; b9
+	const SPRITE_MURKROW ; ba
+	const SPRITE_PIDGEY ; bb
+	const SPRITE_DODRIO ; bc
+	const SPRITE_FEAROW ; bd
+	const SPRITE_NIDORAN_M ; be
+	const SPRITE_NIDORAN_F ; bf
+	const SPRITE_NIDORINO ; c0
+	const SPRITE_RATTATA ; c1
+	const SPRITE_MEOWTH ; c2
+	const SPRITE_PERSIAN ; c3
+	const SPRITE_PSYDUCK ; c4
+	const SPRITE_ABRA ; c5
+	const SPRITE_POLIWRATH ; c6
+	const SPRITE_TROPIUS ;c7
+	const SPRITE_SKITTY ;c8
+	const SPRITE_ALTARIA ;c9
+	const SPRITE_DRATINI ;ca
 DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

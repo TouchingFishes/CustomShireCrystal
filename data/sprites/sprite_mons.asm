@@ -28,7 +28,6 @@ SpriteMons:
 	dw TAUROS
 	dw MACHOP
 	dw VOLTORB
-	dw LAPRAS
 	dw RHYDON
 	dw MOLTRES
 	dw SNORLAX

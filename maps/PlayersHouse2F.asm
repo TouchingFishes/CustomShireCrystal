@@ -230,7 +230,7 @@ endc
 
 PlayersHouseBookshelfScript:
 	if DEF(_DEBUG)
-	loadwildmon FLETCHINDA, 100
+	loadwildmon BANETTE, 100
 	startbattle
 	reloadmapafterbattle
 	end
