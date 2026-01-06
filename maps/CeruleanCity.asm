@@ -5,6 +5,7 @@
 	const CERULEANCITY_COOLTRAINER_F
 	const CERULEANCITY_FISHER
 	const CERULEANCITY_YOUNGSTER
+	const CERULEANCITY_LADY
 
 CeruleanCity_MapScripts:
 	def_scene_scripts
@@ -120,6 +121,9 @@ CeruleanCityYoungsterScript:
 	closetext
 	end
 
+CeruleanCityLadyScript:
+	jumptextfaceplayer CeruleanCityLadyText
+
 CeruleanCitySign:
 	jumptext CeruleanCitySignText
 
@@ -226,6 +230,20 @@ CeruleanCityYoungsterText2:
 	line "responding…"
 	done
 
+CeruleanCityLadyText:
+	text "FUCHSIA CITY's"
+	line "been off lately."
+
+	para "Ever since the"
+	line "KANTO #MON"
+	cont "FEDERATION moved"
+	cont "in."
+
+	para "People don't talk"
+	line "about it much…"
+	done
+
+
 CeruleanCitySignText:
 	text "CERULEAN CITY"
 
@@ -304,3 +322,4 @@ CeruleanCity_MapEvents:
 	object_event 21, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
 	object_event 30, 26, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
 	object_event  6, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, -1
+	object_event 31, 12, SPRITE_LADY, SPRITEMOVEDATA_WANDER, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCityLadyScript, -1

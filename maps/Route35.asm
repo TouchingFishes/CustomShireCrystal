@@ -84,7 +84,7 @@ Route35RematchM:
 	end
 
 TrainerPokerangerMLogan:
-	trainer POKERANGER_M, LOGAN, EVENT_BEAT_POKERANGER_M_CARLOS, PokerangerMLoganSeenText, PokerangerMLoganBeatenText, 0, .Script
+	trainer POKERANGER_M, LOGAN, EVENT_BEAT_POKERANGER_M_LOGAN, PokerangerMLoganSeenText, PokerangerMLoganBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled

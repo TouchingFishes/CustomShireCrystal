@@ -507,7 +507,7 @@ DEF KRIS EQU __trainer_class__
 	const PAT
 	const SHAWN
 	const TERU
-	const RUSS ; unused
+	const RUSS
 	const NORTON ; unused
 	const HUGH
 	const MARKUS
@@ -834,7 +834,7 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass BUG_MANIAC ; 4c
 	const FRED
-	const ARTHUR
+	const ARTHUR ; unused
 	const LARSON
 	const WEEVIL
 
@@ -852,6 +852,7 @@ DEF KRIS EQU __trainer_class__
 	const SARAH
 	const ELENORE
 	const PRISCILLA
+	const GLORIA
 
 	trainerclass RICH_BOY ; 50
 	const WINSTON
@@ -894,6 +895,7 @@ DEF KRIS EQU __trainer_class__
 	const CELINA
 	const JENNIE
 	const HANA
+	const FLORINA
 
 	trainerclass RUIN_MANIAC ; 57
 	const CHIP

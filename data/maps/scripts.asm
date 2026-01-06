@@ -447,8 +447,6 @@ INCLUDE "maps/CeladonCity.asm"
 INCLUDE "maps/Route15.asm"
 INCLUDE "maps/VermilionCity.asm"
 INCLUDE "maps/Route9.asm"
-INCLUDE "maps/CinnabarPokecenter1F.asm"
-INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
 INCLUDE "maps/Route19FuchsiaGate.asm"
 
 
@@ -492,5 +490,7 @@ SECTION "Map Scripts 26", ROMX
 INCLUDE "maps/MountMoonPokecenter1F.asm"
 INCLUDE "maps/ViridianForest.asm"
 INCLUDE "maps/Route11Route12Gate.asm"
+INCLUDE "maps/CinnabarPokecenter1F.asm"
+INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
 
 ENDSECTION

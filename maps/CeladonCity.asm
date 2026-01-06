@@ -9,6 +9,7 @@
 	const CELADONCITY_TEACHER2
 	const CELADONCITY_LASS
 	const CELADONCITY_PICNICKER
+	const CELADONCITY_FIREBREATHER
 
 CeladonCity_MapScripts:
 	def_scene_scripts
@@ -51,6 +52,9 @@ CeladonCityTeacher2Script:
 
 CeladonCityLassScript:
 	jumptextfaceplayer CeladonCityLassText
+
+CeladonCityFirebreatherScript:
+	jumptextfaceplayer CeladonCityFirebreatherText
 
 CeladonCityTutorSoftboiledScript:
 	faceplayer
@@ -100,9 +104,13 @@ CeladonCityPokecenterSign:
 CeladonCityHiddenPpUp:
 	hiddenitem PP_UP, EVENT_CELADON_CITY_HIDDEN_PP_UP
 
+CeladonCityHiddenTMEnergyBall:
+	hiddenitem ENERGY_BALL, EVENT_CELADON_CITY_HIDDEN_TM_ENERGY_BALL
+
 CeladonCityFatGuyText:
 	text "This POLIWRATH is"
-	line "my partner."
+	line "my partner, I call"
+	cont "it JASON."
 
 	para "I wonder if it'll"
 	line "ever evolve into a"
@@ -191,6 +199,19 @@ CeladonCityLassText:
 
 	para "walking made me"
 	line "dizzy."
+	done
+
+CeladonCityFirebreatherText:
+	text "I was going to"
+	line "bike to FUCHSIA,"
+
+	para "but things feel"
+	line "tense right now."
+
+	para "Ever since the"
+	line "KANTO #MON"
+	cont "FEDERATION showed"
+	cont "up."
 	done
 
 CeladonCityTutorSoftboiledText:
@@ -303,6 +324,7 @@ CeladonCity_MapEvents:
 	bg_event 29, 21, BGEVENT_READ, CeladonCityTrainerTips
 	bg_event 30,  9, BGEVENT_READ, CeladonCityPokecenterSign
 	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenPpUp
+	bg_event 38, 21, BGEVENT_ITEM, CeladonCityHiddenTMEnergyBall
 
 	def_object_events
 	object_event 26, 11, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFatGuyScript, -1
@@ -313,5 +335,6 @@ CeladonCity_MapEvents:
 	object_event 18, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
 	object_event 24, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
 	object_event  6, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
-	object_event  7, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
+	object_event 31, 23, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
 	object_event 15, 22, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityPokerangerFScript, -1
+	object_event  4, 22, SPRITE_FIREBREATHER, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityFirebreatherScript, -1

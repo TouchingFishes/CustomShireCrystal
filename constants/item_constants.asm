@@ -305,7 +305,7 @@ DEF TM01 EQU const_value
 	add_tm AVALANCHE    ; 0437
 	add_tm METRONOME    ; 0438
 	add_tm REFLECT      ; 0439
-	add_tm ENERGY_BALL  ; 043A
+	add_tm ENERGY_BALL  ; 043A celadon city + ilex bay (soon)
 	add_tm COUNTER      ; 043B
 	add_tm HEX          ; 043C lavender town
 	add_tm GYRO_BALL    ; 043D route 3

@@ -469,7 +469,7 @@ ChuckGroup:
 	dw PINSIR
 	dw BRICK_BREAK, X_SCISSOR, FAINT_ATTACK, ROCK_SLIDE
 	db 38 ;new mon
-	dw URSARING
+	dw URSARING ;SLAKING once TRUANT is in
 	dw MEGA_KICK, AERIAL_ACE, FAINT_ATTACK, DYNAMICPUNCH
 	db 37 ;new mon
 	dw HARIYAMA
@@ -4987,14 +4987,10 @@ SuperNerdGroup:
 	;dw MAGNEMITE
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (11)
+	next_list_item ; SUPER_NERD (11) route 6
 	db "RUSS@", TRAINERTYPE_NORMAL
-	db 27
-	dw MAGNEMITE
-	db 27
-	dw MAGNEMITE
-	db 27
-	dw MAGNEMITE
+	db 61
+	dw MAGNETON
 	db -1 ; end
 
 	next_list_item ; SUPER_NERD (12)
@@ -7295,14 +7291,14 @@ PokefanMGroup:
 	next_list_item ; POKEFANM (13) route 6
 	db "REX@", TRAINERTYPE_ITEM
 	db 55 ;35
-	dw DONPHAN
+	dw PHANPY
 	dw GOLD_BERRY
 	db -1 ; end
 
 	next_list_item ; POKEFANM (14) route 6
 	db "ALLAN@", TRAINERTYPE_ITEM
 	db 55 ;35
-	dw URSARING
+	dw TEDDIURSA
 	dw GOLD_BERRY
 	db -1 ; end
 
@@ -8251,8 +8247,18 @@ LadyGroup:
 	dw NUGGET
 	db -1 ; end
 
-	next_list_item ; LADY (1)
+	next_list_item ; LADY (3)
 	db "PRISCILLA@", TRAINERTYPE_ITEM
+	db 3
+	dw HOPPIP
+	dw NUGGET
+	db 4
+	dw HOPPIP
+	dw NUGGET
+	db -1 ; end
+
+	next_list_item ; LADY (4)
+	db "GLORIA@", TRAINERTYPE_ITEM
 	db 3
 	dw HOPPIP
 	dw NUGGET
@@ -8566,16 +8572,11 @@ MotoGroup:
 
 AromaLadyGroup:
 	next_list_item ; AROMA_LADY (1)
-	db "ROSE@", TRAINERTYPE_MOVES
-	db 75
-	dw TOGETIC
-	dw SHOCK_WAVE, FLAMETHROWER, PSYCHIC_M, SHADOW_BALL
-	db 77
-	dw DUNDRAG
-	dw ICE_BEAM, DRAGON_PULSE, OMINOUS_WIND, THUNDERBOLT
-	db 75
-	dw PORYGON2
-	dw PSYCHIC_M, THUNDERBOLT, ICE_BEAM, TRI_ATTACK
+	db "ROSE@", TRAINERTYPE_NORMAL
+	db 58
+	dw VILEPLUME
+	db 58
+	dw VILEPLUME
 	db -1 ; end
 
 	next_list_item ; AROMA_LADY (2)
@@ -8623,6 +8624,14 @@ AromaLadyGroup:
 
 	next_list_item ; AROMA_LADY (6)
 	db "HANA@", TRAINERTYPE_NORMAL
+	db 12
+	dw SUNKERN
+	db 14
+	dw CHIKORITA
+	db -1 ; end
+
+	next_list_item ; AROMA_LADY (7)
+	db "FLORINA@", TRAINERTYPE_NORMAL
 	db 12
 	dw SUNKERN
 	db 14
@@ -8797,10 +8806,12 @@ PokerangerFGroup:
 
 	next_list_item ; POKERANGER_F (5)
 	db "ASHLEE@", TRAINERTYPE_NORMAL
-	db 11
+	db 55
+	dw GRANBULL
+	db 55 
 	dw MANKEY
-	db 11 
-	dw MANKEY
+	db 57
+	dw AMPHAROS
 	db -1 ; end
 
 	next_list_item ; POKERANGER_F (6)
@@ -8816,10 +8827,12 @@ PokerangerFGroup:
 PokerangerMGroup:
 	next_list_item ; POKERANGER_M (1)
 	db "CARLOS@", TRAINERTYPE_NORMAL
-	db 11
-	dw MANKEY
-	db 11 
-	dw MANKEY
+	db 55
+	dw SLAKING
+	db 55 
+	dw SCYTHER
+	db 57
+	dw SCYTHER
 	db -1 ; end
 
 	next_list_item ; POKERANGER_M (2)

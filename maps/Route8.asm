@@ -312,7 +312,7 @@ Route8_MapEvents:
 	def_bg_events
 	bg_event 11,  7, BGEVENT_READ, Route8UndergroundPathSign
 	bg_event 10,  5, BGEVENT_READ, Route8LockedDoor
-	bg_event 54,  8, BGEVENT_READ, Route8Sign
+	bg_event 52, 12, BGEVENT_READ, Route8Sign
 
 	def_object_events
 	object_event 10,  8, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerBikerDwayne, -1

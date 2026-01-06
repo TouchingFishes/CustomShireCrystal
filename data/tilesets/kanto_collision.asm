@@ -138,11 +138,11 @@
 	tilecoll WALL, WALL, WATER, WATER ; 89
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8a
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8b
-	tilecoll HOP_DOWN, HOP_DOWN, WALL, WALL ; 8c
-	tilecoll HOP_DOWN, WALL, WALL, WALL ; 8d
+	tilecoll FLOOR, WALL, WALL, WALL ; 8c
+	tilecoll FLOOR, WALL, WALL, WALL ; 8d
 	tilecoll WALL, WATER, WALL, WALL ; 8e
 	tilecoll WATER, WATER, WALL, WALL ; 8f
 	tilecoll WATER, WATER, WATER, WATER ; 90
-	tilecoll WATER, WATER, WATER, WATER ; 91
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 91
 	tilecoll FLOOR, WALL, WALL, WALL ; 92
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 93

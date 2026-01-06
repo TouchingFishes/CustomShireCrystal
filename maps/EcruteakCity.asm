@@ -254,7 +254,7 @@ EcruteakCity_MapEvents:
 	warp_event 20,  2, WISE_TRIOS_ROOM, 1
 	warp_event 20,  3, WISE_TRIOS_ROOM, 2
 	warp_event 23, 27, ECRUTEAK_POKECENTER_1F, 1
-	warp_event  5, 21, ECRUTEAK_LUGIA_SPEECH_HOUSE, 1
+	warp_event  5, 17, ECRUTEAK_LUGIA_SPEECH_HOUSE, 1
 	warp_event 23, 21, DANCE_THEATER, 1
 	warp_event 29, 21, ECRUTEAK_MART, 2
 	warp_event  6, 27, ECRUTEAK_GYM, 1
@@ -263,7 +263,7 @@ EcruteakCity_MapEvents:
 	warp_event  5,  5, BURNED_TOWER_1F, 1
 	warp_event  0, 18, ROUTE_38_ECRUTEAK_GATE, 3
 	warp_event  0, 19, ROUTE_38_ECRUTEAK_GATE, 4
-	warp_event  5, 17, MOVE_DELETERS_HOUSE, 1
+	warp_event  5, 21, MOVE_DELETERS_HOUSE, 1
 
 	def_coord_events
 
@@ -276,7 +276,7 @@ EcruteakCity_MapEvents:
 	bg_event 24, 27, BGEVENT_READ, EcruteakCityPokecenterSign
 	bg_event 30, 21, BGEVENT_READ, EcruteakCityMartSign
 	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenHyperPotion
-	bg_event  8, 17, BGEVENT_READ, MoveDeletersHouseSign
+	bg_event  8, 21, BGEVENT_READ, MoveDeletersHouseSign
 
 	def_object_events
 	object_event 18, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
