@@ -55,4 +55,14 @@ SpriteMons:
 	dw SKITTY
 	dw ALTARIA
 	dw DRATINI
+	dw PHANPY
+	dw TEDDIURSA
+	dw VERTUGA
+	dw BAYLEEF
+	dw MILTANK
+	dw LUXRAY
+	dw PIDGEOT
+	dw GOLDUCK
+	dw VULPIX
+	dw PICHU
 	assert_table_length NUM_POKEMON_SPRITES

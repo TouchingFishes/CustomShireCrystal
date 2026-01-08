@@ -139,10 +139,38 @@
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8a
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8b
 	tilecoll FLOOR, WALL, WALL, WALL ; 8c
-	tilecoll FLOOR, WALL, WALL, WALL ; 8d
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8d
 	tilecoll WALL, WATER, WALL, WALL ; 8e
 	tilecoll WATER, WATER, WALL, WALL ; 8f
 	tilecoll WATER, WATER, WATER, WATER ; 90
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 91
 	tilecoll FLOOR, WALL, WALL, WALL ; 92
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 93
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 94
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 95
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 96
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 97
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 98
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 99
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9a
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9b
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9c
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9d
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9e
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9f
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a0
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a1
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a2
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a3
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a4
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a5
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a6
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a7
+	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; a8
+	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; a9
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; aa
+	tilecoll WATER, WATER, WALL, WALL ; ab
+	tilecoll FLOOR, FLOOR, WATER, WATER ; ac
+	tilecoll WATER, WATER, FLOOR, FLOOR ; ad
+	tilecoll WATER, WATER, WALL, WALL ; ae
+	tilecoll WATER, WATER, WALL, WALL ; af

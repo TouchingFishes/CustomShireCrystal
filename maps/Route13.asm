@@ -76,6 +76,20 @@ TrainerHikerKenny:
 	closetext
 	end
 
+TrainerPsychicCorbin:
+	trainer PSYCHIC_T, CORBIN, EVENT_BEAT_PSYCHIC_CORBIN, PsychicCorbinSeenText, PsychicCorbinBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PsychicCorbinAfterBattleText
+	waitbutton
+	closetext
+	end
+
+Route13PichuScript:
+	jumptext Route13PichuText
+
 Route13TrainerTips:
 	jumptext Route13TrainerTipsText
 
@@ -193,6 +207,29 @@ HikerKennyAfterBattleText:
 	cont "little."
 	done
 
+PsychicCorbinSeenText:
+	text "Forward or back…"
+
+	para "Every turn has"
+	line "two paths."
+	done
+
+PsychicCorbinBeatenText:
+	text "I chose wrong…"
+	done
+
+PsychicCorbinAfterBattleText:
+	text "GIRAFARIG knows"
+	line "when to advance…"
+
+	para "And when to"
+	line "retreat."
+	done
+
+Route13PichuText:
+	text "PICHU: Pii-chuuuu!"
+	done
+
 Route13TrainerTipsText:
 	text "TRAINER TIPS"
 
@@ -227,12 +264,15 @@ Route13_MapEvents:
 	bg_event 29, 13, BGEVENT_READ, Route13TrainerTips
 	bg_event 41, 11, BGEVENT_READ, Route13Sign
 	bg_event 17, 13, BGEVENT_READ, Route13DirectionsSign
-	bg_event 30, 13, BGEVENT_ITEM, Route13HiddenCalcium
+	bg_event 31, 12, BGEVENT_ITEM, Route13HiddenCalcium
 
 	def_object_events
 	object_event 42,  6, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperPerry, -1
 	object_event 43,  6, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperBret, -1
-	object_event 50,  4, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperJacob, -1
-	object_event 32,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJoshua, -1
+	object_event 49,  6, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperJacob, -1
+	object_event 11, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerPokefanmJoshua, -1
 	object_event 14, 10, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerHikerKenny, -1
 	object_event 25,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmAlex, -1
+	object_event 32,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicCorbin, -1
+	object_event 10, 12, SPRITE_PICHU, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, Route13PichuScript, -1
+	object_event 11, 13, SPRITE_PICHU, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, Route13PichuScript, -1

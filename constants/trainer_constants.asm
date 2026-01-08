@@ -220,7 +220,7 @@ DEF KRIS EQU __trainer_class__
 	const VANCE2
 	const VANCE3
 	const ANDERS
-	const BECK ; unused
+	const BECK
 	const JACOB ; unused
 
 	trainerclass LASS ; 19
@@ -264,7 +264,7 @@ DEF KRIS EQU __trainer_class__
 	const TERRY ; unused
 	const SEAN
 	const KEVIN
-	const STEVE ; unused
+	const STEVE
 	const ALLEN
 	const DARIN
 	const COLBY
@@ -373,6 +373,8 @@ DEF KRIS EQU __trainer_class__
 	trainerclass SKIER ; 21
 	const ROXANNE
 	const CLARISSA
+	const LEXIE
+	const MADISON
 
 	trainerclass TEACHER ; 22
 	const COLETTE
@@ -431,8 +433,8 @@ DEF KRIS EQU __trainer_class__
 	const RALPH5
 	const TULLY4
 	const NOLAN
-	const TYLOR ; unused
-	const KADEN ; unused
+	const TYLOR
+	const KADEN
 	const JOSEPH ; unused
 	const TRAVIS
 	const ZACHARY
@@ -589,7 +591,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass FIREBREATHER ; 30
 	const OTIS
 	const DICK ; unused
-	const NED ; unused
+	const NED
 	const BURT
 	const BILL
 	const WALT
@@ -616,6 +618,7 @@ DEF KRIS EQU __trainer_class__
 	const KENJI3
 	const WAI
 	const DAI
+	const AKIO
 
 	trainerclass EXECUTIVEM ; 33
 	const EXECUTIVEM_1
@@ -723,7 +726,8 @@ DEF KRIS EQU __trainer_class__
 	const RONALD
 	const BRAD
 	const DOUGLAS
-	const GERARDO ; unused
+	const GERARDO
+	const DEANDRE
 
 	trainerclass POKEFANM ; 3b
 	const WILLIAM
@@ -893,13 +897,13 @@ DEF KRIS EQU __trainer_class__
 	const DAISY
 	const VIOLET
 	const CELINA
-	const JENNIE
+	const JENNIE ; unused
 	const HANA
-	const FLORINA
+	const FLORINA ; unused
 
 	trainerclass RUIN_MANIAC ; 57
 	const CHIP
-	const DUSTY
+	const DUSTY ; unused
 	const FOSTER
 	const ANDRES
 	const HUNTER
@@ -909,7 +913,7 @@ DEF KRIS EQU __trainer_class__
 	const HECTOR
 	const COLEMAN
 	const BRADY
-	const JAMAL
+	const JAMAL ; unused
 	const MINTY
 
 	trainerclass POKERANGER_F ; 59
@@ -918,7 +922,7 @@ DEF KRIS EQU __trainer_class__
 	const SOPHIA
 	const NORA
 	const ASHLEE
-	const KRISTA
+	const KRISTA ; unused
 
 	trainerclass POKERANGER_M ; 60
 	const CARLOS

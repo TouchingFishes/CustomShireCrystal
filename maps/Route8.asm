@@ -216,7 +216,7 @@ HexManiacLeahAfterText:
 
 	para "When the sun sets,"
 	line "we begin the"
-	cont "seance."
+	cont "séance."
 
 	para "If you keep"
 	line "walking…"
@@ -323,6 +323,6 @@ Route8_MapEvents:
 	object_event 38, 14, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 4, TrainerHexManiacLeah, -1
 	object_event 33, 14, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 4, TrainerHexManiacTammy, -1
 	object_event 36, 15, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_UP, 0, 0, NITE, NITE, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 0, TrainerHexManiacLuna, -1
-	object_event 22,  6, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route8FruitTree, -1
+	object_event 53,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route8FruitTree, -1
 	
 

@@ -7,6 +7,7 @@
 	const SAFFRONCITY_YOUNGSTER1
 	const SAFFRONCITY_YOUNGSTER2
 	const SAFFRONCITY_LASS2
+	const SAFFRONCITY_BURGLAR
 
 SaffronCity_MapScripts:
 	def_scene_scripts
@@ -80,6 +81,46 @@ SaffronCityYoungster2Script:
 
 SaffronCityLass2Script:
 	jumptextfaceplayer SaffronCityLass2Text
+
+RareCandyBurglarScript:
+	faceplayer
+	opentext
+	writetext RareCandyBurglarIntroText
+	yesorno
+	iffalse .Refused
+
+	checkmoney YOUR_MONEY, 25000
+	if_less_than LOW(25000), .NoMoney
+
+	takemoney YOUR_MONEY, 25000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem RARE_CANDY
+	iffalse .BagFull
+
+	writetext RareCandyBurglarAfterText
+	waitbutton
+	closetext
+	end
+
+.NoMoney:
+	writetext RareCandyBurglarNoMoneyText
+	waitbutton
+	closetext
+	end
+
+.BagFull:
+	writetext RareCandyBurglarBagFullText
+	waitbutton
+	closetext
+	end
+
+.Refused:
+	writetext RareCandyBurglarRefusedText
+	waitbutton
+	closetext
+	end
+
 
 SaffronCitySign:
 	jumptext SaffronCitySignText
@@ -226,6 +267,61 @@ SaffronCityLass2Text:
 	cont "too."
 	done
 
+RareCandyBurglarIntroText:
+	text "Hey…"
+
+	para "You look like"
+	line "someone who wants"
+	cont "results."
+
+	para "No training."
+
+	para "No sweat."
+
+	para "One RARE CANDY."
+
+	para "¥25000."
+
+	para "Interested?"
+	done
+
+RareCandyBurglarAfterText:
+	text "Heh…"
+
+	para "Straight to the"
+	line "top, huh?"
+
+	para "Just don't ask"
+	line "where I got it."
+	done
+
+RareCandyBurglarNoMoneyText:
+	text "Tch."
+
+	para "No cash, no candy."
+
+	para "Come back when"
+	line "you're serious."
+	done
+
+RareCandyBurglarBagFullText:
+	text "Whoa!"
+
+	para "Your BAG's packed."
+
+	para "I ain't holding"
+	line "this for you."
+	done
+
+RareCandyBurglarRefusedText:
+	text "Suit yourself."
+
+	para "Hard work builds"
+	line "character…"
+
+	para "Or so they say."
+	done
+
 SaffronCitySignText:
 	text "SAFFRON CITY"
 
@@ -303,4 +399,5 @@ SaffronCity_MapEvents:
 	object_event 27, 12, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityFatGuyScript, -1
 	object_event 15, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster1Script, -1
 	object_event 35, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster2Script, -1
-	object_event 19,  8, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1
+	object_event 15,  6, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1
+	object_event 23,  9, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RareCandyBurglarScript, -1

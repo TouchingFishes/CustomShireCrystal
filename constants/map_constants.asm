@@ -157,6 +157,10 @@ ENDM
 	map_const CHALLENGERS_CAVE_B1F,                        20, 18 ; 92
 	map_const CHALLENGERS_CAVE_B2F,                        10, 18 ; 93
 	map_const VIRIDIAN_FOREST,            	               20, 24 ; 94
+	map_const SEAFOAM_ISLANDS_B1F,            	           20,  9 ; 95
+	map_const SEAFOAM_ISLANDS_B2F,            	           20,  9 ; 96
+	map_const SEAFOAM_ISLANDS_B3F,            	           20,  9 ; 97
+	map_const SEAFOAM_ISLANDS_B4F,            	           20,  9 ; 98
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4
@@ -190,10 +194,11 @@ ENDM
 	map_const CINNABAR_POKECENTER_2F_BETA,                  8,  4 ;  2
 	map_const ROUTE_19_FUCHSIA_GATE,                        5,  4 ;  3
 	map_const SEAFOAM_GYM,                                  5,  4 ;  4
-	map_const ROUTE_19,                                    10, 18 ;  5
-	map_const ROUTE_20,                                    30,  9 ;  6
-	map_const ROUTE_21,                                    10, 18 ;  7
+	map_const ROUTE_19,                                    10, 27 ;  5
+	map_const ROUTE_20,                                    50,  9 ;  6
+	map_const ROUTE_21,                                    10, 36 ;  7
 	map_const CINNABAR_ISLAND,                             10,  9 ;  8
+	map_const FOCUS_PUNCH_HOUSE,                            4,  4 ;  9
 	endgroup
 
 	newgroup CERULEAN                                             ;  7
@@ -211,7 +216,7 @@ ENDM
 	map_const ROUTE_4,                                     30,  9 ; 12
 	map_const ROUTE_9,                                     30,  9 ; 13
 	map_const ROUTE_10_NORTH,                              10,  9 ; 14
-	map_const ROUTE_24,                                    10,  9 ; 15
+	map_const ROUTE_24,                                    10, 18 ; 15
 	map_const ROUTE_25,                                    30,  9 ; 16
 	map_const CERULEAN_CITY,                               20, 18 ; 17
 	endgroup

@@ -3,8 +3,10 @@
 	const POKEMONFANCLUB_RECEPTIONIST
 	const POKEMONFANCLUB_CLEFAIRY_GUY
 	const POKEMONFANCLUB_TEACHER
-	const POKEMONFANCLUB_FAIRY
-	const POKEMONFANCLUB_ODDISH
+	const POKEMONFANCLUB_CLEFAIRY
+	const POKEMONFANCLUB_BAYLEEF
+	const POKEMONFANCLUB_LUXRAY
+	const POKEMONFANCLUB_PIDGEOT
 
 PokemonFanClub_MapScripts:
 	def_scene_scripts
@@ -77,7 +79,7 @@ PokemonFanClubClefairyGuyScript:
 	waitsfx
 	giveitem LOST_ITEM
 	iffalse .NoRoom
-	disappear POKEMONFANCLUB_FAIRY
+	disappear POKEMONFANCLUB_CLEFAIRY
 	writetext PokemonFanClubPlayerReceivedDollText
 	playsound SFX_KEY_ITEM
 	waitsfx
@@ -108,6 +110,22 @@ PokemonFanClubBayleefScript:
 	opentext
 	writetext PokemonFanClubBayleefText
 	cry BAYLEEF
+	waitbutton
+	closetext
+	end
+
+PokemonFanClubLuxrayScript:
+	opentext
+	writetext PokemonFanClubLuxrayText
+	cry LUXRAY
+	waitbutton
+	closetext
+	end
+
+PokemonFanClubPidgeotScript:
+	opentext
+	writetext PokemonFanClubPidgeotText
+	cry PIDGEOT
 	waitbutton
 	closetext
 	end
@@ -283,6 +301,14 @@ PokemonFanClubBayleefText:
 	text "BAYLEEF: Li liif!"
 	done
 
+PokemonFanClubLuxrayText:
+	text "LUXRAY: Looooo!"
+	done
+
+PokemonFanClubPidgeotText:
+	text "PIDGEOT: Geot-Gee!"
+	done
+
 PokemonFanClubListenSignText:
 	text "Let's all listen"
 	line "politely to other"
@@ -313,4 +339,6 @@ PokemonFanClub_MapEvents:
 	object_event  2,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
 	object_event  7,  2, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubTeacherScript, -1
 	object_event  2,  4, SPRITE_CLEFAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
-	object_event  7,  3, SPRITE_ODDISH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, -1
+	object_event  7,  3, SPRITE_BAYLEEF, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, -1
+	object_event  5,  1, SPRITE_LUXRAY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PokemonFanClubLuxrayScript, -1
+	object_event  8,  5, SPRITE_PIDGEOT, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubPidgeotScript, -1

@@ -3,6 +3,7 @@
 	const PEWTERGYM_YOUNGSTER
 	const PEWTERGYM_GYM_GUIDE
 	const PEWTERGYM_HIKER
+	const PEWTERGYM_VULPIX
 
 PewterGym_MapScripts:
 	def_scene_scripts
@@ -112,6 +113,9 @@ TrainerRuinManiacAndres:
 	waitbutton
 	closetext
 	end
+
+PewterGymVulpixScript:
+	jumptext PewterGymVulpixText
 
 BrockIntroText:
 	text "BROCK: Wow, it's"
@@ -321,6 +325,9 @@ RuinManiacAndresAfterBattleText:
 	line "history itself."
 	done
 
+PewterGymVulpixText:
+	text "VULPIX: Vul-vul!"
+	done
 
 PewterGym_MapEvents:
 	db 0, 0 ; filler
@@ -340,3 +347,4 @@ PewterGym_MapEvents:
 	object_event  2,  5, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperJerry, -1
 	object_event  6, 11, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, PewterGymGuideScript, -1
 	object_event  7,  9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerRuinManiacAndres, -1
+	object_event  4,  1, SPRITE_VULPIX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterGymVulpixScript, -1

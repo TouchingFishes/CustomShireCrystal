@@ -1,7 +1,7 @@
 	object_const_def
-	const FUCHSIACITY_ENGINEER
+	const FUCHSIACITY_HIKER
 	const FUCHSIACITY_POKEFAN_M
-	const FUCHSIACITY_TEACHER
+	const FUCHSIACITY_ACE_TRAINER_F
 	const FUCHSIACITY_FRUIT_TREE
 
 FuchsiaCity_MapScripts:
@@ -14,14 +14,14 @@ FuchsiaCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_FUCHSIA
 	endcallback
 
-FuchsiaCityEngineer:
-	jumptextfaceplayer FuchsiaCityEngineerText
+FuchsiaCityHiker:
+	jumptextfaceplayer FuchsiaCityHikerText
 
 FuchsiaCityPokefanM:
 	jumptextfaceplayer FuchsiaCityPokefanMText
 
-FuchsiaCityTeacher:
-	jumptextfaceplayer FuchsiaCityTeacherText
+FuchsiaCityAceTrainerF:
+	jumptextfaceplayer FuchsiaCityAceTrainerFText
 
 FuchsiaCitySign:
 	jumptext FuchsiaCitySignText
@@ -50,7 +50,7 @@ FuchsiaCityMartSign:
 FuchsiaCityFruitTree:
 	fruittree FRUITTREE_FUCHSIA_CITY
 
-FuchsiaCityEngineerText:
+FuchsiaCityHikerText:
 	text "One of the ELITE"
 	line "FOUR used to be"
 
@@ -67,7 +67,7 @@ FuchsiaCityPokefanMText:
 	cont "the ELITE FOUR."
 	done
 
-FuchsiaCityTeacherText:
+FuchsiaCityAceTrainerFText:
 	text "The SAFARI ZONE is"
 	line "closed… It's sad,"
 
@@ -151,7 +151,7 @@ FuchsiaCity_MapEvents:
 	bg_event  6, 13, BGEVENT_READ, FuchsiaCityMartSign
 
 	def_object_events
-	object_event 23, 18, SPRITE_ENGINEER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, FuchsiaCityEngineer, -1
+	object_event 23, 18, SPRITE_HIKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaCityHiker, -1
 	object_event 13,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
-	object_event 16, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, -1
+	object_event 16, 14, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityAceTrainerF, -1
 	object_event  8,  1, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityFruitTree, -1

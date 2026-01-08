@@ -198,6 +198,16 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_SKITTY ;c8
 	const SPRITE_ALTARIA ;c9
 	const SPRITE_DRATINI ;ca
+	const SPRITE_PHANPY ;cb
+	const SPRITE_TEDDIURSA ;cc
+	const SPRITE_VERTUGA ;cd
+	const SPRITE_BAYLEEF ;ce
+	const SPRITE_MILTANK ;cf
+	const SPRITE_LUXRAY ;d0
+	const SPRITE_PIDGEOT ;d1
+	const SPRITE_GOLDUCK ;d2
+	const SPRITE_VULPIX ;d3
+	const SPRITE_PICHU ;d4
 DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

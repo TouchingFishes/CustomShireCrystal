@@ -4,6 +4,7 @@
 	const ROUTE6_POKEFAN_M2
 	const ROUTE6_SUPER_NERD
 	const ROUTE6_COOLTRAINER_F
+	const ROUTE6_POKE_BALL
 
 Route6_MapScripts:
 	def_scene_scripts
@@ -81,6 +82,15 @@ Route6PokefanMScript:
 
 Route6UndergroundPathSign:
 	jumptext Route6UndergroundPathSignText
+
+Route6PhanpyScript:
+	jumptext Route6PhanpyText
+
+Route6TeddiursaScript:
+	jumptext Route6TeddiursaText
+
+Route6TMGrassKnot:
+	itemball TM_GRASS_KNOT
 
 Route6PokefanMText:
 	text "The road is closed"
@@ -219,6 +229,14 @@ PokerangerFAshleeAfterBattleText:
 	text "I am. Thanks."
 	done
 
+Route6PhanpyText:
+	text "Phan-fun"
+	done
+
+Route6TeddiursaText:
+	text "Cwa?"
+	done
+
 Route6_MapEvents:
 	db 0, 0 ; filler
 
@@ -233,9 +251,12 @@ Route6_MapEvents:
 
 	def_object_events
 	object_event 17, 10, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 2, Route6PokefanMScript, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
-	object_event  9, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmRex, -1
-	object_event 10, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmAllan, -1
+	object_event 10, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmRex, -1
+	object_event 12, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmAllan, -1
 	object_event  4, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSuperNerdRuss, -1
 	object_event  2, 26, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerAromaLadyRose, -1
 	object_event 14, 16, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokerangerMCarlos, -1
 	object_event 15, 16, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokerangerFAshlee, -1
+	object_event  9, 30, SPRITE_PHANPY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route6PhanpyScript, -1
+	object_event 13, 30, SPRITE_TEDDIURSA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route6TeddiursaScript, -1
+	object_event  1, 31, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route6TMGrassKnot, EVENT_GOT_ROUTE_6_TM_GRASS_KNOT

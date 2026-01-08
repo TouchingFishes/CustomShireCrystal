@@ -10,7 +10,6 @@
 	const ROUTE44_POKE_BALL1
 	const ROUTE44_POKE_BALL2
 ;	const ROUTE44_POKE_BALL3
-	const ROUTE44_ARTICUNO
 	const ROUTE44_RICH_BOY
 	const ROUTE44_BIRD_KEEPER
 	const ROUTE44_CAMPER
@@ -367,21 +366,6 @@ Route44TmFacade:
 Route44HiddenElixer:
 	hiddenitem ELIXIR, EVENT_ROUTE_44_HIDDEN_ELIXER
 
-Route44Articuno:
-	faceplayer
-	opentext
-	writetext ArticunoText
-	cry ARTICUNO
-	pause 15
-	closetext
-	setevent EVENT_FOUGHT_ARTICUNO
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon ARTICUNO, 60
-	startbattle
-	disappear ROUTE44_ARTICUNO
-	reloadmapafterbattle
-	end
-
 FisherWilton1SeenText:
 	text "Aack! You made me"
 	line "lose a POLIWAG!"
@@ -645,10 +629,6 @@ Route44Sign2Text:
 	line "BLACKTHORN CITY"
 	done
 
-ArticunoText:
-	text "Kyyaaaaaaah!"
-	done
-
 Route44_MapEvents:
 	db 0, 0 ; filler
 
@@ -674,7 +654,6 @@ Route44_MapEvents:
 	object_event  8, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44MaxRevive, EVENT_ROUTE_44_MAX_REVIVE
 	object_event 44,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44TmFacade, EVENT_ROUTE_44_TM_FACADE
 	;object_event 14, 27, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44MaxRepel, EVENT_ROUTE_44_MAX_REPEL
-	object_event 35, 26, SPRITE_ARTICUNO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route44Articuno, EVENT_BIRDS_VISIBLE
 	object_event 18, 16, SPRITE_RICH_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerRichBoyDarren, -1 ;SPRITEMOVEDATA_STANDING_LEFT
 	object_event 50, 29, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperAnders, -1
 	object_event 51,  5, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerCamperHarvey, -1

@@ -5,7 +5,7 @@
 	const ROUTE39_MILTANK1
 	const ROUTE39_MILTANK2
 	const ROUTE39_MILTANK3
-	const ROUTE39_MILTANK4
+	const ROUTE39_TAUROS
 	const ROUTE39_PSYCHIC_NORMAN
 	const ROUTE39_FRUIT_TREE
 	const ROUTE39_POKEFAN_F2
@@ -22,6 +22,45 @@ Route39Miltank:
 	waitbutton
 	closetext
 	end
+
+Route39TaurosScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ROUTE39_TAUROS
+	iftrue .Calm
+
+	writetext Route39TaurosIdleText
+	yesorno
+	iffalse .Attack
+
+	checkitem BERRY
+	iffalse .Attack
+
+	takeitem BERRY
+	writetext Route39TaurosCalmedByBerryText
+	waitbutton
+	closetext
+	end
+
+.Attack:
+	writetext Route39TaurosAngryText
+	waitbutton
+	closetext
+
+	loadwildmon TAUROS, 25
+	startbattle
+	reloadmapafterbattle
+
+	setevent EVENT_BEAT_ROUTE39_TAUROS
+	disappear ROUTE39_TAUROS
+	end
+
+.Calm:
+	writetext Route39TaurosCalmText
+	waitbutton
+	closetext
+	end
+
 
 TrainerPokefanmDerek:
 	trainer POKEFANM, DEREK1, EVENT_BEAT_POKEFANM_DEREK, PokefanmDerekSeenText, PokefanmDerekBeatenText, 0, .Script
@@ -165,6 +204,23 @@ TrainerPokefanfJaime:
 	closetext
 	end
 
+Route39GirlScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ROUTE39_TAUROS
+	iftrue .After
+
+	writetext Route39GirlWarningText
+	waitbutton
+	closetext
+	end
+
+.After:
+	writetext Route39GirlAfterText
+	waitbutton
+	closetext
+	end
+
 Route39Sign:
 	jumptext Route39SignText
 
@@ -182,6 +238,55 @@ Route39HiddenNugget:
 
 Route39MiltankText:
 	text "MILTANK: Mooo!"
+	done
+
+Route39TaurosIdleText:
+	text "The TAUROS is"
+	line "snorting heavily."
+
+	para "It eyes you with"
+	line "wild intensity."
+
+	para "Give it a BERRY?"
+	done
+
+Route39TaurosCalmedByBerryText:
+	text "The TAUROS eagerly"
+	line "devours the BERRY."
+
+	para "Its breathing"
+	line "slowly calms."
+	done
+
+Route39TaurosAngryText:
+	text "The TAUROS snaps!"
+
+	para "It charges in a"
+	line "blind rage!"
+	done
+
+Route39TaurosRefusedText:
+	text "The TAUROS stomps"
+	line "the ground."
+
+	para "Better keep your"
+	line "distance."
+	done
+
+Route39TaurosNoBerryText:
+	text "You don't have a"
+	line "BERRY."
+
+	para "The TAUROS huffs"
+	line "angrily."
+	done
+
+Route39TaurosCalmText:
+	text "The TAUROS exhales"
+	line "slowly."
+
+	para "It no longer sees"
+	line "you as a threat."
 	done
 
 SailorEugeneSeenText:
@@ -312,6 +417,32 @@ PokefanfJaimeAfterBattleText:
 	line "anywhere else."
 	done
 
+Route39GirlWarningText:
+	text "Hey!"
+
+	para "That TAUROS is"
+	line "dangerous!"
+
+	para "It attacks anyone"
+	line "who gets close."
+
+	para "Please…"
+	line "Don't provoke it."
+	done
+
+Route39GirlAfterText:
+	text "You actually"
+	line "stopped it…?"
+
+	para "I've never seen"
+	line "TAUROS calmly walk"
+	cont "away like that."
+
+	para "Maybe it just"
+	line "needed someone"
+	cont "strong enough."
+	done
+
 Route39SignText:
 	text "ROUTE 39"
 
@@ -360,10 +491,11 @@ Route39_MapEvents:
 	object_event 13, 29, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerSailorEugene, -1
 	object_event 10, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmDerek, -1
 	object_event 11, 19, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanfRuth, -1
-	object_event  3, 12, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  6, 11, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  4, 15, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  8, 13, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event  3, 12, SPRITE_MILTANK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event  6, 11, SPRITE_MILTANK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event  4, 15, SPRITE_MILTANK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event  8, 13, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route39TaurosScript, EVENT_BEAT_ROUTE39_TAUROS
 	object_event 13,  7, SPRITE_STANDING_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerPsychicNorman, -1
 	object_event  9,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39FruitTree, -1
 	object_event  4, 22, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TrainerPokefanfJaime, -1
+	object_event  8,  7, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_RED,	OBJECTTYPE_SCRIPT, 0, Route39GirlScript, -1
