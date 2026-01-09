@@ -132,7 +132,7 @@ KiwameChooseFireText:
 
 	para "A force that"
 	line "devours hesitation"
-	cont "and leaves resolve."
+	cont "and leaves power."
 
 	para "BLAST BURN is"
 	line "unmatched fury."

@@ -258,20 +258,27 @@ FisherTravisAfterBattleText:
 	done
 
 HexManiacTashaSeenText:
-	text "Get ready for the"
-	line "witching hour!"
+	text "The sea whispers."
+
+	para "It calls to me at"
+	line "night."
 	done
+
 
 HexManiacTashaBeatenText:
-	text "I'm bedazzled…"
+	text "Ah… it went"
+	line "silent."
 	done
 
+
 HexManiacTashaAfterBattleText:
-	text "You should try out"
-	line "doing a séance."
-	
-	para "It'd open your"
-	line "eyes."
+	text "The waves still"
+	line "sing."
+
+	para "You just have to"
+	line "listen."
+
+	para "I'm bedazzled…"
 	done
 
 CamperThomasSeenText:

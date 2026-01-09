@@ -5,6 +5,7 @@
 	const CERULEANGYM_SWIMMER_GIRL2
 	const CERULEANGYM_SWIMMER_GUY
 	const CERULEANGYM_GYM_GUIDE
+	const CERULEANGYM_PSYDUCK
 
 CeruleanGym_MapScripts:
 	def_scene_scripts
@@ -162,8 +163,8 @@ CeruleanGymGuideScript:
 	closetext
 	end
 
-CeruleanGymGolduckScript:
-	jumptext CeruleanGymGolduckText
+CeruleanGymPsyduckScript:
+	jumptext CeruleanGymPsyduckText
 
 CeruleanGymHiddenMachinePart:
 	hiddenitem MACHINE_PART, EVENT_FOUND_MACHINE_PART_IN_CERULEAN_GYM
@@ -458,8 +459,17 @@ CeruleanGymGuideWinText:
 	cont "great battle!"
 	done
 
-CeruleanGymGolduckText:
-	text "GOLDUCK: Goooo!"
+CeruleanGymPsyduckText:
+	text "PSYDUCK: Uuuuuuh?"
+
+	para "…"
+
+	para "…"
+
+	para "…"
+
+	para "…"
+	line "duuuuh?"
 	done
 
 CeruleanGym_MapEvents:
@@ -483,4 +493,4 @@ CeruleanGym_MapEvents:
 	object_event  1,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerSwimmerfBriana, EVENT_TRAINERS_IN_CERULEAN_GYM
 	object_event  8,  9, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermParker, EVENT_TRAINERS_IN_CERULEAN_GYM
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuideScript, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  4,  3, SPRITE_GOLDUCK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, CeruleanGymGolduckScript, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  4,  3, SPRITE_PSYDUCK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, CeruleanGymPsyduckScript, EVENT_TRAINERS_IN_CERULEAN_GYM

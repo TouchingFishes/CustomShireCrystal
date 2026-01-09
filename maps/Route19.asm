@@ -1,10 +1,14 @@
 	object_const_def
 	const ROUTE19_SWIMMER_GIRL
+	const ROUTE19_FISHER1
+	const ROUTE19_FISHER2
+	const ROUTE19_BLACK_BELT
 	const ROUTE19_SWIMMER_GUY1
 	const ROUTE19_SWIMMER_GUY2
-	const ROUTE19_SWIMMER_GUY3
 	const ROUTE19_ENGINEER1
 	const ROUTE19_ENGINEER2
+	const ROUTE19_SHELLDER1
+	const ROUTE19_SHELLDER2
 
 Route19_MapScripts:
 	def_scene_scripts
@@ -35,13 +39,35 @@ TrainerSwimmerfDawn:
 	closetext
 	end
 
-TrainerSwimmermHarold:
-	trainer SWIMMERM, HAROLD, EVENT_BEAT_SWIMMERM_HAROLD, SwimmermHaroldSeenText, SwimmermHaroldBeatenText, 0, .Script
+TrainerFisherTylor:
+	trainer FISHER, TYLOR, EVENT_BEAT_FISHER_TYLOR, FisherTylorSeenText, FisherTylorBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SwimmermHaroldAfterBattleText
+	writetext FisherTylorAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerFisherKaden:
+	trainer FISHER, KADEN, EVENT_BEAT_FISHER_KADEN, FisherKadenSeenText, FisherKadenBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext FisherKadenAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerBlackbeltAkio:
+	trainer BLACKBELT_T, AKIO, EVENT_BEAT_BLACKBELT_AKIO, BlackBeltAkioSeenText, BlackBeltAkioBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BlackBeltAkioAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -100,29 +126,17 @@ Route19Engineer2Script:
 	closetext
 	end
 
+Route19Shellder1Script:
+	jumptext Route19Shellder1Text
+
+Route19Shellder2Script:
+	jumptext Route19Shellder2Text
+
 Route19Sign:
 	jumptext Route19SignText
 
 CarefulSwimmingSign:
 	jumptext CarefulSwimmingSignText
-
-SwimmermHaroldSeenText:
-	text "Have you ever gone"
-	line "swimming in the"
-	cont "sea at night?"
-	done
-
-SwimmermHaroldBeatenText:
-	text "Glub…"
-	done
-
-SwimmermHaroldAfterBattleText:
-	text "At night, the sea"
-	line "turns black. It"
-
-	para "feels like it will"
-	line "swallow you up."
-	done
 
 SwimmermTuckerSeenText:
 	text "Pant, pant…"
@@ -163,6 +177,67 @@ SwimmerfDawnAfterBattleText:
 	line "man my boyfriend"
 
 	para "is! What a wimp!"
+	done
+
+FisherTylorSeenText:
+	text "Whoa, hey!"
+
+	para "You ever seen"
+	line "SHELLDER this"
+	cont "perfect?"
+	done
+
+FisherTylorBeatenText:
+	text "S-SHELLDER…!"
+	done
+
+FisherTylorAfterBattleText:
+	text "Doesn't matter."
+
+	para "SHELLDER is still"
+	line "the best."
+	done
+
+FisherKadenSeenText:
+	text "The tide is good."
+
+	para "That means strong"
+	line "#MON."
+	done
+
+FisherKadenBeatenText:
+	text "Heh. Fair catch."
+	done
+
+FisherKadenAfterBattleText:
+	text "I'll wait."
+
+	para "The sea always"
+	line "comes back."
+	done
+
+BlackBeltAkioSeenText:
+	text "I train under an"
+	line "old master."
+	done
+
+BlackBeltAkioBeatenText:
+	text "…I still have"
+	line "much to learn."
+	done
+
+BlackBeltAkioAfterBattleText:
+	text "The old man says"
+
+	para "strength means"
+	line "knowing your"
+	cont "limits."
+
+	para "His teachings are"
+	line "strict."
+
+	para "His morals are"
+	line "loose…"
 	done
 
 SwimmermJeromeSeenText:
@@ -216,6 +291,16 @@ Route19Engineer2Text_RocksCleared:
 	line "fishing again."
 	done
 
+Route19Shellder1Text:
+	text "SHELLDER: ell-der"
+	line "-der…"
+	done
+
+Route19Shellder2Text:
+	text "SHELLDER: Shell"
+	line "shell-shell!"
+	done
+
 Route19SignText:
 	text "ROUTE 19"
 
@@ -237,17 +322,22 @@ Route19_MapEvents:
 
 	def_warp_events
 	warp_event  7,  3, ROUTE_19_FUCHSIA_GATE, 3
+	warp_event 11, 47, FOCUS_PUNCH_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 11, 13, BGEVENT_READ, Route19Sign
+	bg_event  8, 12, BGEVENT_READ, Route19Sign
 	bg_event 11,  1, BGEVENT_READ, CarefulSwimmingSign
 
 	def_object_events
-	object_event  9, 23, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerSwimmerfDawn, -1
-	object_event 13, 28, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermHarold, -1
-	object_event 11, 17, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
-	object_event  8, 23, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermTucker, -1
+	object_event  3, 31, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerSwimmerfDawn, -1
+	object_event  7, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerFisherTylor, -1
+	object_event 14, 19, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerFisherKaden, -1
+	object_event 11, 38, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
+	object_event  2, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermTucker, -1
+	object_event 11, 43, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 0, TrainerBlackbeltAkio, -1
 	object_event  9,  5, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 1, Route19Engineer1Script, -1
 	object_event 11,  5, SPRITE_ENGINEER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 1, Route19Engineer2Script, -1
+	object_event  8, 23, SPRITE_SHELLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 1, Route19Shellder1Script, -1
+	object_event  6, 23, SPRITE_SHELLDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 1, Route19Shellder2Script, -1

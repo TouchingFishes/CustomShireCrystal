@@ -21,8 +21,8 @@ ChallengersCaveB2F_MapScripts:
 ChallengersCaveb2fKingsRock:
 	itemball KINGS_ROCK
 
-ChallengersCaveb2fSheerCold:
-	itemball TM_SHEER_COLD
+ChallengersCaveb2fSubstitute:
+	itemball TM_SUBSTITUTE
 
 ChallengersCaveb2fRock:
 	jumpstd SmashRockScript
@@ -348,7 +348,7 @@ ChallengersCaveB2F_MapEvents:
 	def_object_events
 	object_event  5, 30, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChallengersCaveb2fRock, -1
 	object_event  2, 20, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChallengersCaveb2fRock, -1
-	object_event  2, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb2fSheerCold, EVENT_GOT_TM_SHEER_COLD
+	object_event  2, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb2fSubstitute, EVENT_GOT_TM_SUBSTITUTE
 	object_event  7, 33, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ChallengersCaveb2fKingsRock, EVENT_CHALLENGERS_CAVE_B2F_KINGS_ROCK
 	object_event 16, 19, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerCamperGeorgie, -1
 	object_event 11, 22, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerBeautyCaroline, -1

@@ -62,7 +62,6 @@ SpriteMons:
 	dw MILTANK
 	dw LUXRAY
 	dw PIDGEOT
-	dw GOLDUCK
 	dw VULPIX
 	dw PICHU
 	assert_table_length NUM_POKEMON_SPRITES

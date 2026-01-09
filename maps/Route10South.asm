@@ -2,6 +2,7 @@
 	const ROUTE10SOUTH_HIKER
 	const ROUTE10SOUTH_POKEFAN_M
 	const ROUTE10SOUTH_HEX_MANIAC
+	const ROUTE10SOUTH_YOUNGSTER
 
 Route10South_MapScripts:
 	def_scene_scripts
@@ -40,6 +41,9 @@ TrainerHexManiacPeggy:
 	waitbutton
 	closetext
 	end
+
+Route10SouthYoungsterScript:
+	jumptextfaceplayer Route10SouthYoungsterText
 
 Route10Sign:
 	jumptext Route10SignText
@@ -106,6 +110,15 @@ HexManiacPeggyAfterBattleText:
 	line "never do."
 	done
 
+Route10SouthYoungsterText:
+	text "You need a #"
+	line "FLUTE to wake"
+	cont "sleeping #MON."
+
+	para "Every trainer has"
+	line "to know that!"
+	done
+
 Route10SignText:
 	text "ROUTE 10"
 
@@ -128,4 +141,5 @@ Route10South_MapEvents:
 	object_event 17,  8, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerHikerJim, -1
 	object_event  6, 18, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmRobert, -1
 	object_event  2, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 1, TrainerHexManiacPeggy, -1
-	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
+	object_event  6,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, Route10SouthYoungsterScript, -1
+	

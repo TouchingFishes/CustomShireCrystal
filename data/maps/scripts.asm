@@ -492,5 +492,10 @@ INCLUDE "maps/ViridianForest.asm"
 INCLUDE "maps/Route11Route12Gate.asm"
 INCLUDE "maps/CinnabarPokecenter1F.asm"
 INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
+INCLUDE "maps/FocusPunchHouse.asm"
+INCLUDE "maps/SeafoamIslandsB1F.asm"
+INCLUDE "maps/SeafoamIslandsB2F.asm"
+INCLUDE "maps/SeafoamIslandsB3F.asm"
+INCLUDE "maps/SeafoamIslandsB4F.asm"
 
 ENDSECTION

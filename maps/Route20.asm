@@ -1,7 +1,9 @@
 	object_const_def
 	const ROUTE20_SWIMMER_GIRL1
 	const ROUTE20_SWIMMER_GIRL2
-	const ROUTE20_SWIMMER_GUY
+	const ROUTE20_SWIMMER_GUY1
+	const ROUTE20_SWIMMER_GUY2
+	const ROUTE20_BOARDER
 
 Route20_MapScripts:
 	def_scene_scripts
@@ -42,6 +44,28 @@ TrainerSwimmermCameron:
 	endifjustbattled
 	opentext
 	writetext SwimmermCameronAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSwimmermHarold:
+	trainer SWIMMERM, HAROLD, EVENT_BEAT_SWIMMERM_HAROLD, SwimmermHaroldSeenText, SwimmermHaroldBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmermHaroldAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerBoarderGerardo:
+	trainer BOARDER, GERARDO, EVENT_BEAT_BOARDER_GERARDO, BoarderGerardoSeenText, BoarderGerardoBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BoarderGerardoAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -102,6 +126,42 @@ SwimmermCameronAfterBattleText:
 	cont "ponds and rivers."
 	done
 
+SwimmermHaroldSeenText:
+	text "Have you ever gone"
+	line "swimming in the"
+	cont "sea at night?"
+	done
+
+SwimmermHaroldBeatenText:
+	text "Glub…"
+	done
+
+SwimmermHaroldAfterBattleText:
+	text "At night, the sea"
+	line "turns black. It"
+
+	para "feels like it will"
+	line "swallow you up."
+	done
+
+BoarderGerardoSeenText:
+	text "Hey, wait a sec…"
+
+	para "Why isn't there"
+	line "any snow here?"
+	done
+
+BoarderGerardoBeatenText:
+	text "Guess I messed up."
+	done
+
+BoarderGerardoAfterBattleText:
+	text "SEAFOAM is cool…"
+
+	para "Just not that"
+	line "kind of cool."
+	done
+
 CinnabarGymSignText:
 	text "What does this"
 	line "sign say?"
@@ -114,14 +174,18 @@ Route20_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 38,  7, SEAFOAM_GYM, 1
+	warp_event 10,  9, SEAFOAM_GYM, 1
+	warp_event 54,  7, SEAFOAM_ISLANDS_B1F, 1
+	warp_event 44,  5, SEAFOAM_ISLANDS_B1F, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 37, 11, BGEVENT_READ, CinnabarGymSign
+	bg_event  9, 10, BGEVENT_READ, CinnabarGymSign
 
 	def_object_events
-	object_event 52,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
-	object_event 45, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLori, -1
-	object_event 12, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCameron, -1
+	object_event 71,  7, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
+	object_event 43, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLori, -1
+	object_event  7, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCameron, -1
+	object_event 26,  5, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermHarold, -1
+	object_event 49,  5, SPRITE_BOARDER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderGerardo, -1

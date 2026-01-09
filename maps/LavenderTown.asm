@@ -2,7 +2,6 @@
 	const LAVENDERTOWN_POKEFAN_M
 	const LAVENDERTOWN_HEX_MANIAC
 	const LAVENDERTOWN_GRAMPS
-	const LAVENDERTOWN_YOUNGSTER
 	const LAVENDERTOWN_GENTLEMAN
 
 LavenderTown_MapScripts:
@@ -23,9 +22,6 @@ LavenderTownHexManiacScript:
 
 LavenderTownGrampsScript:
 	jumptextfaceplayer LavenderTownGrampsText
-
-LavenderTownYoungsterScript:
-	jumptextfaceplayer LavenderTownYoungsterText
 
 LavenderTownHexScholarScript:
 	faceplayer
@@ -117,15 +113,6 @@ LavenderTownGrampsText:
 	para "their respects to"
 	line "the departed souls"
 	cont "of #MON."
-	done
-
-LavenderTownYoungsterText:
-	text "You need a #"
-	line "FLUTE to wake"
-	cont "sleeping #MON."
-
-	para "Every trainer has"
-	line "to know that!"
 	done
 
 HexScholarNotReadyText:
@@ -244,5 +231,4 @@ LavenderTown_MapEvents:
 	object_event 12,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavenderTownPokefanMScript, -1
 	object_event  2, 15, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LavenderTownHexManiacScript, -1
 	object_event 14, 12, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownGrampsScript, -1
-	object_event  7, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
 	object_event  6,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, LavenderTownHexScholarScript, -1

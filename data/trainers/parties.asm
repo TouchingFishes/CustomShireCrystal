@@ -2195,7 +2195,7 @@ BirdKeeperGroup:
 	next_list_item ; BIRD_KEEPER (15)
 	db "PERRY@", TRAINERTYPE_NORMAL
 	db 64 ;34
-	dw SKARMORY
+	dw TALONFLAME
 	db -1 ; end
 
 	next_list_item ; BIRD_KEEPER (16)
@@ -2267,13 +2267,9 @@ BirdKeeperGroup:
 
 	next_list_item ; BIRD_KEEPER (17)
 	db "BECK@", TRAINERTYPE_NORMAL
-	db 36
-	dw FLETCHINDA
-	db 34
-	dw SWABLU
-	db 36
-	dw FLETCHINDA
-	db 40
+	db 65
+	dw VOLTREAN
+	db 65
 	dw FEAROW
 	db -1 ; end
 
@@ -2752,28 +2748,28 @@ AceTrainerMGroup:
 
 	next_list_item ; ACE_TRAINERM (17)
 	db "KEVIN@", TRAINERTYPE_NORMAL
-	db 58 ;58
-	dw RHYHORN
-	db 58 ;new mon
-	dw RHYHORN
-	db 55 ;35
+	db 61 ;58
+	dw SANDSLASH
+	db 63 ;new mon
+	dw RHYDON
+	db 61 ;35
 	dw HARIYAMA
-	db 55 ;35
+	db 65 ;35
 	dw FORRETRESS
-	db 55 ;new mon
-	dw CHARIZARD
-	db 55 ;new mon
+	db 65 ;new mon
+	dw HAXORUS
+	db 67 ;new mon
 	dw BLASTOISE
 	db -1 ; end
 
-	next_list_item ; ACE_TRAINERM (18) unused
+	next_list_item ; ACE_TRAINERM (18) seafoam island b2f
 	db "STEVE@", TRAINERTYPE_NORMAL
-	db 14
-	dw BULBASAUR
-	db 14
-	dw CHARMANDER
-	db 14
-	dw SQUIRTLE
+	db 66
+	dw MR__MIME
+	db 66
+	dw WEAVILE
+	db 66
+	dw BLASTOISE
 	db -1 ; end
 
 	next_list_item ; ACE_TRAINERM (19)
@@ -3729,13 +3725,25 @@ SkierGroup:
 	dw DEWGONG
 	db -1 ; end
 
+	next_list_item ; SKIER (3)
+	db "LEXIE@", TRAINERTYPE_NORMAL
+	db 63
+	dw JYNX
+	db -1 ; end
+
+	next_list_item ; SKIER (4)
+	db "MADISON@", TRAINERTYPE_NORMAL
+	db 66
+	dw GLACEON
+	db -1 ; end
+
 	end_list_items
 
 TeacherGroup:
 	next_list_item ; TEACHER (1)
 	db "COLETTE@", TRAINERTYPE_NORMAL
-	db 36
-	dw CLEFAIRY
+	db 66
+	dw CLEFABLE
 	db -1 ; end
 
 	next_list_item ; TEACHER (2) Route 15
@@ -4056,8 +4064,6 @@ FisherGroup:
 	dw TENTACRUEL
 	db 57 ;new mon
 	dw TENTACRUEL
-	db 57 ;new mon
-	dw TENTACRUEL
 	db 59 ;new mon
 	dw WHISCASH
 	db -1 ; end
@@ -4339,17 +4345,21 @@ FisherGroup:
 
 	next_list_item ; FISHER (27)
 	db "TYLOR@", TRAINERTYPE_NORMAL
-	db 50
-	dw LANTURN
-	db 50
-	dw LANTURN
-	db 50
-	dw LANTURN
+	db 60
+	dw SHELLDER
+	db 60
+	dw SHELLDER
+	db 60
+	dw SHELLDER
+	db 62
+	dw CLOYSTER
+	db 62
+	dw CLOYSTER
 	db -1 ; end
 
 	next_list_item ; FISHER (28)
 	db "KADEN@", TRAINERTYPE_NORMAL
-	db 50
+	db 65
 	dw KINGLER
 	db -1 ; end
 
@@ -4508,12 +4518,8 @@ SwimmerMGroup:
 	dw SEADRA
 	db 58 ;28
 	dw SHARPEDO
-	db 60 ;30
-	dw TENTACRUEL
-	db 58 ;28
-	dw SEAKING
-	db 60 ;new mon
-	dw KINGLER
+	db 56 ;28
+	dw SEADRA
 	db -1 ; end
 
 	next_list_item ; SWIMMERM (15)
@@ -4728,11 +4734,11 @@ SwimmerFGroup:
 	next_list_item ; SWIMMERF (18)
 	db "DIANA@", TRAINERTYPE_NORMAL
 	db 58 ;37
-	dw POLITOED
+	dw LUVDISC
 	db 56 ;new mon
 	dw CLOYSTER
 	db 58 ;new mon
-	dw POLITOED
+	dw LUVDISC
 	db -1 ; end
 
 	next_list_item ; SWIMMERF (19)
@@ -4959,8 +4965,12 @@ SuperNerdGroup:
 
 	next_list_item ; SUPER_NERD (8)
 	db "PAT@", TRAINERTYPE_NORMAL
+	db 64 ;new mon
+	dw REUNICLUS
+	db 64 ;new mon
+	dw REUNICLUS
 	db 66 ;36
-	dw PORYGON
+	dw PORYGON2
 	db -1 ; end
 
 	next_list_item ; SUPER_NERD (9)
@@ -5511,7 +5521,7 @@ HikerGroup:
 	next_list_item ; HIKER (16)
 	db "KENNY@", TRAINERTYPE_NORMAL
 	db 51 ;27
-	dw RAPIDASH
+	dw SANDSLASH
 	db 49 ;29
 	dw URSARING
 	db 56 ;31
@@ -5876,14 +5886,14 @@ FirebreatherGroup:
 	dw CHARMELEON
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (3)
+	next_list_item ; FIREBREATHER (3) seafoam island b1f
 	db "NED@", TRAINERTYPE_NORMAL
-	db 15
-	dw KOFFING
-	db 16
-	dw GROWLITHE
-	db 15
-	dw KOFFING
+	db 62
+	dw NINETALES
+	db 64
+	dw WEEZING
+	db 66
+	dw TYPHLOSION
 	db -1 ; end
 
 	next_list_item ; FIREBREATHER (4) rock tunnel
@@ -6140,6 +6150,22 @@ BlackbeltGroup:
 	dw HITMONTOP
 	db -1 ; end
 
+	next_list_item ; BLACKBELT_T (11) route 19
+	db "AKIO@", TRAINERTYPE_ITEM_MOVES
+	db 66 
+	dw HITMONCHAN
+	dw BLACK_BELT_I
+	dw SKY_UPPERCUT, EARTHQUAKE, MEGA_PUNCH, MACH_PUNCH
+	db 66
+	dw HITMONLEE
+	dw BLACK_BELT_I
+	dw HI_JUMP_KICK, BULK_UP, MUD_SLAP, ROCK_TOMB
+	db 68
+	dw HARIYAMA
+	dw BLACK_BELT_I
+	dw SURF, CROSS_CHOP, ROCK_SLIDE, REST
+	db -1 ; end
+
 	end_list_items
 
 SECTION "Enemy Trainer Parties 3", ROMX
@@ -6331,11 +6357,13 @@ PsychicGroup:
 	db -1 ; end
 
 	next_list_item ; PSYCHIC_T (13)
-	db "CORBIN@", TRAINERTYPE_NORMAL
-	db 29
-	dw DROWZEE
-	db 33
-	dw HYPNO
+	db "CORBIN@", TRAINERTYPE_MOVES
+	db 57 ;new mon
+	dw GIRAFARIG
+	dw SHOCK_WAVE, BATON_PASS, CALM_MIND, TWIN_BEAM
+	db 57 ;new mon
+	dw GIRAFARIG
+	dw SHOCK_WAVE, BATON_PASS, CALM_MIND, TWIN_BEAM
 	db -1 ; end
 
 	next_list_item ; PSYCHIC_T (14)
@@ -7141,14 +7169,18 @@ BoarderGroup:
 
 	next_list_item ; BOARDER (4)
 	db "GERARDO@", TRAINERTYPE_NORMAL
-	db 65
-	dw DELIBIRD
-	db 64
-	dw CLOYSTER
-	db 64
-	dw CLOYSTER
-	db 67
+	db 62
 	dw DEWGONG
+	db 62
+	dw DEWGONG
+	db 64
+	dw VANILLUXE
+	db -1 ; end
+
+	next_list_item ; BOARDER (5)
+	db "DEANDRE@", TRAINERTYPE_NORMAL
+	db 69
+	dw ABOMASNOW
 	db -1 ; end
 
 	end_list_items
@@ -7282,6 +7314,9 @@ PokefanMGroup:
 	dw GOLD_BERRY
 	db 59 ;29
 	dw SEAKING
+	dw GOLD_BERRY
+	db 59 ;new mon
+	dw KINGLER
 	dw GOLD_BERRY
 	db 59 ;new mon
 	dw SLAKING
@@ -8229,9 +8264,10 @@ DragonTamerGroup:
 
 LadyGroup:
 	next_list_item ; LADY (1)
-	db "SARAH@", TRAINERTYPE_NORMAL
+	db "SARAH@", TRAINERTYPE_ITEM
 	db 13
 	dw VAPOREON
+	dw NUGGET
 	db -1 ; end
 
 	next_list_item ; LADY (2)
@@ -8271,9 +8307,10 @@ LadyGroup:
 
 RichBoyGroup:
 	next_list_item ; RICH_BOY (1)
-	db "WINSTON@", TRAINERTYPE_NORMAL
+	db "WINSTON@", TRAINERTYPE_ITEM
 	db 13
 	dw YANMA
+	dw NUGGET
 	db -1 ; end
 
 	next_list_item ; RICH_BOY (2)
@@ -8290,19 +8327,19 @@ RichBoyGroup:
 	db -1 ; end
 
 	next_list_item ; RICH_BOY (3)
-	db "MARCO@", TRAINERTYPE_MOVES
+	db "MARCO@", TRAINERTYPE_ITEM
 	db 67
-	dw GLISCOR
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw WEAVILE
+	dw NUGGET
 	db 67
 	dw ELECTIVIRE
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw NUGGET
 	db 69
-	dw CRENJOBO
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw CLAYDOL
+	dw NUGGET
 	db 69
 	dw FERALIGATR
-	dw ANCIENTPOWER, POISON_TAIL, HYPER_BEAM, EARTHQUAKE
+	dw NUGGET
 	db -1 ; end
 
 	next_list_item ; RICH_BOY (4) challengers cave b2f
@@ -8348,8 +8385,8 @@ RichBoyGroup:
 EngineerGroup:
 	next_list_item; ENGINEER (1)
 	db "VINCENT@", TRAINERTYPE_NORMAL
-	db 47 ;27
-	dw LUXIO
+	db 51 ;27
+	dw ELECTRODE
 	db 53 ;33
 	dw ELECTRODE
 	db 52 ;32
@@ -8530,8 +8567,8 @@ SoraGroup:
 	dw GENGAR
 	dw FIRE_PUNCH, SHADOW_BALL, THUNDERBOLT, ICE_PUNCH
 	db 73
-	dw CORSOREEF
-	dw ROCK_SLIDE, SURF, RECOVER, BLIZZARD
+	dw MILOTIC
+	dw HYPNOSIS, SURF, RECOVER, BLIZZARD
 	db 74
 	dw ESPEON
 	dw PSYCHIC_M, MAGICAL_FIRE, GROWTH, SHADOW_BALL
@@ -8539,8 +8576,8 @@ SoraGroup:
 	dw PENDRAGON
 	dw IRON_TAIL, DIG, POISON_TAIL, SUPERPOWER
 	db 76
-	dw ZAPDOS
-	dw THUNDERBOLT, CHARGE_BEAM, DRILL_PECK, AGILITY
+	dw TYRANITAR
+	dw THUNDERBOLT, EARTHQUAKE, STONE_EDGE, CRUNCH
 	db -1 ; end
 
 	end_list_items
@@ -8716,16 +8753,13 @@ CollectorGroup:
 	db -1 ; end
 
 	next_list_item ; COLLECTOR (4)
-	db "BRADY@", TRAINERTYPE_MOVES
-	db 77
-	dw KINGDRA
-	dw DRAGON_PULSE, SURF, ICE_BEAM, TWISTER
-	db 77
-	dw VOLCARONA
-	dw FLAMETHROWER, SILVER_WIND, PSYCHIC_M, GIGA_DRAIN
-	db 79
-	dw MEGANIUM
-	dw MAGICAL_LEAF, GRASSWHISTLE, EARTHQUAKE, ANCIENTPOWER
+	db "BRADY@", TRAINERTYPE_NORMAL
+	db 67
+	dw MANTINE
+	db 67
+	dw URSARING
+	db 69
+	dw DELIBIRD
 	db -1 ; end
 
 	next_list_item ; COLLECTOR (5)

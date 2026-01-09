@@ -172,5 +172,5 @@
 	tilecoll WATER, WATER, WALL, WALL ; ab
 	tilecoll FLOOR, FLOOR, WATER, WATER ; ac
 	tilecoll WATER, WATER, FLOOR, FLOOR ; ad
-	tilecoll WATER, WATER, WALL, WALL ; ae
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ae
 	tilecoll WATER, WATER, WALL, WALL ; af

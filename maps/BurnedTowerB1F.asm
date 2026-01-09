@@ -209,6 +209,9 @@ SoraScript_AfterBattle:
 	closetext
 	end
 
+SoraScript_Skitty:
+	jumptext SoraText_Skitty
+
 BurnedTowerB1FEusineText:
 	text "EUSINE: I dug a"
 	line "hole here, too…"
@@ -264,8 +267,11 @@ SoraScript_SoraBeforeText:
 	para "ruins. We like"
 	line "going on gentle"
 	cont "adventures. Would"
-	cont "you like to battle?"
-
+	
+	para "you like to enter-"
+	line "tain SKITTY with a"
+	cont "battle?"
+	
 	para "My SKITTY loves to"
 	line "watch me win!"
 	done
@@ -283,7 +289,7 @@ SoraScript_SoraDefeatText:
 	line "great time."
 	done
 
-SoraScript_Skitty:
+SoraText_Skitty:
 	text "CWA!"
 	done
 
