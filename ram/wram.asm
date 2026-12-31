@@ -2535,6 +2535,17 @@ wDudeKeyItems:: ds 18 + 1
 
 wDudeNumBalls:: db
 wDudeBalls:: ds 2 * 4 + 1
+
+NEXTU
+; move reminder
+; wMoveReminderList holds 1-based slots into wMoveReminderMoves (16-bit move
+; indexes), so the scrolling menu never needs an 8-bit ID for the whole list.
+wMoveReminderCount:: db
+wMoveReminderList:: ds MAX_REMINDER_MOVES + 1
+wMoveReminderMoves:: ds MAX_REMINDER_MOVES * 2
+wMoveReminderLevel:: db
+wMoveReminderBank:: db
+wMoveReminderPayment:: db
 ENDU
 
 wd430:: ; mobile

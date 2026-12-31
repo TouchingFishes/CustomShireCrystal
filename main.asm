@@ -143,13 +143,17 @@ SECTION "bankB", ROMX
 
 INCLUDE "engine/battle/trainer_huds.asm"
 INCLUDE "engine/battle/ai/redundant.asm"
-INCLUDE "engine/events/move_deleter.asm"
 INCLUDE "engine/link/mystery_gift_2.asm"
 INCLUDE "engine/items/tmhm.asm"
 INCLUDE "engine/pokemon/print_move_description.asm"
 INCLUDE "engine/events/pokerus/pokerus.asm"
 INCLUDE "engine/battle/start_battle.asm"
 INCLUDE "engine/gfx/place_graphic.asm"
+
+
+SECTION "Move Deleter", ROMX
+
+INCLUDE "engine/events/move_deleter.asm"
 
 
 SECTION "Enemy Trainers", ROMX
@@ -691,6 +695,11 @@ INCLUDE "data/pokemon/body_data.asm"
 SECTION "newBank", ROMX
 
 INCLUDE "data/trainers/class_names.asm"
+
+
+SECTION "Move Reminder", ROMX
+
+INCLUDE "engine/events/move_reminder.asm"
 
 
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]

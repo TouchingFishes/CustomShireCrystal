@@ -5,7 +5,7 @@ MoveDeletion:
 	jr c, .declined
 	ld hl, .DeleterAskWhichMonText
 	call PrintText
-	farcall SelectMonFromParty
+	xcall SelectMonFromParty
 	jr c, .declined
 	ld a, [wCurPartySpecies]
 	cp EGG
@@ -20,7 +20,7 @@ MoveDeletion:
 	ld hl, .DeleterAskWhichMoveText
 	call PrintText
 	call LoadStandardMenuHeader
-	farcall ChooseMoveToDelete
+	xcall ChooseMoveToDelete
 	push af
 	call ReturnToMapWithSpeechTextbox
 	pop af
