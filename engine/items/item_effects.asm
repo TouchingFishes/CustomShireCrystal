@@ -354,7 +354,6 @@ PokeBallEffect:
 
 	ld [wFinalCatchRate], a
 	ld a, [wTempEnemyMonSpecies]
-	ld [wEnemyMonSpecies], a
 	ld [wWildMon], a
 
 	call Wait20Frames

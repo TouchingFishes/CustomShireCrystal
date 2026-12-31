@@ -32,7 +32,13 @@ DoBattle:
 .not_linked
 	ld a, [wBattleMode]
 	dec a
-	jr z, .wild
+	jr nz, .trainer
+	; a wild mon skips NewEnemyMonStatus, but Fake Out still needs its first turn
+	ld a, 2
+	ld [wEnemyFirstTurn], a
+	jr .wild
+
+.trainer
 	xor a
 	ld [wEnemySwitchMonIndex], a
 	call NewEnemyMonStatus
@@ -53,9 +59,9 @@ DoBattle:
 	call SafeLoadTempTilemapToTilemap
 	ld a, [wBattleType]
 	cp BATTLETYPE_DEBUG
-	jr z, .tutorial_debug
+	jmp z, BattleMenu
 	cp BATTLETYPE_TUTORIAL
-	jr z, .tutorial_debug
+	jmp z, BattleMenu
 	xor a
 	ld [wCurPartyMon], a
 .loop2
@@ -92,13 +98,13 @@ DoBattle:
 	call EmptyBattleTextbox
 	call LoadTilemapToTempTilemap
 	call SetPlayerTurn
-	call SpikesDamage
+	call SpikesDamage_NoAbility
 	ld a, [wLinkMode]
 	and a
-	jr z, BattleTurn
+	jr z, .start_battle
 	ldh a, [hSerialConnectionStatus]
 	cp USING_INTERNAL_CLOCK
-	jr nz, BattleTurn
+	jr nz, .start_battle
 	xor a
 	ld [wEnemySwitchMonIndex], a
 	call NewEnemyMonStatus
@@ -106,11 +112,11 @@ DoBattle:
 	call BreakAttraction
 	call EnemySwitch
 	call SetEnemyTurn
-	call SpikesDamage
+	call SpikesDamage_NoAbility
+.start_battle
+	; Gen 3: the leads' switch-in abilities activate in speed order
+	farcall RunBattleStartAbilities
 	jr BattleTurn
-
-.tutorial_debug
-	jmp BattleMenu
 
 WildFled_EnemyFled_LinkBattleCanceled:
 	call SafeLoadTempTilemapToTilemap
@@ -156,6 +162,12 @@ BattleTurn:
 	ld [wEnemyJustGotFrozen], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
+	ld [wPlayerTurnStatus], a
+	ld [wEnemyTurnStatus], a
+	ld hl, wPlayerFirstTurn
+	call CountDownFirstTurn
+	ld hl, wEnemyFirstTurn
+	call CountDownFirstTurn
 
 	call HandleBerserkGene
 	call UpdateBattleMonInParty
@@ -183,6 +195,9 @@ BattleTurn:
 	ret c
 
 	call DetermineMoveOrder
+	push af
+	farcall FocusPunchSetUp
+	pop af
 	jr c, .false
 	call Battle_EnemyFirst
 	jr .proceed
@@ -201,7 +216,17 @@ BattleTurn:
 	ld a, [wBattleEnded]
 	and a
 	ret nz
-	jr .loop
+	jmp .loop
+
+CountDownFirstTurn:
+; Gen 3 isFirstTurn: 2 on switch-in, so a mon's first turn on the field ends
+; with it at 1 (Speed Boost skips the turn it switched in on), and Fake Out
+; only works while it's non-zero.
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	ret
 
 HandleBetweenTurnEffects:
 	ldh a, [hSerialConnectionStatus]
@@ -213,6 +238,9 @@ HandleBetweenTurnEffects:
 	call CheckFaint_PlayerThenEnemy
 	ret c
 	call HandleWeather
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	call HandleBlackSludge
 	call CheckFaint_PlayerThenEnemy
 	ret c
 	call HandleWrap
@@ -232,6 +260,9 @@ HandleBetweenTurnEffects:
 	call HandleWeather
 	call CheckFaint_EnemyThenPlayer
 	ret c
+	call HandleBlackSludge
+	call CheckFaint_EnemyThenPlayer
+	ret c
 	call HandleWrap
 	call CheckFaint_EnemyThenPlayer
 	ret c
@@ -240,16 +271,20 @@ HandleBetweenTurnEffects:
 	ret c
 
 .NoMoreFaintingConditions:
+	farcall HandleWishAndIngrain
+	; Rain Dish, Shed Skin, Speed Boost and Truant
+	farcall HandleEndTurnAbilities
 	call HandleLeftovers
 	call HandleMysteryberry
 	call HandleDefrost
 	call HandleSafeguard
 	call HandleScreens
-	call HandleStatBoostingHeldItems
+	farcall HandleEndTurnPinchBerries
 	call HandleHealingItems
 	call UpdateBattleMonInParty
 	call LoadTilemapToTempTilemap
-	jmp HandleEncore
+	call HandleEncore
+	farjp HandleUproarTauntYawn
 
 HasAnyoneFainted:
 	call HasPlayerFainted
@@ -460,7 +495,7 @@ DetermineMoveOrder:
 	farcall AI_Switch
 	call SetEnemyTurn
 	call SpikesDamage
-	jmp .enemy_first
+	jr .enemy_first
 
 .use_move
 	ld a, [wBattlePlayerAction]
@@ -517,10 +552,8 @@ DetermineMoveOrder:
 	cp c
 	jr c, .enemy_first
 .speed_check
-	ld de, wBattleMonSpeed
-	ld hl, wEnemyMonSpeed
-	ld c, 2
-	call CompareBytes
+	; Swift Swim and Chlorophyll double Speed in rain and sun
+	farcall CompareBattleSpeeds
 	jr z, .speed_tie
 	jr nc, .player_first
 	jr .enemy_first
@@ -763,6 +796,15 @@ TryEnemyFlee:
 	bit SUBSTATUS_CANT_RUN, a
 	jr nz, .Stay
 
+	; Ingrain
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_INGRAIN, a
+	jr nz, .Stay
+
+	; Shadow Tag, Arena Trap and Magnet Pull (Skittish still gets away)
+	farcall CheckEnemyFleeTrapAbility
+	jr nz, .Stay
+
 	ld a, [wEnemyWrapCount]
 	and a
 	jr nz, .Stay
@@ -821,6 +863,7 @@ CompareMovePriority:
 	ld a, [wCurEnemyMove]
 	call GetMovePriority
 	pop bc
+	farcall GaleWingsPriority
 	cp b
 	ret
 
@@ -885,6 +928,9 @@ Battle_EnemyFirst:
 	call ResidualDamage
 	jmp z, HandleEnemyMonFaint
 	call RefreshBattleHuds
+	; Liquid Ooze can make the seeder faint during the residual damage
+	call HasPlayerFainted
+	jmp z, HandlePlayerMonFaint
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
 	ld a, [wForcedSwitch]
 	and a
@@ -907,6 +953,14 @@ Battle_PlayerFirst:
 	call SetEnemyTurn
 	farcall AI_SwitchOrTryItem
 	push af
+	; Spikes can knock out the mon the AI just switched in (Battle_EnemyFirst
+	; catches this in ResidualDamage before the player moves)
+	call HasEnemyFainted
+	jr nz, .enemy_still_up
+	pop af
+	jmp HandleEnemyMonFaint
+
+.enemy_still_up
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
 	pop bc
 	ld a, [wForcedSwitch]
@@ -925,6 +979,9 @@ Battle_PlayerFirst:
 	call RefreshBattleHuds
 	pop af
 	jr c, .switched_or_used_item
+	; Liquid Ooze can make the seeder faint during the residual damage
+	call HasEnemyFainted
+	jmp z, HandleEnemyMonFaint
 	call LoadTilemapToTempTilemap
 	call TryEnemyFlee
 	jmp c, WildFled_EnemyFled_LinkBattleCanceled
@@ -1002,6 +1059,27 @@ ResidualDamage:
 	and 1 << PSN | 1 << BRN
 	jr z, .did_psn_brn
 
+	; Magic Guard takes no poison or burn damage, but Toxic still counts up
+	ld b, a
+	call CheckUserMagicGuard
+	ld a, b
+	jr nz, .no_magic_guard
+	ld de, wPlayerToxicCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .magic_guard_toxic
+	ld de, wEnemyToxicCount
+.magic_guard_toxic
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVar
+	bit SUBSTATUS_TOXIC, a
+	jr z, .did_psn_brn
+	ld a, [de]
+	inc a
+	ld [de], a
+	jr .did_psn_brn
+
+.no_magic_guard
 	ld hl, HurtByPoisonText
 	ld de, ANIM_PSN
 	and 1 << BRN
@@ -1052,6 +1130,9 @@ ResidualDamage:
 	call GetBattleVarAddr
 	bit SUBSTATUS_LEECH_SEED, [hl]
 	jr z, .not_seeded
+	; nothing is sapped from Magic Guard
+	call CheckUserMagicGuard
+	jr z, .not_seeded
 
 	call SwitchTurnCore
 	xor a
@@ -1067,13 +1148,42 @@ ResidualDamage:
 	call SubtractHPFromUser
 	ld a, $1
 	ldh [hBGMapMode], a
+	; Liquid Ooze hurts the seeder instead of healing it
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp LIQUID_OOZE
+	jr z, .liquid_ooze
+	; the seeder's Big Root
+	call SwitchTurnCore
+	farcall BigRootBoostBC
+	call SwitchTurnCore
 	call RestoreHP
 	ld hl, LeechSeedSapsText
 	call StdBattleTextbox
+	jr .not_seeded
+
+.liquid_ooze
+	call GetEighthMaxHP
+	call SwitchTurnCore
+	; a seeder with Magic Guard isn't hurt
+	call CheckUserMagicGuard
+	jr z, .seeder_magic_guard
+	call SubtractHPFromUser
+	call SwitchTurnCore
+	ld hl, AbilityText_SuckedLiquidOoze
+	farcall UserAbilityTextbox
+	jr .not_seeded
+
+.seeder_magic_guard
+	call SwitchTurnCore
 .not_seeded
 
 	call HasUserFainted
 	jr z, .fainted
+
+	; Nightmare and Curse don't hurt Magic Guard
+	call CheckUserMagicGuard
+	jr z, .not_cursed
 
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
@@ -1237,6 +1347,9 @@ HandleWrap:
 	call GetMoveName
 	dec [hl]
 	jr z, .release_from_bounds
+	; Magic Guard stays trapped, but takes no damage
+	call CheckUserMagicGuard
+	ret z
 
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
@@ -1267,6 +1380,66 @@ SwitchTurnCore:
 	ldh [hBattleTurn], a
 	ret
 
+HoldsSafetyGoggles:
+; z if the user holds Safety Goggles (no sandstorm or hail damage)
+	farcall GetUserItem
+	ld a, b
+	cp HELD_SAFETY_GOGGLES
+	ret
+
+HandleBlackSludge:
+; Black Sludge (Gen 4): Poison types restore 1/16 of their max HP, anything
+; else loses 1/8
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .DoEnemyFirst
+	call SetPlayerTurn
+	call .do_it
+	call SetEnemyTurn
+	jr .do_it
+
+.DoEnemyFirst:
+	call SetEnemyTurn
+	call .do_it
+	call SetPlayerTurn
+.do_it
+	call HasUserFainted
+	ret z
+	farcall GetUserItem
+	ld a, b
+	cp HELD_BLACK_SLUDGE
+	ret nz
+	ld a, [hl]
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	ld c, POISON
+	farcall CheckUserType
+	jr nz, .hurt
+	ld hl, wBattleMonHP
+	ld de, wBattleMonMaxHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld hl, wEnemyMonHP
+	ld de, wEnemyMonMaxHP
+.got_hp
+	ld c, 2
+	call CompareBytes
+	ret z ; already at full HP
+	call GetSixteenthMaxHP
+	call SwitchTurnCore
+	call RestoreHP
+	ld hl, BattleText_TargetRecoveredWithItem
+	jmp StdBattleTextbox
+
+.hurt
+	call CheckUserMagicGuard
+	ret z
+	call GetEighthMaxHP
+	call SubtractHPFromUser
+	ld hl, Gen3Text_HurtByItem
+	jmp StdAbilityTextbox
+
 HandleLeftovers:
 	ldh a, [hSerialConnectionStatus]
 	cp USING_EXTERNAL_CLOCK
@@ -1290,7 +1463,23 @@ HandleLeftovers:
 	call GetItemName
 	ld a, b
 	cp HELD_LEFTOVERS
+	jr z, .leftovers
+	; the Big Mushroom is Leftovers for Paras and Parasect
+	cp HELD_BIG_MUSHROOM
 	ret nz
+	ld hl, wBattleMonSpecies
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_species
+	ld hl, wEnemyMonSpecies
+.got_species
+	ld a, [hl]
+	call GetPokemonIndexFromID
+	cphl16 PARAS
+	jr z, .leftovers
+	cphl16 PARASECT
+	ret nz
+.leftovers
 
 	ld hl, wBattleMonHP
 	ldh a, [hBattleTurn]
@@ -1492,17 +1681,29 @@ HandleFutureSight:
 	ret z
 	dec a
 	ld [hl], a
-	cp $1
+	dec a
 	ret nz
 
+	ld hl, wPlayerDoomDesire
+	call GetUserPairAddr
+	ld a, [hl]
+	and a
 	ld hl, BattleText_TargetWasHitByFutureSight
+	ld bc, FUTURE_SIGHT
+	jr z, .got_move
+	ld hl, BattleText_TargetTookDoomDesire
+	ld bc, DOOM_DESIRE
+.got_move
+	push bc
 	call StdBattleTextbox
+	pop bc
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
 	push af
 	push hl
-	ld hl, FUTURE_SIGHT
+	ld h, b
+	ld l, c
 	call GetMoveIDFromIndex
 	pop hl
 	ld [hl], a
@@ -1691,6 +1892,9 @@ HandleWeather:
 	ret z
 
 	ld hl, wWeatherCount
+	ld a, [hl]
+	cp PERMANENT_WEATHER
+	jr z, .continues
 	dec [hl]
 	jr nz, .continues
 
@@ -1707,7 +1911,7 @@ HandleWeather:
 	call .PlayWeatherAnimation
 
 ;check_sandstorm
-	ld a, [wBattleWeather]
+	call GetActiveWeather ; no damage under Cloud Nine/Air Lock
 	cp WEATHER_SANDSTORM
 	jr nz, .check_hail
 
@@ -1729,8 +1933,19 @@ HandleWeather:
 .SandstormDamage:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
+	bit SUBSTATUS_UNDERGROUND, a ; also Dive
 	ret nz
+
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SAND_FORCE
+	ret z
+	cp OVERCOAT
+	ret z
+	cp MAGIC_GUARD
+	ret z
+	call HoldsSafetyGoggles
+	ret z
 
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
@@ -1761,7 +1976,7 @@ HandleWeather:
 	jmp StdBattleTextbox
 
 .check_hail
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_HAIL
 	ret nz
 
@@ -1783,8 +1998,20 @@ HandleWeather:
 .HailDamage:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
+	bit SUBSTATUS_UNDERGROUND, a ; also Dive
 	ret nz
+
+	; Ice Body heals in hail instead (see HandleEndTurnAbilities)
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp ICE_BODY
+	ret z
+	cp OVERCOAT
+	ret z
+	cp MAGIC_GUARD
+	ret z
+	call HoldsSafetyGoggles
+	ret z
 
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
@@ -1854,6 +2081,15 @@ HandleWeather:
 	dw BattleText_TheSunlightFaded
 	dw BattleText_TheSandstormSubsided
 	dw BattleText_TheHailStopped
+
+PlayWeatherAnimation:
+; Play the current weather's animation (for weather abilities).
+	ldh a, [hBattleTurn]
+	push af
+	call HandleWeather.PlayWeatherAnimation
+	pop af
+	ldh [hBattleTurn], a
+	ret
 
 SubtractHPFromTarget:
 	call SubtractHP
@@ -3143,6 +3379,7 @@ CheckWhetherSwitchmonIsPredetermined:
 
 ResetEnemyBattleVars:
 ; and draw empty Textbox
+	farcall EnemyNaturalCure
 	xor a
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
@@ -3372,6 +3609,7 @@ LoadEnemyMonToSwitchTo:
 	ld [wTempEnemyMonSpecies], a
 	ld [wCurPartySpecies], a
 	call LoadEnemyMon
+	xcall EnemyMonEntersInForm
 
 	ld a, [wCurPartySpecies]
 	call GetPokemonIndexFromID
@@ -3528,13 +3766,16 @@ ShowSetEnemyMonAndSendOutAnimation:
 
 	hlcoord 12, 0
 	lb de, $0, ANIM_MON_SLOW
+	; animate the pic of its form (a busted Disguise mon comes back busted)
+	ld a, [wEnemyMonSpecies]
+	ld [wCurPartySpecies], a
 	predef AnimateFrontpic
 	jr .skip_cry
 
 .cry_no_anim
 	ld a, $f
 	ld [wCryTracks], a
-	ld a, [wTempEnemyMonSpecies]
+	ld a, [wEnemyMonSpecies]
 	call PlayStereoCry
 
 .skip_cry
@@ -3579,6 +3820,29 @@ endr
 	ld [wEnemyTurnsTaken], a
 	ld hl, wPlayerSubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
+	ld hl, wEnemyFirstTurn
+	ld b, 0
+	; fallthrough
+
+ResetGen3BattlerState:
+; Reset the Gen 3 state of a mon entering the field. hl = its first-turn
+; byte (wPlayerFirstTurn or wEnemyFirstTurn); keep the GEN3STATUS_* flags in b.
+	ld [hl], 2 ; first turn on the field
+	ld c, 5 ; Taunt, Yawn, Uproar and Stockpile counters, and the Stockpile stat gains
+	xor a
+.loop
+	inc hl
+	inc hl
+	ld [hl], a
+	dec c
+	jr nz, .loop
+	inc hl
+	inc hl
+	ld a, [hl]
+	and b
+	ld [hli], a ; GEN3STATUS_* flags
+	inc hl
+	ld [hl], 0 ; TURNSTATUS_* flags
 	ret
 
 ResetEnemyStatLevels:
@@ -3662,14 +3926,18 @@ TryToRunAwayFromBattle:
 	dec a
 	jmp nz, .cant_run_from_trainer
 
-	ld a, [wEnemySubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
-	jmp nz, .cant_escape
+	; Skittish always gets away, and Shadow Tag, Arena Trap and
+	; Magnet Pull trap the player's mon (Smoke Ball still works)
+	push hl ; the Speed pointers, read at .no_flee_item
+	push de
+	farcall CheckFleeAbilities
+	pop de
+	pop hl
+	jmp c, .can_escape
+	jmp nz, .failed_to_flee
 
-	ld a, [wPlayerWrapCount]
-	and a
-	jmp nz, .cant_escape
-
+	; Smoke Ball also gets away from Mean Look, trapping moves and Ingrain
+	; (pokefirered's IsRunningFromBattleImpossible)
 	push hl
 	push de
 	ld a, [wBattleMonItem]
@@ -3689,6 +3957,19 @@ TryToRunAwayFromBattle:
 	jmp .can_escape
 
 .no_flee_item
+	ld a, [wEnemySubStatus5]
+	bit SUBSTATUS_CANT_RUN, a
+	jmp nz, .cant_escape
+
+	; Ingrain
+	ld a, [wPlayerGen3Status]
+	bit GEN3STATUS_INGRAIN, a
+	jr nz, .cant_escape
+
+	ld a, [wPlayerWrapCount]
+	and a
+	jr nz, .cant_escape
+
 	ld a, [wNumFleeAttempts] ; no-optimize Inefficient WRAM increment/decrement
 	inc a
 	ld [wNumFleeAttempts], a
@@ -3764,6 +4045,7 @@ TryToRunAwayFromBattle:
 
 .print_inescapable_text
 	call StdBattleTextbox
+.failed_to_flee
 	ld a, TRUE
 	ld [wFailedToFlee], a
 	call LoadTilemapToTempTilemap
@@ -3849,7 +4131,54 @@ InitBattleMon:
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_ATK
 	rst CopyBytes
 	call ApplyStatusEffectOnPlayerStats
+	call SetBattleMonAbility
+	ld a, [wCurBattleMon]
+	ld hl, wPlayerKnockedOff
+	ld de, wBattleMonItem
+	call ClearKnockedOffItem
+	xcall BattleMonEntersInForm
 	jmp BadgeStatBoosts
+
+SetBattleMonAbility:
+; Cache the battle mon's ability. Trace, Role Play, Skill Swap and
+; Transform overwrite the cached value until the mon leaves the field.
+	ld hl, wBattleMonPersonality
+	ld a, [wBattleMonSpecies]
+	ld de, wPlayerAbility
+	jr SetBattlerAbility
+
+SetEnemyMonAbility:
+	ld hl, wEnemyMonPersonality
+	ld a, [wEnemyMonSpecies]
+	ld de, wEnemyAbility
+	; fallthrough
+
+SetBattlerAbility:
+	ld c, a
+	call GetAbility
+	ld [de], a
+	ret
+
+ClearEnemyKnockedOffItem:
+	ld a, [wCurPartyMon]
+	ld hl, wEnemyKnockedOff
+	ld de, wEnemyMonItem
+	; fallthrough
+
+ClearKnockedOffItem:
+; Clear the battle mon's item at de if Knock Off took the item of party slot a
+; earlier in the battle (pokefirered's knockedOffMons bits at hl).
+	ld c, a
+	ld a, [hl]
+	inc c
+.loop
+	rrca
+	dec c
+	jr nz, .loop
+	ret nc
+	xor a
+	ld [de], a
+	ret
 
 BattleCheckPlayerShininess:
 	call GetPartyMonShiny
@@ -3936,6 +4265,8 @@ InitEnemyMon:
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_ATK
 	rst CopyBytes
 	call ApplyStatusEffectOnEnemyStats
+	call SetEnemyMonAbility
+	call ClearEnemyKnockedOffItem
 	ld hl, wBaseType1
 	ld de, wEnemyMonType1
 	ld a, [hli]
@@ -3962,6 +4293,7 @@ SwitchPlayerMon:
 	call ClearSprites
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
+	farcall PlayerNaturalCure
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
@@ -4066,7 +4398,9 @@ endr
 	ld [wPlayerTurnsTaken], a
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
-	ret
+	ld hl, wPlayerFirstTurn
+	ld b, 0
+	jmp ResetGen3BattlerState
 
 BreakAttraction:
 	ld hl, wPlayerSubStatus1
@@ -4076,6 +4410,12 @@ BreakAttraction:
 	ret
 
 SpikesDamage:
+; The mon that just switched in (the user) takes Spikes damage,
+; then its switch-in ability activates (Gen 3 order).
+	call SpikesDamage_NoAbility
+	farjp RunSwitchInAbilityAfterSwitch
+
+SpikesDamage_NoAbility:
 	ld hl, wPlayerScreens
 	ld de, wBattleMonType
 	ld bc, UpdatePlayerHUD
@@ -4097,6 +4437,18 @@ SpikesDamage:
 	inc de
 	ld a, [de]
 	cp FLYING
+	ret z
+
+	; Neither are Levitate users, and Magic Guard takes no damage.
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp LEVITATE
+	ret z
+	cp MAGIC_GUARD
+	ret z
+
+	; Nor Air Balloon holders.
+	farcall UserHoldsAirBalloon
 	ret z
 
 	push bc
@@ -4381,74 +4733,6 @@ UseConfusionHealingItem:
 	ld [hl], a
 	ret
 
-HandleStatBoostingHeldItems:
-; The effects handled here are not used in-game.
-	ldh a, [hSerialConnectionStatus]
-	cp USING_EXTERNAL_CLOCK
-	jr z, .player_1
-	call .DoPlayer
-	jr .DoEnemy
-
-.player_1
-	call .DoEnemy
-; fallthrough
-.DoPlayer:
-	call GetPartymonItem
-	xor a
-	jr .HandleItem
-
-.DoEnemy:
-	call GetOTPartymonItem
-	ld a, $1
-.HandleItem:
-	ldh [hBattleTurn], a
-	ld d, h
-	ld e, l
-	push de
-	push bc
-	ld a, [bc]
-	ld b, a
-	farcall GetItemHeldEffect
-	ld hl, HeldStatUpItems
-.loop
-	ld a, [hli]
-	cp -1
-	jr z, .finish
-	inc hl
-	inc hl
-	cp b
-	jr nz, .loop
-	pop bc
-	ld a, [bc]
-	ld [wNamedObjectIndex], a
-	push bc
-	dec hl
-	dec hl
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld a, BANK(BattleCommand_AttackUp)
-	call FarCall_hl
-	pop bc
-	pop de
-	ld a, [wFailedMessage]
-	and a
-	ret nz
-	xor a
-	ld [bc], a
-	ld [de], a
-	call GetItemName
-	ld hl, BattleText_UsersStringBuffer1Activated
-	call StdBattleTextbox
-	farjp BattleCommand_StatUpMessage
-
-.finish
-	pop bc
-	pop de
-	ret
-
-INCLUDE "data/battle/held_stat_up.asm"
-
 GetPartymonItem:
 	ld hl, wPartyMon1Item
 	ld a, [wCurBattleMon]
@@ -4558,18 +4842,10 @@ PrintPlayerHUD:
 	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1IVs
 	call GetPartyLocation
+	; the IVs and the personality (GetGender reads the gender from it)
 	ld de, wTempMonIVs
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hl]
-	ld [de], a
+	ld bc, wPartyMon1PP - wPartyMon1IVs
+	rst CopyBytes
 	ld hl, wBattleMonLevel
 	ld de, wTempMonLevel
 	ld bc, wTempMonStructEnd - wTempMonLevel
@@ -5025,7 +5301,14 @@ TryPlayerSwitch:
 	jr nz, .trapped
 	ld a, [wEnemySubStatus5]
 	bit SUBSTATUS_CANT_RUN, a
+	jr nz, .trapped
+	ld a, [wPlayerGen3Status]
+	bit GEN3STATUS_INGRAIN, a
+	jr nz, .trapped
+	; Shadow Tag, Arena Trap and Magnet Pull
+	farcall CheckSwitchTrapAbility
 	jr z, .try_switch
+	jmp BattleMenuPKMN_Loop
 
 .trapped
 	ld hl, BattleText_MonCantBeRecalled
@@ -5110,6 +5393,8 @@ BattleMonEntrance:
 	call SetEnemyTurn
 	call PursuitSwitch
 	call nc, RecallPlayerMon
+	ld a, [wLastPlayerMon]
+	farcall PlayerNaturalCure
 
 	hlcoord 9, 7
 	lb bc, 5, 11
@@ -5140,10 +5425,15 @@ PassedBattleMonEntrance:
 	lb bc, 5, 11
 	call ClearBox
 
+	ld a, [wCurBattleMon]
+	farcall PlayerNaturalCure
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
 	call InitBattleMon
+	ld hl, wPlayerFirstTurn
+	ld b, 1 << GEN3STATUS_INGRAIN ; Baton Pass passes on Ingrain
+	call ResetGen3BattlerState
 	xor a ; FALSE
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	call ApplyStatLevelMultiplierOnAllStats
@@ -5299,9 +5589,9 @@ MoveSelectionScreen:
 	ldh [hBGMapMode], a
 	call ScrollingMenuJoypad
 	bit B_PAD_UP, a
-	jr nz, .pressed_up
+	jmp nz, .pressed_up
 	bit B_PAD_DOWN, a
-	jr nz, .pressed_down
+	jmp nz, .pressed_down
 	bit B_PAD_SELECT, a
 	jmp nz, .pressed_select
 	bit B_PAD_B, a
@@ -5348,6 +5638,12 @@ MoveSelectionScreen:
 	dec a
 	cp c
 	jr z, .move_disabled
+	; Taunt and Imprison
+	ld hl, wBattleMonMoves
+	add hl, bc
+	ld a, [hl]
+	farcall CheckPlayerMoveRestricted
+	jr c, .move_restricted
 	ld a, [wUnusedPlayerLockedMove]
 	and a
 	jr nz, .skip2
@@ -5366,6 +5662,14 @@ MoveSelectionScreen:
 .move_disabled
 	ld hl, BattleText_TheMoveIsDisabled
 	jr .place_textbox_start_over
+
+.move_restricted
+	push hl
+	call ClearSprites
+	pop hl
+	call StdAbilityTextbox
+	call SafeLoadTempTilemapToTilemap
+	jmp MoveSelectionScreen
 
 .no_pp_left
 	ld hl, BattleText_TheresNoPPLeftForThisMove
@@ -5577,42 +5881,12 @@ CheckPlayerHasUsableMoves:
 	ld hl, STRUGGLE
 	call GetMoveIDFromIndex
 	ld [wCurPlayerMove], a
-	ld a, [wPlayerDisableCount]
-	and a
-	ld hl, wBattleMonPP
-	jr nz, .disabled
-
-	ld a, [hli]
-	or [hl]
-	inc hl
-	or [hl]
-	inc hl
-	or [hl]
-	and PP_MASK
-	ret nz
-	jr .force_struggle
-
-.disabled
-	swap a
-	and $f
-	ld b, a
-	ld d, NUM_MOVES + 1
-	xor a
-.loop
-	dec d
-	jr z, .done
-	ld c, [hl] ; no-optimize b|c|d|e = *hl++|*hl-- (a is used.)
-	inc hl
-	dec b
-	jr z, .loop
-	or c
-	jr .loop
-
-.done
-	and PP_MASK
+	; moves with no PP, a disabled move and moves blocked by Taunt or
+	; Imprison can't be picked
+	call SetPlayerTurn
+	farcall CheckUsableMoves
 	ret nz
 
-.force_struggle
 	ld hl, BattleText_MonHasNoMovesLeft
 	call StdBattleTextbox
 	ld c, 60
@@ -5644,7 +5918,7 @@ ParseEnemyAction:
 	ld c, a
 	ld a, [wEnemySubStatus1]
 	bit SUBSTATUS_ROLLOUT, a
-	jmp nz, .skip_load
+	jr nz, .skip_load
 	ld a, [wEnemySubStatus3]
 	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
 	jr nz, .skip_load
@@ -5676,28 +5950,12 @@ ParseEnemyAction:
 	jr .finish
 
 .continue
-	ld hl, wEnemyMonMoves
-	ld de, wEnemyMonPP
-	ld b, NUM_MOVES
-.loop
-	ld a, [hl]
-	and a
+	; moves with no PP, a disabled move and moves blocked by Taunt or
+	; Imprison can't be picked
+	call SetEnemyTurn
+	farcall CheckUsableMoves
 	jr z, .struggle
-	ld a, [wEnemyDisabledMove]
-	cp [hl]
-	jr z, .disabled
-	ld a, [de]
-	and PP_MASK
-	jr nz, .enough_pp
 
-.disabled
-	inc hl
-	inc de
-	dec b
-	jr nz, .loop
-	jr .struggle
-
-.enough_pp
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .skip_load
@@ -5724,6 +5982,12 @@ ParseEnemyAction:
 	ld a, [hl]
 	and PP_MASK
 	jr z, .loop2
+	; Taunt and Imprison
+	push bc
+	ld a, b
+	farcall IsMoveRestricted
+	pop bc
+	jr c, .loop2
 	ld a, c
 	ld [wCurEnemyMoveNum], a
 	ld a, b
@@ -6431,10 +6695,16 @@ LoadEnemyMon:
 
 	call GetPokemonName
 
+	call SetEnemyMonAbility
+
 ; Did we catch it?
 	ld a, [wBattleMode]
 	and a
 	ret z
+
+	; a trainer's mon doesn't get back an item that was knocked off
+	dec a
+	call nz, ClearEnemyKnockedOffItem
 
 ; Update enemy nickname
 	ld hl, wStringBuffer1
@@ -7267,6 +7537,7 @@ GiveExperiencePoints:
 	ld de, wPlayerStats
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_ATK
 	rst CopyBytes
+	xcall ReapplyPlayerFormStats
 
 .transformed
 	xor a ; FALSE
@@ -8283,6 +8554,7 @@ ExitBattle:
 	ret nz
 	call CheckPayDay
 	farcall WildMonDropItem
+	farcall PickupAbility
 	xor a
 	ld [wForceEvolution], a
 	predef EvolveAfterBattle

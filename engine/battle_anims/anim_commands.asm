@@ -866,7 +866,8 @@ BattleAnimCmd_Transform:
 	and a
 	jr z, .player
 
-	ld a, [wTempBattleMonSpecies]
+	; the target's current form
+	ld a, [wBattleMonSpecies]
 	ld [wCurPartySpecies], a
 	ld hl, wBattleMonForm
 	predef GetUnownLetter
@@ -875,7 +876,7 @@ BattleAnimCmd_Transform:
 	jr .done
 
 .player
-	ld a, [wTempEnemyMonSpecies]
+	ld a, [wEnemyMonSpecies]
 	ld [wCurPartySpecies], a
 	ld hl, wEnemyMonForm
 	predef GetUnownLetter

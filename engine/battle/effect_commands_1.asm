@@ -36,8 +36,21 @@ DoTurn:
 	ret nz
 
 	call UpdateMoveData
+	ldh a, [hBattleTurn]
+	push af
+	call DoMove
+	; Roar and Whirlwind can leave hBattleTurn on the mon they dragged in
+	pop af
+	ldh [hBattleTurn], a
+	; Spit Up and Swallow take back the stages Stockpile raised
+	farcall StockpileWoreOff
+	; the target's contact and damage abilities, and status-curing abilities
+	farjp RunMoveEndAbilities
 
 DoMove:
+	; Chitinize and Galvanize change the type of Normal moves
+	farcall ApplyAteAbility
+
 ; Get the user's move effect.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
@@ -104,6 +117,11 @@ CheckTurn:
 BattleCommand_CheckTurn:
 ; Repurposed as hardcoded turn handling. Useless as a command.
 
+	; Grudge lasts until the user tries to move again
+	ld hl, wPlayerGen3Status
+	call GetUserPairAddr
+	res GEN3STATUS_GRUDGE, [hl]
+
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	assert CANNOT_MOVE == $ff
@@ -120,6 +138,14 @@ BattleCommand_CheckTurn:
 
 	ld a, EFFECTIVE
 	ld [wTypeModifier], a
+
+	; the AI's damage estimates may have marked a Type Gem or a resist berry
+	ld hl, wPlayerTurnStatus
+	call GetUserPairAddr
+	res TURNSTATUS_GEM, [hl]
+	ld hl, wPlayerGen3Status
+	call GetUserPairAddr
+	res GEN3STATUS_RESIST_BERRY, [hl]
 
 	ldh a, [hBattleTurn]
 	and a
@@ -144,6 +170,7 @@ BattleCommand_CheckTurn:
 	jr z, .not_asleep
 
 	dec a
+	call AdjustSleepCounter
 	ld [wBattleMonStatus], a
 	and SLP_MASK
 	jr z, .woke_up
@@ -205,7 +232,12 @@ BattleCommand_CheckTurn:
 	dw -1
 
 .not_frozen
+	farcall CheckTruantLoafing
+	jr nc, .not_loafing
+	call CantMove
+	jmp EndTurn
 
+.not_loafing
 	ld hl, wPlayerSubStatus3
 	bit SUBSTATUS_FLINCHED, [hl]
 	jr z, .not_flinched
@@ -308,7 +340,13 @@ BattleCommand_CheckTurn:
 	jmp EndTurn
 
 .no_disabled_move
+	; Taunt and Imprison
+	farcall CheckMoveRestrictionAtUse
+	jr nc, .not_restricted
+	call CantMove
+	jmp EndTurn
 
+.not_restricted
 	ld hl, wBattleMonStatus
 	bit PAR, [hl]
 	ret z
@@ -339,19 +377,30 @@ CantMove:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	push hl
-	ld hl, .fly_dig_moves
+	ld hl, SemiInvulnerableMoves
 	call CheckMoveInList
 	pop hl
 	ret nc
 
 	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
+	call ClearUnderwater
 	jmp AppearUserRaiseSub
 
-.fly_dig_moves
+SemiInvulnerableMoves:
+; the user is out of sight on the first turn (Dive sets both
+; SUBSTATUS_UNDERGROUND and SUBSTATUS_UNDERWATER)
 	dw FLY
 	dw DIG
+	dw BOUNCE
+	dw DIVE
 	dw -1
+
+ClearUnderwater:
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVarAddr
+	res SUBSTATUS_UNDERWATER, [hl]
+	ret
 
 OpponentCantMove:
 	call BattleCommand_SwitchTurn
@@ -377,6 +426,7 @@ CheckEnemyTurn:
 	jr z, .not_asleep
 
 	dec a
+	call AdjustSleepCounter
 	ld [wEnemyMonStatus], a
 	and a
 	jr z, .woke_up
@@ -436,7 +486,12 @@ CheckEnemyTurn:
 	dw -1
 
 .not_frozen
+	farcall CheckTruantLoafing
+	jr nc, .not_loafing
+	call CantMove
+	jmp EndTurn
 
+.not_loafing
 	ld hl, wEnemySubStatus3
 	bit SUBSTATUS_FLINCHED, [hl]
 	jr z, .not_flinched
@@ -514,8 +569,11 @@ CheckEnemyTurn:
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	call z, PlayFXAnimID
 
+	farcall CheckUserDisguise
+	jr c, .disguised
 	ld c, TRUE
 	call DoEnemyDamage
+.disguised
 	call BattleCommand_RaiseSub
 	call CantMove
 	jr EndTurn
@@ -559,7 +617,13 @@ CheckEnemyTurn:
 	jr EndTurn
 
 .no_disabled_move
+	; Taunt and Imprison
+	farcall CheckMoveRestrictionAtUse
+	jr nc, .not_restricted
+	call CantMove
+	jr EndTurn
 
+.not_restricted
 	ld hl, wEnemyMonStatus
 	bit PAR, [hl]
 	ret z
@@ -615,8 +679,11 @@ HitConfusion:
 	farcall UpdatePlayerHUD
 	ld a, $1
 	ldh [hBGMapMode], a
+	farcall CheckUserDisguise
+	jr c, .disguised
 	ld c, TRUE
 	call DoPlayerDamage
+.disguised
 	jmp BattleCommand_RaiseSub
 
 BattleCommand_CheckObedience:
@@ -748,17 +815,23 @@ BattleCommand_CheckObedience:
 	call BattleRandom
 	swap a
 	sub b
-	jr c, .Nap
+	jr c, .TryNap
 
 ; The chance of not hitting itself is the same.
 	cp b
 	jr nc, .DoNothing
 
+.HitItself:
 	ld hl, WontObeyText
 	call StdBattleTextbox
 	call HitConfusion
 	jmp .EndDisobedience
 
+.TryNap:
+	; pokefirered: not with a status, Insomnia or Vital Spirit, or during an
+	; uproar (it hurts itself instead)
+	farcall CheckDisobedientNap
+	jr c, .HitItself
 .Nap:
 	call BattleRandom
 	add a
@@ -929,7 +1002,8 @@ IgnoreSleepOnly:
 	dw -1
 
 BattleCommand_UsedMoveText:
-	farjp DisplayUsedMoveText
+	; also checks for Snatch and Magic Coat
+	farjp Gen3UsedMoveText
 
 CheckUserIsCharging:
 	ldh a, [hBattleTurn]
@@ -1024,6 +1098,7 @@ BattleCommand_DoTurn:
 	and PP_MASK
 	jr z, .out_of_pp
 	dec [hl]
+	call PressurePP
 	ld b, 0
 	ret
 
@@ -1120,6 +1195,14 @@ BattleCommand_Critical:
 	and a
 	ret z
 
+	; Battle Armor and Shell Armor block critical hits
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp BATTLE_ARMOR
+	ret z
+	cp SHELL_ARMOR
+	ret z
+
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wEnemyMonItem
@@ -1197,11 +1280,11 @@ BattleCommand_Critical:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	call GetMoveIndexFromID
-	ld de, 2
-	ld hl, CriticalHitMoves
 	push bc
 	ld b, h
 	ld c, l
+	ld hl, CriticalHitMoves
+	ld de, 2
 	call IsInWordArray
 	pop bc
 	jr nc, .ScopeLens
@@ -1222,6 +1305,13 @@ BattleCommand_Critical:
 	inc c
 
 .Tally:
+	; Super Luck adds a critical level (to Lucky Punch and Stick too)
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SUPER_LUCK
+	jr nz, .got_level
+	inc c
+.got_level
 	ld hl, CriticalHitChances
 	ld b, 0
 	add hl, bc
@@ -1297,10 +1387,16 @@ BattleCommand_Stab:
 	ld h, [hl]
 	ld l, a
 
+	; Adaptability makes STAB 2x instead of 1.5x
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp ADAPTABILITY
 	ld b, h
 	ld c, l
+	jr z, .got_stab
 	srl b
 	rr c
+.got_stab
 	add hl, bc
 
 	ld a, h
@@ -1330,6 +1426,11 @@ BattleCommand_Stab:
 	call GetBattleVar
 	bit SUBSTATUS_IDENTIFIED, a
 	jr nz, .end
+	; Scrappy's Normal and Fighting moves hit Ghost types too
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SCRAPPY
+	jr z, .end
 
 	jr .TypesLoop
 
@@ -1416,6 +1517,156 @@ BattleCommand_Stab:
 	and STAB_DAMAGE
 	or b
 	ld [wTypeModifier], a
+
+	; Tinted Lens doubles the damage of not very effective hits
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp TINTED_LENS
+	jr nz, .not_tinted_lens
+	ld a, [wTypeMatchup]
+	and a
+	jr z, .not_tinted_lens ; no effect
+	cp EFFECTIVE
+	jr nc, .not_tinted_lens
+	ld hl, wCurDamage + 1
+	sla [hl]
+	dec hl
+	rl [hl]
+.not_tinted_lens
+
+	; Multiscale halves the damage taken at full HP
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp MULTISCALE
+	jr nz, .not_multiscale
+	farcall CheckOpponentFullHP
+	jr nz, .not_multiscale
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	jr z, .not_multiscale ; no damage to halve
+	dec hl
+	srl [hl]
+	inc hl
+	rr [hl]
+	ld a, [hld]
+	or [hl]
+	jr nz, .not_multiscale
+	inc hl
+	inc [hl] ; at least 1 damage
+.not_multiscale
+
+	; Shroud and Solid Rock weaken super-effective hits (they're still super
+	; effective, as with Filter)
+	ld a, [wTypeMatchup]
+	cp EFFECTIVE + 1
+	ret c
+	; Expert Belt: super-effective hits do 20% more damage
+	call GetUserItem
+	ld a, b
+	cp HELD_EXPERT_BELT
+	call z, .expert_belt
+	call .resist_berry
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp SOLID_ROCK
+	jr z, .solid_rock
+	cp SHROUD
+	ret nz
+	; Shroud: they only do neutral damage
+	ld a, [wTypeMatchup]
+.shroud_loop
+	cp EFFECTIVE + 1
+	jr c, .shroud_done
+	srl a
+	ld hl, wCurDamage
+	srl [hl]
+	inc hl
+	rr [hl]
+	jr .shroud_loop
+
+.shroud_done
+	; at least 1 damage
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	ret nz
+	inc [hl]
+	ret
+
+.solid_rock
+	; Solid Rock: they do 3/4 damage
+	ld hl, wCurDamage
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
+	ld b, h
+	ld c, l
+	srl b
+	rr c
+	srl b
+	rr c
+	ld a, l
+	sub c
+	ld [wCurDamage + 1], a
+	ld a, h
+	sbc b
+	ld [wCurDamage], a
+	ret
+
+.resist_berry
+; The opponent's resist berry for the move's type halves a super-effective hit
+; (Gen 4), unless a substitute takes it. It's used up once the move hits
+; (UseResistBerry).
+	call GetOpponentItem
+	ld a, b
+	cp HELD_RESIST_BERRY
+	ret nz
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp c
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVar
+	bit SUBSTATUS_SUBSTITUTE, a
+	ret nz
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_FUTURE_SIGHT
+	ret z
+	ld hl, wPlayerGen3Status
+	call GetUserPairAddr
+	set GEN3STATUS_RESIST_BERRY, [hl]
+	ld hl, wCurDamage
+	srl [hl]
+	inc hl
+	rr [hl]
+	ld a, [hld]
+	or [hl]
+	ret nz
+	inc hl
+	inc [hl] ; at least 1 damage
+	ret
+
+.expert_belt
+	ld hl, wCurDamage
+	xor a
+	ldh [hMultiplicand + 0], a
+	ld a, [hli]
+	ldh [hMultiplicand + 1], a
+	ld a, [hl]
+	ldh [hMultiplicand + 2], a
+	ld a, 12
+	ldh [hMultiplier], a
+	call Multiply
+	ld a, 10
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 2]
+	ld [wCurDamage], a
+	ldh a, [hQuotient + 3]
+	ld [wCurDamage + 1], a
 	ret
 
 BattleCheckTypeMatchup:
@@ -1449,6 +1700,10 @@ CheckTypeMatchup:
 	call GetBattleVar
 	bit SUBSTATUS_IDENTIFIED, a
 	jr nz, .End
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SCRAPPY
+	jr z, .End
 	jr .TypesLoop
 
 .Next:
@@ -1564,6 +1819,48 @@ BattleCommand_DamageVariation:
 	ret
 
 BattleCommand_CheckHit:
+	; Soundproof comes before Protect and the accuracy check
+	farcall CheckSoundproof
+	jr c, .nullified
+	; A type immunity (marked by stab) doesn't stop the target's ability from
+	; absorbing the move first (pokefirered absorbs before typecalc), but
+	; Protect, semi-invulnerability and misses still do.
+	ld a, [wTypeModifier]
+	and EFFECTIVENESS_MASK
+	jr nz, .not_immune
+	xor a
+	ld [wAttackMissed], a
+	call .CheckHit
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	farcall CheckAbsorbingAbilities
+	jr c, .nullified
+	ld a, 1 ; immune after all
+	ld [wAttackMissed], a
+	ret
+
+.not_immune
+	call .CheckHit
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	; Volt Absorb, Water Absorb, Flash Fire, Levitate and Wonder Guard only
+	; work on a move that would hit
+	farcall CheckAbsorbingAbilities
+	jr c, .nullified
+	; Air Balloon and Safety Goggles
+	farcall CheckImmunityItems
+	ret nc
+.nullified
+	; the ability said why; a status move's effect would only add another message
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVar
+	and a
+	ret nz
+	jmp EndMoveEffect
+
+.CheckHit:
 	call .DreamEater
 	jr z, .Miss
 
@@ -1575,6 +1872,11 @@ BattleCommand_CheckHit:
 
 	call .LockOn
 	ret nz
+
+	; No Guard: moves used by or against it always hit, even a mon that is
+	; flying, underground or underwater
+	call CheckNoGuard
+	ret z
 
 	call .FlyDigMoves
 	jr nz, .Miss
@@ -1593,8 +1895,11 @@ BattleCommand_CheckHit:
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
 	ret z
+	cp EFFECT_YAWN ; pokefirered's NO_ACC_CALC_CHECK_LOCK_ON
+	ret z
 
 	call .StatModifiers
+	farcall ApplyAccuracyAbilities
 
 	ld a, [wPlayerMoveStruct + MOVE_ACC]
 	ld b, a
@@ -1689,7 +1994,7 @@ BattleCommand_CheckHit:
 	ret
 
 .FlyDigMoves:
-; Check for moves that can hit underground/flying opponents.
+; Check for moves that can hit flying/underground/underwater opponents.
 ; Return z if the current move can hit the opponent.
 
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
@@ -1697,9 +2002,14 @@ BattleCommand_CheckHit:
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	ret z
 
-	bit SUBSTATUS_FLYING, a
 	ld hl, .FlyMoves
-	jr z, .check_move_in_list
+	bit SUBSTATUS_FLYING, a
+	jr nz, .check_move_in_list
+	ld a, BATTLE_VARS_SUBSTATUS2_OPP
+	call GetBattleVar
+	ld hl, .DiveMoves
+	bit SUBSTATUS_UNDERWATER, a
+	jr nz, .check_move_in_list
 	ld hl, .DigMoves
 .check_move_in_list
 	; returns z (and a = 0) if the current move is in a given list, or nz (and a = 1) if not
@@ -1715,6 +2025,12 @@ BattleCommand_CheckHit:
 	dw WHIRLWIND
 	dw THUNDER
 	dw TWISTER
+	dw SKY_UPPERCUT
+	dw -1
+
+.DiveMoves:
+	dw SURF
+	dw WHIRLPOOL
 	dw -1
 
 .DigMoves:
@@ -1730,7 +2046,7 @@ BattleCommand_CheckHit:
 	cp EFFECT_THUNDER
 	ret nz
 
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_RAIN
 	ret
 
@@ -1741,7 +2057,7 @@ BattleCommand_CheckHit:
 	cp EFFECT_BLIZZARD
 	ret nz
 
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_HAIL
 	ret
 
@@ -1845,11 +2161,20 @@ BattleCommand_CheckHit:
 INCLUDE "data/battle/accuracy_multipliers.asm"
 
 BattleCommand_EffectChance:
+; Sets wEffectFailed: 0 if the added effect happens, 1 if the roll failed,
+; 2 if a substitute blocks it (see BattleCommand_SecondEffectChance)
 	xor a
 	ld [wEffectFailed], a
 	call CheckSubstituteOpp
-	jr nz, .failed
+	jr z, EffectChanceRoll
+	ld a, 2
+	ld [wEffectFailed], a
+	and a
+	ret
 
+EffectChanceRoll:
+; Roll the move's added-effect chance (Serene Grace doubles it).
+; Returns carry if it happens, else sets wEffectFailed.
 	push hl
 	ld hl, wPlayerMoveStruct + MOVE_CHANCE
 	ldh a, [hBattleTurn]
@@ -1857,12 +2182,22 @@ BattleCommand_EffectChance:
 	jr z, .got_move_chance
 	ld hl, wEnemyMoveStruct + MOVE_CHANCE
 .got_move_chance
+	; Serene Grace doubles the chance
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SERENE_GRACE
 	ld a, [hl]
+	jr nz, .got_chance
+	add a
+	jr nc, .got_chance
+	ld a, 100 percent
+.got_chance
+	ld b, a
 	sub 100 percent
 	; If chance was 100%, RNG won't be called (carry not set)
 	; Thus chance will be subtracted from 0, guaranteeing a carry
 	call c, BattleRandom
-	cp [hl]
+	cp b
 	pop hl
 	ret c
 
@@ -1907,6 +2242,9 @@ BattleCommand_LowerSub:
 	call _CheckBattleScene
 	jr c, .mimic_anims
 
+	; Selfdestruct sets a damage after-anim before lowering the sub
+	xor a
+	ld [wBattleAfterAnim], a
 	inc a
 	ld [wBattleAnimParam], a
 	ld hl, SUBSTITUTE
@@ -1983,15 +2321,10 @@ BattleCommand_MoveAnimNoSub:
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	ld hl, .fly_dig_moves
+	ld hl, SemiInvulnerableMoves
 	call CheckMoveInList
 	ret nc
 	jmp AppearUserLowerSub
-
-.fly_dig_moves
-	dw FLY
-	dw DIG
-	dw -1
 
 .alternate_anim
 	ld a, [wBattleAnimParam]
@@ -1999,7 +2332,7 @@ BattleCommand_MoveAnimNoSub:
 	xor 1
 	ld [wBattleAnimParam], a
 	ld a, [de]
-	cp 1
+	cp 1 ; no-optimize a == 1 (a and the flags are restored for .play_anim)
 	push af
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -2078,7 +2411,7 @@ BattleCommand_FailureText:
 	call GetBattleVarAddr
 
 	push hl
-	ld hl, .fly_dig_moves
+	ld hl, SemiInvulnerableMoves
 	call CheckMoveInList
 	pop hl
 	jr c, .fly_dig
@@ -2105,19 +2438,21 @@ BattleCommand_FailureText:
 	call GetBattleVarAddr
 	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
+	call ClearUnderwater
 	call AppearUserRaiseSub
 	jmp EndMoveEffect
 
-.fly_dig_moves
-	dw FLY
-	dw DIG
-	dw -1
-
 BattleCommand_ApplyDamage:
+	; a Type Gem that boosted this move or a resist berry that weakened it is
+	; used up now that it hits (the berry not if Disguise takes the hit)
+	farcall UseTypeGem
+	farcall CheckOpponentDisguise
+	ret c
+	farcall UseResistBerry
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_ENDURE, a
-	jr z, .focus_band
+	jr z, .sturdy
 
 	call BattleCommand_FalseSwipe
 	ld b, 0
@@ -2125,7 +2460,27 @@ BattleCommand_ApplyDamage:
 	ld b, 1
 	jr .damage
 
+.sturdy
+	; Sturdy (Gen 5) survives a hit with 1 HP from full HP
+	farcall CheckSturdyEndure
+	jr nc, .focus_band
+	call BattleCommand_FalseSwipe
+	ld b, 0
+	jr nc, .damage
+	ld b, 3
+	jr .damage
+
 .focus_band
+	; Focus Sash survives a hit with 1 HP from full HP
+	farcall CheckFocusSash
+	jr nc, .not_focus_sash
+	call BattleCommand_FalseSwipe
+	ld b, 0
+	jr nc, .damage
+	ld b, 4
+	jr .damage
+
+.not_focus_sash
 	call GetOpponentItem
 	ld a, b
 	cp HELD_FOCUS_BAND
@@ -2143,6 +2498,8 @@ BattleCommand_ApplyDamage:
 .damage
 	push bc
 	call .update_damage_taken
+	call ShellBellAmount
+	push de
 	ld c, FALSE
 	ldh a, [hBattleTurn]
 	and a
@@ -2154,6 +2511,13 @@ BattleCommand_ApplyDamage:
 	call DoPlayerDamage
 
 .done_damage
+	; Shell Bell
+	pop bc
+	ld a, b
+	or c
+	jr z, .no_shell_bell
+	farcall ShellBellHeal
+.no_shell_bell
 	pop bc
 	ld a, b
 	and a
@@ -2165,6 +2529,23 @@ BattleCommand_ApplyDamage:
 	jmp StdBattleTextbox
 
 .focus_band_text
+	dec a
+	jr z, .hung_on
+	dec a
+	jr nz, .focus_sash
+	farjp PrintSturdyEndured
+
+.focus_sash
+	; the Focus Sash is used up
+	call GetOpponentItem
+	ld a, [hl]
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	farcall ConsumeHeldItem ; the opponent's item
+	ld hl, HungOnText
+	jmp StdBattleTextbox
+
+.hung_on
 	call GetOpponentItem
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
@@ -2177,6 +2558,17 @@ BattleCommand_ApplyDamage:
 	call GetBattleVar
 	bit SUBSTATUS_SUBSTITUTE, a
 	ret nz
+
+	; Gen 3: the target took damage from the user's move this turn
+	; (contact abilities, Color Change, Revenge, Focus Punch)
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	jr z, .no_damage
+	ld hl, wPlayerTurnStatus
+	call GetOpponentPairAddr
+	set TURNSTATUS_DAMAGED, [hl]
+.no_damage
 
 	ld de, wPlayerDamageTaken + 1
 	ldh a, [hBattleTurn]
@@ -2203,7 +2595,58 @@ BattleCommand_ApplyDamage:
 	ld [de], a
 	ret
 
+ShellBellAmount:
+; de = 1/8 of the damage the user's hit does (at most the target's HP, at least
+; 1), or 0 without a Shell Bell or against a substitute
+	ld de, 0
+	call GetUserItem
+	ld a, b
+	cp HELD_SHELL_BELL
+	ret nz
+	call CheckSubstituteOpp
+	ret nz
+	ld hl, wEnemyMonHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld hl, wBattleMonHP
+.got_hp
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	; de = min(damage, the target's HP)
+	ld a, [wCurDamage + 1]
+	sub e
+	ld a, [wCurDamage]
+	sbc d
+	jr nc, .got_damage
+	ld a, [wCurDamage]
+	ld d, a
+	ld a, [wCurDamage + 1]
+	ld e, a
+.got_damage
+	srl d
+	rr e
+	srl d
+	rr e
+	srl d
+	rr e
+	ld a, d
+	or e
+	ret nz
+	inc e
+	ret
+
 GetFailureResultText:
+	ld a, [wAttackMissed]
+	cp ATKFAIL_ABILITY
+	jr nz, .print
+	; the ability already said why (but a later Future Sight must not see the crit)
+	xor a
+	ld [wCriticalHit], a
+	ret
+
+.print
 	ld de, ProtectingItselfText
 
 	ld hl, DoesntAffectText
@@ -2232,6 +2675,10 @@ GetFailureResultText:
 
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
+	ret z
+
+	; Magic Guard doesn't crash
+	call CheckUserMagicGuard
 	ret z
 
 	ld hl, wCurDamage
@@ -2353,6 +2800,8 @@ BattleCommand_CheckFaint:
 	or [hl]
 	ret nz
 
+	farcall GrudgeTakesPP
+
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVar
 	bit SUBSTATUS_DESTINY_BOND, a
@@ -2393,7 +2842,7 @@ BattleCommand_CheckFaint:
 	call RefreshBattleHuds
 
 	call BattleCommand_SwitchTurn
-	inc a
+	ld a, 1
 	ld [wBattleAnimParam], a
 	ld hl, DESTINY_BOND
 	call GetMoveIDFromIndex
@@ -2565,9 +3014,10 @@ PlayerAttackDamage:
 
 .thickclub
 ; Note: Returns player attack at hl in hl.
-	call ThickClubBoost
+	call PhysicalAttackStat
 
 .done
+	farcall ApplyDamageStatAbilities
 	call TruncateHL_BC
 
 	ld a, [wBattleMonLevel]
@@ -2642,10 +3092,9 @@ CheckDamageStatsCritical:
 	ld a, [wEnemySDefLevel]
 	jr nc, .end
 ; physical
-	ld a, [wPlayerAtkLevel]
-	ld b, a
+	ld hl, wPlayerAtkLevel
 	ld a, [wEnemyDefLevel]
-	jr .end
+	jr .physical
 
 .enemy
 	ld a, [wEnemyMoveStructType]
@@ -2656,13 +3105,51 @@ CheckDamageStatsCritical:
 	ld a, [wPlayerSDefLevel]
 	jr nc, .end
 ; physical
-	ld a, [wEnemyAtkLevel]
-	ld b, a
+	ld hl, wEnemyAtkLevel
 	ld a, [wPlayerDefLevel]
+.physical
+; hl = the user's Attack stage; Body Press uses its Defense stage after it
+	ld c, a
+	call CheckBodyPress
+	jr nz, .got_stage
+	inc hl
+.got_stage
+	ld b, [hl]
+	ld a, c
 .end
 	cp b
 	pop bc
 	pop hl
+	ret
+
+CheckBodyPress:
+; Return z if the user's move is Body Press, which attacks with its Defense.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BODY_PRESS
+	ret
+
+PhysicalAttackStat:
+; Return in hl the user's attacking stat for a physical move, given its Attack
+; at hl. Body Press uses the Defense stat after it, which Thick Club doesn't
+; boost.
+	call CheckBodyPress
+	jr nz, ThickClubBoost
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
+	; A burn halves Body Press too. The burn's drop is only in the boosted
+	; Attack, which a critical hit with the unboosted stats ignores.
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and 1 << BRN
+	ret z
+	call CheckDamageStatsCritical ; carry if the boosted stats are used
+	ret nc
+	srl h
+	rr l
 	ret
 
 ThickClubBoost:
@@ -2828,9 +3315,10 @@ EnemyAttackDamage:
 	jr .done
 
 .thickclub
-	call ThickClubBoost
+	call PhysicalAttackStat
 
 .done
+	farcall ApplyDamageStatAbilities
 	call TruncateHL_BC
 
 	ld a, [wEnemyMonLevel]
@@ -3563,6 +4051,12 @@ BattleCommand_SleepTarget:
 	ld hl, AlreadyAsleepText
 	jr nz, .fail
 
+	farcall CheckUproarPreventsSleep
+	ret c
+	ld b, SLP_MASK
+	farcall CheckStatusMoveAbility
+	ret c
+
 	ld a, [wAttackMissed]
 	and a
 	jmp nz, BattleEffect_DidntAffectProtect
@@ -3657,6 +4151,9 @@ BattleCommand_PoisonTarget:
 	ret nz
 	call SafeCheckSafeguard
 	ret nz
+	ld b, 1 << PSN
+	farcall CheckAddedStatusAbility
+	ret c
 
 	call PoisonOpponent
 	ld de, ANIM_PSN
@@ -3664,25 +4161,46 @@ BattleCommand_PoisonTarget:
 	call RefreshBattleHuds
 
 	ld hl, WasPoisonedText
+	; Poison Fang badly poisons
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_POISON_FANG
+	jr nz, .got_poison_text
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVarAddr
+	set SUBSTATUS_TOXIC, [hl]
+	ld hl, wEnemyToxicCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_toxic_count
+	ld hl, wPlayerToxicCount
+.got_toxic_count
+	ld [hl], 0
+	ld hl, BadlyPoisonedText
+.got_poison_text
 	call StdBattleTextbox
 
+	farcall SynchronizeAbility
 	farjp UseHeldStatusHealingItem
 
 BattleCommand_Poison:
+; Failures with their own text use AnimateFailedMoveText (as in
+; BattleCommand_Paralyze); BattleEffect_DidntAffectProtect ignores hl.
+	ld hl, DoesntAffectText
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
-	jr z, .failed
+	jmp z, AnimateFailedMoveText
 
 	ld c, POISON
-	call CheckIfTargetMatchesType ; Don't freeze an Ice-type
-	jr z, .failed
+	call CheckIfTargetMatchesType ; Don't poison a Poison-type
+	jmp z, AnimateFailedMoveText
 
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	ld b, a
 	ld hl, AlreadyPoisonedText
 	and 1 << PSN
-	jr nz, .failed
+	jmp nz, AnimateFailedMoveText
 
 	call GetOpponentItem
 	ld a, b
@@ -3692,9 +4210,12 @@ BattleCommand_Poison:
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	ld hl, ProtectedByText
-	jr .failed
+	jmp AnimateFailedMoveText
 
 .do_poison
+	ld b, 1 << PSN
+	farcall CheckStatusMoveAbility
+	ret c
 	ld hl, DidntAffectText
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
@@ -3745,6 +4266,7 @@ BattleCommand_Poison:
 	call StdBattleTextbox
 
 .finished
+	farcall SynchronizeAbility
 	farjp UseHeldStatusHealingItem
 
 .failed
@@ -3776,9 +4298,37 @@ PoisonOpponent:
 	jmp UpdateOpponentInParty
 
 BattleCommand_DrainTarget:
+	; nothing to drain from a hit that did no damage (Disguise took it)
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp LIQUID_OOZE
+	jr z, .liquid_ooze
 	call SapHealth
 	ld hl, SuckedHealthText
 	jmp StdBattleTextbox
+
+.liquid_ooze
+; the user loses the HP it would have drained (Magic Guard just doesn't heal)
+	call CheckUserMagicGuard
+	ret z
+	ld hl, wCurDamage
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	srl b
+	rr c
+	ld a, b
+	or c
+	jr nz, .got_damage
+	inc c
+.got_damage
+	farcall SubtractHPFromUser
+	ld hl, AbilityText_SuckedLiquidOoze
+	farjp OpponentAbilityTextbox
 
 BattleCommand_EatDream:
 	call SapHealth
@@ -3800,6 +4350,16 @@ SapHealth:
 	ld a, 1
 	ldh [hDividend + 1], a
 .at_least_one
+	; Big Root heals 30% more
+	ldh a, [hDividend]
+	ld b, a
+	ldh a, [hDividend + 1]
+	ld c, a
+	farcall BigRootBoostBC
+	ld a, b
+	ldh [hDividend], a
+	ld a, c
+	ldh [hDividend + 1], a
 
 	ld hl, wBattleMonHP
 	ld de, wBattleMonMaxHP
@@ -3900,6 +4460,9 @@ BattleCommand_BurnTarget:
 	ret nz
 	call SafeCheckSafeguard
 	ret nz
+	ld b, 1 << BRN
+	farcall CheckAddedStatusAbility
+	ret c
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	set BRN, [hl]
@@ -3912,6 +4475,7 @@ BattleCommand_BurnTarget:
 	ld hl, WasBurnedText
 	call StdBattleTextbox
 
+	farcall SynchronizeAbility
 	farjp UseHeldStatusHealingItem
 
 Defrost:
@@ -3949,7 +4513,7 @@ BattleCommand_FreezeTarget:
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
 	ret z
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_SUN
 	ret z
 	ld c, ICE
@@ -3964,6 +4528,9 @@ BattleCommand_FreezeTarget:
 	ret nz
 	call SafeCheckSafeguard
 	ret nz
+	ld b, 1 << FRZ
+	farcall CheckAddedStatusAbility
+	ret c
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	set FRZ, [hl]
@@ -4008,6 +4575,9 @@ BattleCommand_ParalyzeTarget:
 	ret nz
 	call SafeCheckSafeguard
 	ret nz
+	ld b, 1 << PAR
+	farcall CheckAddedStatusAbility
+	ret c
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	set PAR, [hl]
@@ -4017,6 +4587,7 @@ BattleCommand_ParalyzeTarget:
 	call PlayOpponentBattleAnim
 	call RefreshBattleHuds
 	call PrintParalyze
+	farcall SynchronizeAbility
 	farjp UseHeldStatusHealingItem
 
 BattleCommand_AttackUp:
@@ -4278,7 +4849,7 @@ BattleCommand_StatDown:
 	add hl, bc
 	ld b, [hl]
 	dec b
-	jr z, .CantLower
+	jmp z, .CantLower
 
 ; Sharply lower the stat if applicable.
 	ld a, [wLoweredStat]
@@ -4312,6 +4883,8 @@ BattleCommand_StatDown:
 	call GetBattleVar
 	cp EFFECT_ACCURACY_DOWN_HIT
 	jr z, .DidntMiss
+	cp EFFECT_ACC_SPEED_DOWN_HIT
+	jr z, .DidntMiss
 
 	call BattleRandom
 	cp 25 percent + 1 ; 25% chance AI fails
@@ -4330,7 +4903,22 @@ BattleCommand_StatDown:
 	jr nz, .Failed
 
 	call CheckHiddenOpponent
+	jr z, .not_hidden
+	; pokefirered's Memento has no accuracy check, so it reaches a hidden target
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_MEMENTO
 	jr nz, .Failed
+.not_hidden
+
+	; Clear Body, White Smoke, Hyper Cutter, Keen Eye and Shield Dust
+	push hl
+	push bc
+	ld a, c
+	farcall CheckStatDownAbility
+	pop bc
+	pop hl
+	jr c, .BlockedByAbility
 
 ; Accuracy/Evasion reduction don't involve stats.
 	ld [hl], b
@@ -4371,6 +4959,14 @@ BattleCommand_StatDown:
 	ld [wAttackMissed], a
 	ret
 
+.BlockedByAbility:
+; any message was already printed
+	ld a, 1
+	ld [wFailedMessage], a
+	ld [wAttackMissed], a
+	ld [wAlreadyFailed], a
+	ret
+
 .Mist:
 	ld a, 2
 	ld [wFailedMessage], a
@@ -4381,6 +4977,12 @@ BattleCommand_StatDown:
 CheckMist:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
+	cp EFFECT_TICKLE
+	jr z, .check_mist
+	cp EFFECT_MEMENTO
+	jr z, .check_mist
+	cp EFFECT_ACC_SPEED_DOWN_HIT
+	jr z, .check_mist
 	cp EFFECT_ATTACK_DOWN
 	jr c, .dont_check_mist
 	cp EFFECT_EVASION_DOWN + 1
@@ -4434,6 +5036,14 @@ BattleCommand_StatUpMessage:
 	text_end
 
 BattleCommand_StatDownMessage:
+; ...then the target's Defiant or Competitive reacts to the drop
+	call PrintStatDownMessage
+	ret nz
+	farjp FoeLoweredStatAbility
+
+PrintStatDownMessage:
+; Say that the target's stat fell. Returns nz if it didn't (and says nothing).
+; Curse uses this for its own Speed drop, which Defiant ignores.
 	ld a, [wFailedMessage]
 	and a
 	ret nz
@@ -4443,7 +5053,9 @@ BattleCommand_StatDownMessage:
 	inc b
 	call GetStatName
 	ld hl, .stat
-	jmp BattleTextbox
+	call BattleTextbox
+	xor a
+	ret
 
 .stat
 	text_far Text_BattleFoeEffectActivate
@@ -4833,6 +5445,12 @@ BattleCommand_CheckRampage:
 	pop af
 	jr nz, .continue_rampage
 
+	; Own Tempo silently prevents it
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp OWN_TEMPO
+	jr z, .continue_rampage
+
 	set SUBSTATUS_CONFUSED, [hl]
 	call BattleRandom
 	and %00000001
@@ -4888,6 +5506,9 @@ BattleCommand_ForceSwitch:
 	jmp z, .fail
 	cp BATTLETYPE_SUICUNE
 	jmp z, .fail
+	; Soundproof (Roar) and Suction Cups
+	farcall CheckPhazingAbility
+	ret c
 	ldh a, [hBattleTurn]
 	and a
 	jmp nz, .force_player_switch
@@ -4918,7 +5539,7 @@ BattleCommand_ForceSwitch:
 
 .wild_force_flee
 	call UpdateBattleMonInParty
-	inc a ; TRUE
+	ld a, TRUE
 	ld [wForcedSwitch], a
 	call SetBattleDraw
 	ld a, [wPlayerMoveStructAnimation]
@@ -5004,7 +5625,7 @@ BattleCommand_ForceSwitch:
 ; fallthrough
 .wild_succeed_playeristarget
 	call UpdateBattleMonInParty
-	inc a ; TRUE
+	ld a, TRUE
 	ld [wForcedSwitch], a
 	call SetBattleDraw
 	ld a, [wEnemyMoveStructAnimation]
@@ -5015,7 +5636,7 @@ BattleCommand_ForceSwitch:
 	jr c, .fail
 
 	ld a, [wEnemyGoesFirst]
-	cp $1
+	dec a
 	jr z, .switch_fail
 
 	call UpdateBattleMonInParty
@@ -5124,7 +5745,7 @@ BattleCommand_EndLoop:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	bit SUBSTATUS_IN_LOOP, [hl]
-	jr nz, .in_loop
+	jmp nz, .in_loop
 	set SUBSTATUS_IN_LOOP, [hl]
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
@@ -5139,6 +5760,16 @@ BattleCommand_EndLoop:
 	jr z, .beat_up
 	cp EFFECT_TRIPLE_KICK
 	jr nz, .not_triple_kick
+	; Skill Link lands all three kicks
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SKILL_LINK
+	ld a, 2
+	jr z, .double_hit
+	; and so does Loaded Dice
+	call UserHoldsLoadedDice
+	ld a, 2
+	jr z, .double_hit
 .reject_triple_kick_sample
 	call BattleRandom
 	and $3
@@ -5154,9 +5785,8 @@ BattleCommand_EndLoop:
 	and a
 	jr nz, .check_ot_beat_up
 	ld a, [wPartyCount]
-	cp 1
-	jr z, .only_one_beatup
 	dec a
+	jr z, .only_one_beatup
 	jr .double_hit
 
 .check_ot_beat_up
@@ -5164,10 +5794,8 @@ BattleCommand_EndLoop:
 	cp WILD_BATTLE
 	jr z, .only_one_beatup
 	ld a, [wOTPartyCount]
-	cp 1
-	jr z, .only_one_beatup
 	dec a
-	jr .double_hit
+	jr nz, .double_hit
 
 .only_one_beatup
 	ld a, BATTLE_VARS_SUBSTATUS3
@@ -5176,6 +5804,21 @@ BattleCommand_EndLoop:
 	ret
 
 .not_triple_kick
+	; Skill Link always hits five times
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SKILL_LINK
+	ld a, 4
+	jr z, .double_hit
+	; Loaded Dice: four or five hits
+	call UserHoldsLoadedDice
+	jr nz, .random_hits
+	call BattleRandom
+	and 1
+	add 3
+	jr .double_hit
+
+.random_hits
 	call BattleRandom
 	and $3
 	cp 2
@@ -5223,6 +5866,22 @@ BattleCommand_EndLoop:
 	ret
 
 .loop_back_to_critical
+	; the target's abilities react to every hit
+	push bc
+	push de
+	farcall RunOnDamageAbilitiesForHit
+	pop de
+	pop bc
+	jr nc, .next_hit
+	; the user can't go on: only count the hits that happened
+	ld a, [de]
+	ld h, a
+	ld a, [bc]
+	sub h
+	ld [bc], a
+	jr .done_loop
+
+.next_hit
 	ld hl, wBattleScriptBufferAddress
 	ld a, [hli]
 	ld h, [hl]
@@ -5238,26 +5897,26 @@ BattleCommand_EndLoop:
 	ld [wBattleScriptBufferAddress], a
 	ret
 
+UserHoldsLoadedDice:
+; z if the user holds Loaded Dice. Preserves bc and de.
+	push bc
+	call GetUserItem
+	ld a, b
+	pop bc
+	cp HELD_LOADED_DICE
+	ret
+
 BattleCommand_FakeOut:
-	ld a, [wAttackMissed]
+; Gen 3: fails unless it's the user's first turn on the field
+; (pokefirered's jumpifnotfirstturn). The flinch is certainflinch.
+	ld hl, wPlayerFirstTurn
+	call GetUserPairAddr
+	ld a, [hl]
 	and a
 	ret nz
-
-	call CheckSubstituteOpp
-	jr nz, .fail
-
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	and 1 << FRZ | SLP_MASK
-	jr nz, .fail
-
-	call CheckOpponentWentFirst
-	jr z, FlinchTarget
-
-.fail
-	ld a, 1
-	ld [wAttackMissed], a
-	ret
+	call AnimateFailedMove
+	call PrintButItFailed
+	jmp EndMoveEffect
 
 BattleCommand_FlinchTarget:
 	call CheckSubstituteOpp
@@ -5275,6 +5934,9 @@ BattleCommand_FlinchTarget:
 	and a
 	ret nz
 
+	farcall CheckAddedFlinchAbility
+	ret c
+
 	; fallthrough
 
 FlinchTarget:
@@ -5282,6 +5944,51 @@ FlinchTarget:
 	call GetBattleVarAddr
 	set SUBSTATUS_FLINCHED, [hl]
 	jmp EndRechargeOpp
+
+PressurePP:
+; Pressure: a move aimed at a foe with Pressure uses one more PP, if any is
+; left (hl = the move's PP)
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp PRESSURE
+	ret nz
+	push hl
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	call GetMoveFlags
+	pop hl
+	and MOVEFLAG_PRESSURE
+	ret z
+	ld a, [hl]
+	and PP_MASK
+	ret z
+	dec [hl]
+	ret
+
+AdjustSleepCounter:
+; A sleeping mon's counter (in a) goes down twice as fast with Skittish.
+; An uproar wakes it up (pokefirered's CANCELLER_ASLEEP).
+	and a
+	ret z
+	push af
+	farcall UproarKeepsUserAwake
+	jr nc, .no_uproar
+	pop af
+	xor a
+	ret
+
+.no_uproar
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp SKITTISH
+	jr nz, .done
+	pop af
+	dec a
+	ret
+
+.done
+	pop af
+	ret
 
 CheckOpponentWentFirst:
 ; Returns a=0, z if user went first
@@ -5296,26 +6003,31 @@ CheckOpponentWentFirst:
 
 BattleCommand_HeldFlinch:
 ; kingsrock
+; King's Rock, or else the user's Stench (Gen 5: 10%), may make the target
+; flinch. They don't stack.
 
 	ld a, [wAttackMissed]
 	and a
 	ret nz
 
+	call CheckSubstituteOpp
+	ret nz
+
 	call GetUserItem
 	ld a, b
 	cp HELD_FLINCH
+	jr z, .got_chance
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp STENCH
 	ret nz
-
-	call CheckSubstituteOpp
-	ret nz
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVarAddr
-	ld d, h
-	ld e, l
-	call GetUserItem
+	ld c, 10 percent
+.got_chance
 	call BattleRandom
 	cp c
 	ret nc
+	farcall CheckAddedFlinchAbility
+	ret c
 	call EndRechargeOpp
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
@@ -5351,6 +6063,12 @@ BattleCommand_OHKO:
 .finish_ohko
 	ld [bc], a
 	call BattleCommand_CheckHit
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .checked_sturdy
+	farcall CheckSturdyAbility
+	ret c
+.checked_sturdy
 	ld hl, wCurDamage
 	ld a, $ff
 	ld [hli], a
@@ -5374,6 +6092,7 @@ BattleCommand_CheckCharge:
 	res SUBSTATUS_CHARGED, [hl]
 	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
+	call ClearUnderwater
 	ld b, charge_command
 	jmp SkipToBattleCommand
 
@@ -5399,25 +6118,25 @@ BattleCommand_Charge:
 	call nz, StdBattleTextbox
 
 	call BattleCommand_LowerSub
-	inc a
+	ld a, 1
 	ld [wBattleAnimParam], a
 	call LoadMoveAnim
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld h, a
-	ld bc, FLY
-	call CompareMove
+	push hl
+	ld hl, .FlyingMoves
+	call CheckMoveInList
+	pop hl
 	ld a, 1 << SUBSTATUS_FLYING
-	jr z, .got_move_type
-	if HIGH(FLY) != HIGH(DIG)
-		ld bc, DIG
-	else
-		ld c, LOW(DIG)
-	endc
+	jr c, .got_move_type
 	ld a, h
-	call CompareMove
+	push hl
+	ld hl, .UndergroundMoves
+	call CheckMoveInList
+	pop hl
 	ld a, 1 << SUBSTATUS_UNDERGROUND
-	jr z, .got_move_type
+	jr c, .got_move_type
 	call BattleCommand_RaiseSub
 	xor a
 
@@ -5433,6 +6152,17 @@ BattleCommand_Charge:
 	ld a, c
 	or [hl]
 	ld [hl], a
+	; Dive is underground too, but only Surf and Whirlpool can reach it
+	push bc
+	ld a, b
+	ld bc, DIVE
+	call CompareMove
+	jr nz, .not_dive
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVarAddr
+	set SUBSTATUS_UNDERWATER, [hl]
+.not_dive
+	pop bc
 	call CheckUserIsCharging
 	jr nz, .mimic
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE
@@ -5448,10 +6178,13 @@ BattleCommand_Charge:
 	ld hl, .UsedText
 	call BattleTextbox
 
+	; Skull Bash (Defense) and Sky Attack (Speed) raise a stat on the charge turn
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_SKULL_BASH
 	ld b, endturn_command
+	cp EFFECT_SKULL_BASH
+	jmp z, SkipToBattleCommand
+	cp EFFECT_SKY_ATTACK
 	jmp z, SkipToBattleCommand
 	jmp EndMoveEffect
 
@@ -5485,6 +6218,8 @@ BattleCommand_Charge:
 	dw SKY_ATTACK, .BattleGlowingText
 	dw FLY,        .BattleFlewText
 	dw DIG,        .BattleDugText
+	dw BOUNCE,     .BattleSprangUpText
+	dw DIVE,       .BattleHidUnderwaterText
 	dw -1
 
 .BattleMadeWhirlwindText:
@@ -5511,6 +6246,26 @@ BattleCommand_Charge:
 	text_far _BattleDugText
 	text_end
 
+.BattleSprangUpText:
+	text_start
+	line "sprang up!"
+	prompt
+
+.BattleHidUnderwaterText:
+	text_start
+	line "hid underwater!"
+	prompt
+
+.FlyingMoves:
+	dw FLY
+	dw BOUNCE
+	dw -1
+
+.UndergroundMoves:
+	dw DIG
+	dw DIVE
+	dw -1
+
 INCLUDE "engine/battle/move_effects/mist.asm"
 
 INCLUDE "engine/battle/move_effects/focus_energy.asm"
@@ -5527,6 +6282,20 @@ BattleCommand_ConfuseTarget:
 	ret nz
 	call CheckSubstituteOpp
 	ret nz
+	; Swagger's confusion isn't an added effect: Own Tempo says why it failed,
+	; and Shield Dust doesn't stop it
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_SWAGGER
+	jr z, .swagger
+	farcall CheckAddedConfusionAbility
+	ret c
+	jr .ability_ok
+
+.swagger
+	farcall CheckConfusionMoveAbility
+	ret c
+.ability_ok
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_CONFUSED, [hl]
@@ -5545,6 +6314,8 @@ BattleCommand_Confuse:
 	jmp AnimateFailedMoveText
 
 .no_item_protection
+	farcall CheckConfusionMoveAbility
+	ret c
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_CONFUSED, [hl]
@@ -5629,6 +6400,10 @@ BattleCommand_Paralyze:
 	jmp AnimateFailedMoveText
 
 .no_item_protection
+	ld b, 1 << PAR
+	farcall CheckStatusMoveAbility
+	ret c
+
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .dont_sample_failure
@@ -5671,6 +6446,7 @@ BattleCommand_Paralyze:
 	farcall ApplyPrzEffectOnSpeed
 	call UpdateBattleHuds
 	call PrintParalyze
+	farcall SynchronizeAbility
 	farjp UseHeldStatusHealingItem
 
 .paralyzed
@@ -5776,6 +6552,21 @@ BattleCommand_Heal:
 	call CompareMove
 	jr nz, .not_rest
 
+	; an uproar, Insomnia or Vital Spirit keeps the user awake
+	push hl
+	push de
+	push af
+	farcall CheckRestBlocked
+	jr nc, .can_rest
+	pop af
+	pop de
+	pop hl
+	ret
+
+.can_rest
+	pop af
+	pop de
+	pop hl
 	push hl
 	push de
 	push af
@@ -5890,6 +6681,10 @@ BattleEffect_DidntAffect:
 	jmp AnimateFailedMoveText
 
 BattleEffect_DidntAffectProtect:
+	ld a, [wAttackMissed]
+	cp ATKFAIL_ABILITY
+	ret z ; the ability already said why
+
 	call AnimateFailedMove
 	ld hl, DidntAffectText
 	ld de, ProtectingItselfText
@@ -5954,6 +6749,13 @@ BattleCommand_ArenaTrap:
 ; Doesn't work on an absent opponent.
 
 	call CheckHiddenOpponent
+	jmp nz, BattleEffect_ButItFailed
+
+; Gen 3: fails against Protect ("protecting itself") and a Substitute.
+
+	call CheckProtectedOpponent
+	jmp nz, FailMove
+	call CheckSubstituteOpp
 	jmp nz, BattleEffect_ButItFailed
 
 ; Don't trap if the opponent is already trapped.
@@ -6091,7 +6893,7 @@ BattleCommand_TimeBasedHealContinue:
 	dec c ; double
 
 .Weather:
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	and a
 	jr z, .Heal
 
@@ -6153,15 +6955,31 @@ INCLUDE "engine/battle/move_effects/future_sight.asm"
 INCLUDE "engine/battle/move_effects/hail.asm"
 
 CheckHiddenOpponent:
+; nz if the opponent is out of reach (flying, underground or underwater).
+; Lock-On, and No Guard on either side, reach it.
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVar
 	cpl
 	and 1 << SUBSTATUS_LOCK_ON
 	ret z
 
+	call CheckNoGuard
+	ret z
+
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	ret
+
+CheckNoGuard:
+; z if the user or the opponent has No Guard
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp NO_GUARD
+	ret z
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	cp NO_GUARD
 	ret
 
 CheckProtectedOpponent:
