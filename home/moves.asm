@@ -27,6 +27,19 @@ GetMoveAddress::
 	pop bc
 	ret
 
+GetMoveFlags::
+; Return the MOVEFLAG_* bits of move a in a; clobbers hl.
+	push bc
+	call GetMoveIndexFromID
+	ld b, h
+	ld c, l
+	ld hl, MoveFlags
+	ld a, BANK(MoveFlags)
+	call LoadIndirectPointer
+	call nz, GetFarByte ; a = 0 for NO_MOVE
+	pop bc
+	ret
+
 GetMoveData::
 ; Copy move struct a to de.
 	ld [de], a

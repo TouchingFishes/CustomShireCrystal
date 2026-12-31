@@ -110,7 +110,6 @@ ChikoritaEggMoves:
 	dw GRASSWHISTLE
 	dw INGRAIN
 	dw LEECH_SEED
-	dw NATURE_POWER
 	dw VINE_WHIP
 	dw DRAGON_PULSE
 	dw GRASS_KNOT
@@ -293,7 +292,6 @@ SunkernEggMoves:
 	dw ENCORE
 	dw GRASSWHISTLE
 	dw LEECH_SEED
-	dw NATURE_POWER
 	dw -1 ; end
 
 YanmaEggMoves:

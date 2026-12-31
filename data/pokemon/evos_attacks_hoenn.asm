@@ -419,7 +419,7 @@ LotugaEvosAttacks:
 	dbw 1, BUBBLE
 	dbw 3, WITHDRAW
 	dbw 7, BITE
-	dbw 13, NATURE_POWER
+	dbw 13, MEGA_DRAIN
 	dbw 19, BIDE
 	dbw 25, BUBBLEBEAM
 	dbw 31, MIST
@@ -433,7 +433,7 @@ VertugaEvosAttacks:
 	dbw 1, POWER_WHIP
 	dbw 1, BUBBLEBEAM
 	dbw 1, WITHDRAW
-	dbw 1, NATURE_POWER
+	dbw 1, GIGA_DRAIN
 	db 0 ; no more level-up moves
 
 ColijoboEvosAttacks:

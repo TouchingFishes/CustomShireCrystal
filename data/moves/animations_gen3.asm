@@ -13,7 +13,7 @@ BattleAnimationsGen3::
 	dw BattleAnim_Facade
 	dw BattleAnim_FocusPunch
 	dw BattleAnim_SmellingSalt
-	dw BattleAnim_NaturePower
+	dw BattleAnim_PlayRough
 	dw BattleAnim_ChargeBeam
 	dw BattleAnim_Taunt
 	dw BattleAnim_NightSlash
@@ -38,7 +38,7 @@ BattleAnimationsGen3::
 	dw BattleAnim_DragonPulse
 	dw BattleAnim_Dive
 	dw BattleAnim_ArmThrust
-	dw BattleAnim_Camouflage
+	dw BattleAnim_BodyPress
 	dw BattleAnim_TailGlow
 	dw BattleAnim_LusterPurge
 	dw BattleAnim_MistBall
@@ -124,6 +124,7 @@ BattleAnimationsGen3::
 	dw BattleAnim_ZenHeadbutt
 	dw BattleAnim_Scald
 	dw BattleAnim_Pounce
+	dw BattleAnim_Poltergeist
 .IndirectEnd::
 
 BattleAnim_FakeOut:
@@ -537,7 +538,25 @@ BattleAnim_SmellingSalt:
 	anim_loop 2, .loop2
 	anim_ret
 
-BattleAnim_NaturePower: ; - no BATTLE_animation needed
+BattleAnim_PlayRough:
+	anim_2gfx BATTLE_ANIM_GFX_STATUS, BATTLE_ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 128, 40, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 148, 64, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 124, 60, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_KINESIS
+	anim_obj BATTLE_ANIM_OBJ_CHICK, 136, 24, $15
+	anim_obj BATTLE_ANIM_OBJ_CHICK, 136, 24, $aa
+	anim_obj BATTLE_ANIM_OBJ_CHICK, 136, 24, $bf
+	anim_wait 48
 	anim_ret
 
 ;BattleAnim_Charge:
@@ -1298,13 +1317,22 @@ BattleAnim_ArmThrust:
 	anim_wait 8
 	anim_ret
 
-BattleAnim_Camouflage:
-	anim_sound 6, 3, SFX_WARP_TO
-	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_WHITE_WAIT_FADE_BACK, $0, $1, $60
-	anim_wait 112
-	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_WHITE_WAIT_FADE_BACK
-	anim_call BattleAnim_ShowMon_0
+BattleAnim_BodyPress:
+	anim_1gfx BATTLE_ANIM_GFX_HIT
+	anim_call BattleAnim_TargetObj_2Row
+	anim_bgeffect BATTLE_BG_EFFECT_BOUNCE_DOWN, $0, BG_EFFECT_USER, $0
+	anim_wait 32
+	anim_incbgeffect BATTLE_BG_EFFECT_BOUNCE_DOWN
 	anim_wait 4
+	anim_bgeffect BATTLE_BG_EFFECT_BODY_SLAM, $0, BG_EFFECT_USER, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 144, 48, $0
+	anim_wait 8
+	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
 BattleAnim_TailGlow:
@@ -3669,4 +3697,19 @@ BattleAnim_Pounce:
 	anim_wait 16
 	anim_loop 4, .loop
 	anim_wait 96
+	anim_ret
+
+BattleAnim_Poltergeist:
+	anim_2gfx BATTLE_ANIM_GFX_ANGELS, BATTLE_ANIM_GFX_SMOKE
+	anim_bgp $1b
+	anim_obj BATTLE_ANIM_OBJ_SPITE, 132, 16, $0
+	anim_sound 0, 1, SFX_SPITE
+	anim_wait 48
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj BATTLE_ANIM_OBJ_BALL_POOF, 132, 56, $10
+	anim_wait 16
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj BATTLE_ANIM_OBJ_BALL_POOF, 140, 48, $10
+	anim_wait 32
 	anim_ret

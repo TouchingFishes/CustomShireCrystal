@@ -37,7 +37,7 @@
 	const EFFECT_PAY_DAY
 	const EFFECT_LIGHT_SCREEN
 	const EFFECT_TRI_ATTACK
-	const EFFECT_UNUSED_25
+	const EFFECT_BODY_PRESS
 	const EFFECT_OHKO
 	const EFFECT_RAZOR_WIND
 	const EFFECT_SUPER_FANG
@@ -161,4 +161,52 @@
 	const EFFECT_HAIL
 	const EFFECT_LOW_KICK
 	const EFFECT_SP_ATTACK_UP_HIT
+; Gen 3 (pokefirered) effects
+	const EFFECT_WILL_O_WISP
+	const EFFECT_POISON_FANG  ; badly poisons as an added effect
+	const EFFECT_BOUNCE       ; Fly with an added paralysis chance
+	const EFFECT_DOUBLE_EDGE  ; 1/3 recoil
+	const EFFECT_HEAD_SMASH   ; 1/2 recoil
+	const EFFECT_BULK_UP
+	const EFFECT_CALM_MIND
+	const EFFECT_DRAGON_DANCE
+	const EFFECT_COSMIC_POWER
+	const EFFECT_TICKLE
+	const EFFECT_SUPERPOWER
+	const EFFECT_OVERHEAT     ; Overheat, Psycho Boost
+	const EFFECT_HAMMER_ARM
+	const EFFECT_SPEED_UP_HIT ; Flame Charge
+	const EFFECT_FACADE
+	const EFFECT_SMELLINGSALT
+	const EFFECT_REVENGE      ; Revenge, Avalanche
+	const EFFECT_ERUPTION     ; Eruption, Water Spout
+	const EFFECT_WEATHER_BALL
+	const EFFECT_HEX
+	const EFFECT_GYRO_BALL
+	const EFFECT_HEAVY_SLAM
+	const EFFECT_STOCKPILE
+	const EFFECT_SPIT_UP
+	const EFFECT_SWALLOW
+	const EFFECT_ENDEAVOR
+	const EFFECT_MEMENTO
+	const EFFECT_KNOCK_OFF
+	const EFFECT_BRICK_BREAK
+	const EFFECT_FOCUS_PUNCH
+	const EFFECT_YAWN
+	const EFFECT_TAUNT
+	const EFFECT_UPROAR
+	const EFFECT_INGRAIN
+	const EFFECT_WISH
+	const EFFECT_IMPRISON
+	const EFFECT_GRUDGE
+	const EFFECT_REFRESH
+	const EFFECT_ROLE_PLAY
+	const EFFECT_SKILL_SWAP
+	const EFFECT_MAGIC_COAT
+	const EFFECT_SNATCH
+	const EFFECT_KNOCK_OFF_HIT ; Knock Off as an added effect (Poltergeist)
+	const EFFECT_SURF          ; double damage to a mon underwater (Dive)
+	const EFFECT_WHIRLPOOL     ; EFFECT_TRAP_TARGET with double damage to a mon underwater (Dive)
+	const EFFECT_BURN_FLINCH_HIT    ; may burn and may flinch, rolled separately (Blaze Kick)
+	const EFFECT_ACC_SPEED_DOWN_HIT ; may lower accuracy and may lower Speed, rolled separately (Muddy Water)
 DEF NUM_MOVE_EFFECTS EQU const_value

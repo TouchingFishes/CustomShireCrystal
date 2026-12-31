@@ -38,7 +38,7 @@ MoveEffectsPointers:
 	dw PayDay
 	dw LightScreen
 	dw TriAttack
-	dw NormalHit
+	dw NormalHit ; EFFECT_BODY_PRESS: the damage stats use the user's Defense
 	dw OHKOHit
 	dw RazorWind
 	dw SuperFang
@@ -162,4 +162,51 @@ MoveEffectsPointers:
 	dw Hail
 	dw LowKick
 	dw SpecialAttackUpHit
+	dw WillOWisp
+	dw PoisonHit ; Poison Fang; poisontarget badly poisons for EFFECT_POISON_FANG
+	dw Bounce
+	dw RecoilHit ; 1/3 recoil, see GetRecoilDamage
+	dw RecoilHit ; 1/2 recoil, see GetRecoilDamage
+	dw BulkUp
+	dw CalmMind
+	dw DragonDance
+	dw CosmicPower
+	dw Tickle
+	dw Superpower
+	dw Overheat
+	dw HammerArm
+	dw SpeedUpHit
+	dw Facade
+	dw SmellingSalt
+	dw Revenge
+	dw Eruption
+	dw WeatherBall
+	dw Hex
+	dw GyroBall
+	dw HeavySlam
+	dw Stockpile
+	dw SpitUp
+	dw Swallow
+	dw Endeavor
+	dw Memento
+	dw KnockOff
+	dw BrickBreak
+	dw FocusPunch
+	dw Yawn
+	dw Taunt
+	dw Uproar
+	dw Ingrain
+	dw Wish
+	dw Imprison
+	dw Grudge
+	dw Refresh
+	dw RolePlay
+	dw SkillSwap
+	dw MagicCoat
+	dw Snatch
+	dw KnockOffHit
+	dw SurfHit
+	dw WhirlpoolHit
+	dw BurnFlinchHit
+	dw AccSpeedDownHit
 	assert_table_length NUM_MOVE_EFFECTS

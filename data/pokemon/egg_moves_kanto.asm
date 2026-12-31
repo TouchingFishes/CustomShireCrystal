@@ -603,7 +603,6 @@ TangelaEggMoves:
 	dw FLAIL
 	dw LEECH_SEED
 	dw MEGA_DRAIN
-	dw NATURE_POWER
 	dw REFLECT
 	dw -1 ; end
 

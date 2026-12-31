@@ -268,7 +268,7 @@ MoveNames::
 	li "FACADE"
 	li "FOCUS PUNCH"
 	li "SMELLINGSALT"
-	li "NATURE POWER"
+	li "PLAY ROUGH"
 	li "CHARGE BEAM"
 	li "TAUNT"
 	li "NIGHT SLASH"
@@ -293,7 +293,7 @@ MoveNames::
 	li "DRAGON PULSE"
 	li "DIVE"
 	li "ARM THRUST"
-	li "CAMOUFLAGE"
+	li "BODY PRESS"
 	li "TAIL GLOW"
 	li "LUSTER PURGE"
 	li "MIST BALL"
@@ -379,5 +379,6 @@ MoveNames::
 	li "ZEN HEADBUTT"
 	li "SCALD"
 	li "POUNCE"
+	li "POLTERGEIST"
 	
 	assert_list_length NUM_ATTACKS

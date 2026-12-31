@@ -13,4 +13,5 @@ CriticalHitMoves:
 	dw POISON_TAIL
 	dw LEAF_BLADE
 	dw CUT
+	dw DRILL_RUN
 	dw -1

@@ -273,7 +273,7 @@ DEF GEN2_MOVES EQU const_value - 1
 	const FACADE       ; 107
 	const FOCUS_PUNCH  ; 108
 	const SMELLINGSALT ; 109
-	const NATURE_POWER ; 10a
+	const PLAY_ROUGH   ; 10a
 	const CHARGE_BEAM  ; 10b
 	const TAUNT        ; 10c
 	const NIGHT_SLASH  ; 10d
@@ -298,7 +298,7 @@ DEF GEN2_MOVES EQU const_value - 1
 	const DRAGON_PULSE ; 120
 	const DIVE         ; 121
 	const ARM_THRUST   ; 122
-	const CAMOUFLAGE   ; 123
+	const BODY_PRESS   ; 123
 	const TAIL_GLOW    ; 124
 	const LUSTER_PURGE ; 125
 	const MIST_BALL    ; 126
@@ -384,6 +384,23 @@ DEF GEN2_MOVES EQU const_value - 1
 	const ZEN_HEADBUTT ; 176
 	const SCALD        ; 177
 	const POUNCE       ; 178
+	const POLTERGEIST  ; 179
+	;FOUL_PLAY
+	;AVALANCHE
+	;HONE_CLAWS
+	;ICICLE_CRASH
+	;COIL
+	;SHELL_SMASH
+	;BUG_BITE
+	;NASTY_PLOT
+	;DRAGON_RUSH
+	;DRAGON_TAIL
+	;ROCK_POLISH
+	;RAGING_BULL
+	;BARB_BARRAGE
+	;BARRIER_RUSH
+	;PSYSTRIKE
+	;PSYSHOCK
 DEF GEN3_MOVES EQU const_value - 1
 
 DEF NUM_ATTACKS EQU const_value - 1
@@ -426,3 +443,21 @@ DEF CANNOT_MOVE EQU $ff
 DEF NUM_BATTLE_ANIMS EQU -const_value - 1
 
 ; TODO: verify ANIM_SNATCHED_MOVE
+
+; MoveFlags bits (see data/moves/flags.asm)
+	const_def
+	const MOVEFLAG_CONTACT_F    ; makes contact
+	const MOVEFLAG_SOUND_F      ; sound-based
+	const MOVEFLAG_MAGIC_COAT_F ; bounced back by Magic Coat
+	const MOVEFLAG_SNATCH_F     ; stolen by Snatch
+	const MOVEFLAG_PRESSURE_F   ; aimed at the foe; Pressure costs an extra PP
+	const MOVEFLAG_PUNCH_F      ; punching move (Boxing Gloves)
+	const MOVEFLAG_POWDER_F     ; powder move (Safety Goggles)
+
+DEF MOVEFLAG_CONTACT    EQU 1 << MOVEFLAG_CONTACT_F
+DEF MOVEFLAG_SOUND      EQU 1 << MOVEFLAG_SOUND_F
+DEF MOVEFLAG_MAGIC_COAT EQU 1 << MOVEFLAG_MAGIC_COAT_F
+DEF MOVEFLAG_SNATCH     EQU 1 << MOVEFLAG_SNATCH_F
+DEF MOVEFLAG_PRESSURE   EQU 1 << MOVEFLAG_PRESSURE_F
+DEF MOVEFLAG_PUNCH      EQU 1 << MOVEFLAG_PUNCH_F
+DEF MOVEFLAG_POWDER     EQU 1 << MOVEFLAG_POWDER_F

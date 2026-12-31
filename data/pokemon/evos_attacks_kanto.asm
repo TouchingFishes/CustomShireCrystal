@@ -1941,7 +1941,7 @@ StaryuEvosAttacks:
 	dbw 6, WATER_GUN
 	dbw 10, RAPID_SPIN
 	dbw 15, RECOVER
-	dbw 19, CAMOUFLAGE
+	dbw 19, PSYBEAM
 	dbw 24, SWIFT
 	dbw 28, BUBBLEBEAM
 	dbw 33, MINIMIZE

@@ -13,4 +13,11 @@ MetronomeExcepts:
 	dw DESTINY_BOND
 	dw SLEEP_TALK
 	dw THIEF
+	; pokefirered's sMovesForbiddenToCopy also has these (Follow Me, Helping Hand
+	; and Trick aren't in the game)
+	dw SNATCH
+	dw COVET
+	dw FOCUS_PUNCH
+	; placeholder moves that do nothing yet
+	dw TORMENT
 	dw -1

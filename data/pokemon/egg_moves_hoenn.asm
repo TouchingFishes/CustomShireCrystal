@@ -260,7 +260,6 @@ MakuhitaEggMoves:
 
 DuscornEggMoves:
 	dw HEADBUTT
-	dw NATURE_POWER
 	dw SUPERPOWER
 	dw SLAM
 	dw COUNTER
@@ -271,7 +270,6 @@ DuscornEggMoves:
 
 FletchlingEggMoves:
 	dw HEAT_WAVE
-	dw NATURE_POWER
 	dw SWORDS_DANCE
 	dw SLAM
 	dw AIR_CUTTER
@@ -291,7 +289,6 @@ SkittyEggMoves:
 TropiusEggMoves:
 	dw HEADBUTT
 	dw LEECH_SEED
-	dw NATURE_POWER
 	dw RAZOR_WIND
 	dw SLAM
 	dw -1 ; end

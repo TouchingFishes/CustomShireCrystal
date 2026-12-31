@@ -179,6 +179,11 @@ INCLUDE "data/moves/moves.asm"
 INCLUDE "engine/pokemon/evolve.asm"
 
 
+SECTION "Move Flags", ROMX
+
+INCLUDE "data/moves/flags.asm"
+
+
 SECTION "bank11", ROMX
 
 INCLUDE "engine/events/fruit_trees.asm"

@@ -278,7 +278,7 @@ MoveDescriptionsGen3:
 	dw FacadeDescription
 	dw FocusPunchDescription
 	dw SmellingSaltDescription
-	dw NaturePowerDescription
+	dw PlayRoughDescription
 	dw ChargeBeamDescription
 	dw TauntDescription
 	dw NightSlashDescription
@@ -303,7 +303,7 @@ MoveDescriptionsGen3:
 	dw DragonPulseDescription
 	dw DiveDescription
 	dw ArmThrustDescription
-	dw CamouflageDescription
+	dw BodyPressDescription
 	dw TailGlowDescription
 	dw LusterPurgeDescription
 	dw MistBallDescription
@@ -312,7 +312,7 @@ MoveDescriptionsGen3:
 	dw BlazeKickDescription
 	dw BurningSandDescription
 	dw IceBallDescription
-	dw NeedleArmDescription
+	dw PowerWhipDescription
 	dw SlackOffDescription
 	dw HyperVoiceDescription
 	dw PoisonFangDescription
@@ -390,6 +390,7 @@ MoveDescriptionsGen3:
 	dw ZenHeadbuttDescription
 	dw ScaldDescription
 	dw PounceDescription
+	dw PoltergeistDescription
 .IndirectEnd::
 
 ; Gen 1
@@ -878,8 +879,8 @@ SelfdestructDescription:
 	next "the user faint.@"
 
 EggBombDescription:
-	db   "Eggs are hurled at"
-	next "the foe.@"
+	db   "Eggs hurled at the"
+	next "foe. May flinch.@"
 
 LickDescription:
 	db   "An attack that may"
@@ -966,7 +967,7 @@ LovelyKissDescription:
 	next "to fall asleep.@"
 
 SkyAttackDescription:
-	db   "1st turn: Prepare"
+	db   "1st turn: SPEED up"
 	next "2nd turn: Attack@"
 
 TransformDescription:
@@ -1461,9 +1462,9 @@ SmellingSaltDescription:
 	db   "Heals paralyzed"
 	next "foes; hits harder.@"
 
-NaturePowerDescription:
-	db   "Attack varies dep-"
-	next "ending on area.@"
+PlayRoughDescription:
+	db   "Plays rough. May"
+	next "lower ATTACK.@"
 
 ChargeBeamDescription:
 	db   "An attack that may"
@@ -1561,9 +1562,9 @@ ArmThrustDescription:
 	db   "Repeatedly punches"
 	next "2-5 times.@"
 
-CamouflageDescription:
-	db   "Alters user's type"
-	next "depending on area.@"
+BodyPressDescription:
+	db   "Attacks using the"
+	next "user's DEFENSE.@"
 
 TailGlowDescription:
 	db   "Sharply raises the"
@@ -1587,7 +1588,7 @@ TeeterDanceDescription:
 
 BlazeKickDescription:
 	db   "High critical hit."
-	next "May cause burn.@"
+	next "May burn, flinch.@"
 
 BurningSandDescription:
 	db   "An attack that may"
@@ -1597,9 +1598,9 @@ IceBallDescription:
 	db   "Attacks 5 turns"
 	next "with rising power.@"
 
-NeedleArmDescription:
-	db   "An attack that may"
-	next "cause flinching.@"
+PowerWhipDescription:
+	db   "Lashes the foe"
+	next "with vines.@"
 
 SlackOffDescription:
 	db   "Restores HP by 1/2"
@@ -1710,8 +1711,8 @@ SheerColdDescription:
 	next "one-hit KO attack.@"
 
 MuddyWaterDescription:
-	db   "An attack that may"
-	next "reduce accuracy.@"
+	db   "May lower ACCURACY"
+	next "and SPEED.@"
 
 BulletSeedDescription:
 	db   "Fires seeds that"
@@ -1782,8 +1783,8 @@ CalmMindDescription:
 	next "special stats.@"
 
 LeafBladeDescription:
-	db   "Has a high criti-"
-	next "cal hit ratio.@"
+	db   "High critical hit."
+	next "May up ATTACK.@"
 
 DragonDanceDescription:
 	db   "Raises the user's"
@@ -1902,5 +1903,9 @@ ScaldDescription:
 	next "inflict a burn.@"
 	
 PounceDescription:
-	db   "An icy attack that"
-	next "lowers SPEED.@"
+	db   "A pouncing attack"
+	next "that lowers SPEED.@"
+
+PoltergeistDescription:
+	db   "An attack that may"
+	next "knock off an item.@"
