@@ -184,6 +184,49 @@ DEF EFFECT_COMMANDS_1 EQU const_value - 1
 	command frustrationpower        ; b0
 	command lowkick                 ; b1
 DEF EFFECT_COMMANDS_2 EQU const_value - 1
+	command certainflinch           ; b2
+	command willowisp               ; b3
+	command bulkup                  ; b4
+	command calmmind                ; b5
+	command dragondance             ; b6
+	command cosmicpower             ; b7
+	command tickle                  ; b8
+	command superpower              ; b9
+	command overheat                ; ba
+	command hammerarm               ; bb
+	command facade                  ; bc
+	command smellingsalt            ; bd
+	command curetargetparalysis     ; be
+	command revenge                 ; bf
+	command hex                     ; c0
+	command doubleunderwaterdamage  ; c1
+	command eruption                ; c2
+	command gyroball                ; c3
+	command heavyslam               ; c4
+	command weatherball             ; c5
+	command stockpile               ; c6
+	command spitup                  ; c7
+	command swallow                 ; c8
+	command endeavor                ; c9
+	command memento                 ; ca
+	command knockoff                ; cb
+	command brickbreak              ; cc
+	command wallshattered           ; cd
+	command focuspunch              ; ce
+	command yawn                    ; cf
+	command taunt                   ; d0
+	command uproar                  ; d1
+	command ingrain                 ; d2
+	command wish                    ; d3
+	command imprison                ; d4
+	command grudge                  ; d5
+	command refresh                 ; d6
+	command roleplay                ; d7
+	command skillswap               ; d8
+	command magiccoat               ; d9
+	command snatch                  ; da
+	command secondeffectchance      ; db
+DEF EFFECT_COMMANDS_3 EQU const_value - 1
 
 	const_def -1, -1
 	command endmove                 ; ff

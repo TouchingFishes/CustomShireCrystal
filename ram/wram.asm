@@ -470,7 +470,7 @@ wPlayerSubstituteHP:: db
 wEnemySubstituteHP::  db
 
 wUnusedPlayerLockedMove:: db
-	ds 1
+wAbilityBannerShown:: db ; nonzero while an ability banner covers the screen
 
 wCurPlayerMove:: db
 wCurEnemyMove::  db
@@ -600,6 +600,37 @@ wSomeoneIsRampaging:: db
 
 wPlayerJustGotFrozen:: db
 wEnemyJustGotFrozen:: db
+
+; Gen 3 battler state. Each player byte is directly followed by its enemy
+; counterpart, so hBattleTurn can be used as an offset into the pair.
+; Cleared on switch-in unless noted (see ResetGen3BattlerState).
+wPlayerFirstTurn::      db ; 2 on switch-in, decremented at the start of each turn
+wEnemyFirstTurn::       db
+wPlayerTauntCount::     db
+wEnemyTauntCount::      db
+wPlayerYawnCount::      db
+wEnemyYawnCount::       db
+wPlayerUproarCount::    db
+wEnemyUproarCount::     db
+wPlayerStockpileCount:: db
+wEnemyStockpileCount::  db
+wPlayerStockpileGains:: db ; Defense (low nibble) and Sp. Def (high nibble) stages that Stockpile raised
+wEnemyStockpileGains::  db
+wPlayerGen3Status::     db ; GEN3STATUS_* flags
+wEnemyGen3Status::      db
+wPlayerTurnStatus::     db ; TURNSTATUS_* flags, cleared at the start of each turn
+wEnemyTurnStatus::      db
+; side state, kept across switches
+wPlayerWishCount::      db
+wEnemyWishCount::       db
+wPlayerWishMon::        db ; party slot of the mon that used Wish
+wEnemyWishMon::         db
+wPlayerKnockedOff::     db ; one bit per party slot
+wEnemyKnockedOff::      db
+wPlayerDoomDesire::     db ; the pending Future Sight attack is Doom Desire
+wEnemyDoomDesire::      db
+wPlayerDisguiseBusted:: db ; one bit per party slot
+wEnemyDisguiseBusted::  db
 wBattleEnd::
 
 
@@ -3325,6 +3356,15 @@ NEXTU
 
 	ds $80 tiles
 wDecompressEnemyFrontpic:: ds $80 tiles
+
+NEXTU
+; ability banner (engine/battle/ability_banner.asm)
+wAbilityTiles:: ds ABILITY_BANNER_WIDTH * 2 tiles
+wAbilityBannerTilemapBackup:: ds ABILITY_BANNER_WIDTH * 2
+wAbilityBannerAttrmapBackup:: ds ABILITY_BANNER_WIDTH * 2
+; + 1 for the "'s"
+wAbilityPkmn:: ds MON_NAME_LENGTH + 1
+wAbilityName:: ds ABILITY_NAME_LENGTH
 
 NEXTU
 ; unidentified uses

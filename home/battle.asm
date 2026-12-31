@@ -88,6 +88,63 @@ SetEnemyTurn::
 	ldh [hBattleTurn], a
 	ret
 
+GetUserPairAddr::
+; hl = the player byte of a player/enemy pair of bytes (e.g. wPlayerTauntCount)
+; Returns hl = the user's byte of the pair.
+	ldh a, [hBattleTurn]
+	jr AddBattlerPairOffset
+
+GetOpponentPairAddr::
+; Like GetUserPairAddr, but returns the opponent's byte.
+	ldh a, [hBattleTurn]
+	xor 1
+	; fallthrough
+
+AddBattlerPairOffset:
+	add l
+	ld l, a
+	ret nc
+	inc h
+	ret
+
+GetActiveWeather::
+; Return the battle weather in a, or WEATHER_NONE while a mon with Cloud Nine
+; or Air Lock is on the field (the weather itself keeps going meanwhile).
+	push hl
+	ld a, [wPlayerAbility]
+	ld hl, wBattleMonHP
+	call .CheckNegated
+	jr z, .negated
+	ld a, [wEnemyAbility]
+	ld hl, wEnemyMonHP
+	call .CheckNegated
+	jr z, .negated
+	pop hl
+	ld a, [wBattleWeather]
+	ret
+
+.negated
+	pop hl
+	xor a ; WEATHER_NONE
+	ret
+
+.CheckNegated:
+; z if ability a negates the weather and its holder (HP at hl) is still up
+	cp CLOUD_NINE
+	jr z, .check_hp
+	cp AIR_LOCK
+	ret nz
+.check_hp
+	ld a, [hli]
+	or [hl]
+	jr z, .fainted
+	xor a
+	ret
+
+.fainted
+	inc a ; nz
+	ret
+
 UpdateOpponentInParty::
 	ldh a, [hBattleTurn]
 	and a

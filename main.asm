@@ -717,6 +717,11 @@ SECTION "Move Reminder", ROMX
 INCLUDE "engine/events/move_reminder.asm"
 
 
+SECTION "Ability Banner", ROMX
+
+INCLUDE "engine/battle/ability_banner.asm"
+
+
 SECTION "Wild Item Drop", ROMX
 
 INCLUDE "engine/battle/wild_item_drop.asm"
@@ -725,6 +730,11 @@ INCLUDE "engine/battle/wild_item_drop.asm"
 SECTION "Wild IVs", ROMX
 
 INCLUDE "engine/battle/wild_ivs.asm"
+
+
+SECTION "Form Change", ROMX
+
+INCLUDE "engine/battle/form_change.asm"
 
 
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]

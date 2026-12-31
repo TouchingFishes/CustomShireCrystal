@@ -127,6 +127,8 @@ DEF MAX_STAT_VALUE EQU 999
 	const BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	const BATTLE_VARS_LAST_MOVE
 	const BATTLE_VARS_LAST_MOVE_OPP
+	const BATTLE_VARS_ABILITY
+	const BATTLE_VARS_ABILITY_OPP
 DEF NUM_BATTLE_VARS EQU const_value
 
 ; BattleVarLocations indexes (see home/battle_vars.asm)
@@ -157,6 +159,8 @@ DEF NUM_BATTLE_VARS EQU const_value
 	const ENEMY_COUNTER_MOVE
 	const PLAYER_LAST_MOVE
 	const ENEMY_LAST_MOVE
+	const PLAYER_ABILITY
+	const ENEMY_ABILITY
 assert const_value % 2 == 0
 DEF NUM_BATTLE_VAR_LOCATION_PAIRS EQU const_value / 2
 
@@ -184,6 +188,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 ; wPlayerSubStatus2 or wEnemySubStatus2 bit flags
 	const_def
 	const SUBSTATUS_CURLED
+	const SUBSTATUS_UNDERWATER ; Dive
 
 ; wPlayerSubStatus3 or wEnemySubStatus3 bit flags
 	const_def
@@ -218,6 +223,32 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 	const SUBSTATUS_DESTINY_BOND
 	const SUBSTATUS_CANT_RUN
 
+; wAttackMissed value when the opponent's ability made the move fail
+; (the ability already printed why, so no other failure text is shown)
+DEF ATKFAIL_ABILITY EQU $80
+
+; wPlayerGen3Status or wEnemyGen3Status bit flags
+	const_def
+	const GEN3STATUS_INGRAIN    ; passed on by Baton Pass
+	const GEN3STATUS_IMPRISON
+	const GEN3STATUS_GRUDGE
+	const GEN3STATUS_FLASH_FIRE ; Fire moves get the Flash Fire boost
+	const GEN3STATUS_TRUANT     ; Truant: loafs around on its next turn
+	const GEN3STATUS_ABILITY_PENDING ; Intimidate, Trace or Download waits for the foe's replacement
+	const GEN3STATUS_RESIST_BERRY ; this move's damage was halved by the foe's resist berry
+	const GEN3STATUS_AI_ESCAPE_ENCORE ; (enemy) the move AI would rather switch than use its encored move
+
+; wPlayerTurnStatus or wEnemyTurnStatus bit flags
+	const_def
+	const TURNSTATUS_DAMAGED     ; took damage from the foe's move this turn
+	const TURNSTATUS_MAGIC_COAT
+	const TURNSTATUS_SNATCH
+	const TURNSTATUS_FOCUS_PUNCH ; tightening its focus this turn
+	const TURNSTATUS_BROKE_SCREENS ; Brick Break removed the foe's screens this turn
+	const TURNSTATUS_TAKING_OVER  ; using a move taken over by Snatch or Magic Coat
+	const TURNSTATUS_STOCKPILE_USED ; Spit Up or Swallow used up the stockpile this move
+	const TURNSTATUS_GEM            ; this move's damage got a Type Gem boost
+
 ; wPlayerScreens or wEnemyScreens bit flags
 	const_def
 	const SCREENS_SPIKES
@@ -238,6 +269,9 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 	const WEATHER_SUN_END
 	const WEATHER_SANDSTORM_END
 	const WEATHER_HAIL_END
+
+; wWeatherCount value for weather that never runs out (Gen 3 weather abilities)
+DEF PERMANENT_WEATHER EQU $ff
 
 ; wBattleAction
 	const_def

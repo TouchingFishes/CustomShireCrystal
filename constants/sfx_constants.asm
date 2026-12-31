@@ -209,4 +209,5 @@
 	const SFX_4_NOTE_DITTY                ; cd
 	const SFX_TWINKLE                     ; ce
 	const SFX_GRASS_WHISTLE               ; cf
+	const SFX_ABILITYSLIDEOUT             ; d0
 DEF NUM_SFX EQU const_value

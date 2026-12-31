@@ -485,7 +485,7 @@ GetBattlemonBackpicPalettePointer:
 	farcall GetPartyMonShiny
 	ld c, l
 	ld b, h
-	ld a, [wTempBattleMonSpecies]
+	xcall GetBattleMonPaletteSpecies
 	call GetPlayerOrMonPalettePointer
 	pop de
 	ret
@@ -495,7 +495,7 @@ GetEnemyFrontpicPalettePointer:
 	farcall GetEnemyMonShiny
 	ld c, l
 	ld b, h
-	ld a, [wTempEnemyMonSpecies]
+	xcall GetEnemyMonPaletteSpecies
 	call GetFrontpicPalettePointer
 	pop de
 	ret

@@ -210,4 +210,5 @@ SFX:
 	dba Sfx_4NoteDitty
 	dba Sfx_Twinkle
 	dba Sfx_GrassWhistle
+	dba Sfx_AbilitySlideout
 	assert_table_length NUM_SFX

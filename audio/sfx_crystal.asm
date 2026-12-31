@@ -312,3 +312,15 @@ Sfx_GrassWhistle_Ch6:
 	note E_, 2
 	note G_, 6
 	endchannel
+
+Sfx_AbilitySlideout:
+	channel_count 1
+	channel 5, Sfx_AbilitySlideout_Ch5
+
+Sfx_AbilitySlideout_Ch5:
+	duty_cycle 1
+	pitch_sweep 9, -7
+	square_note 3, 14, 8, 2047
+	square_note 23, 14, 8, 2016
+	pitch_sweep 0, 8
+	sound_ret
