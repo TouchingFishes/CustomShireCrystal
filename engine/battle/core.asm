@@ -6005,6 +6005,11 @@ LoadEnemyMon:
 	jmp .Happiness
 
 .InitIVs:
+; Gift mons sent to the box (outside of battle) roll their IVs
+	ld a, [wBattleMode]
+	and a
+	jr z, .GenerateIVs
+
 ; Trainer IVs
 
 ; All trainers have preset IVs, determined by class
@@ -6057,26 +6062,14 @@ LoadEnemyMon:
 
 ; If it hasn't, we need to initialize the IVs
 ; (HP is initialized at the end of the battle)
+	farcall GenerateWildIVs
 	call GetRoamMonIVs
-	inc hl
-	inc hl
-	inc hl
-	ld bc, wTempIVs + 3
-	call BattleRandom
-	ld [hld], a
-	ld [bc], a
-	dec bc
-	call BattleRandom
-	ld [hld], a
-	ld [bc], a
-	dec bc
-	call BattleRandom
-	ld [hld], a
-	ld [bc], a
-	dec bc
-	call BattleRandom
-	ld [hl], a
-	ld [bc], a
+	ld d, h
+	ld e, l
+	ld hl, wTempIVs
+	ld bc, 4
+	rst CopyBytes
+	ld bc, wTempIVs
 ; We're done with IVs
 	jr .UpdateIVs
 
@@ -6099,18 +6092,15 @@ LoadEnemyMon:
 	set MON_SHINY_F, [hl]
 
 .GenerateIVs:
-; Generate new random IVs
-	ld hl, wTempIVs + 3
-	call BattleRandom
-	ld [hld], a
-	call BattleRandom
-	ld [hld], a
-	call BattleRandom
-	ld [hld], a
-	call BattleRandom
+; The Magikarp size check jumps back here to re-roll, so drop the ability slot
+; of the previous roll and keep only the shiny bit
+	ld hl, wEnemyMonPersonality
+	ld a, [hl]
+	and SHINY_MASK
 	ld [hl], a
-	ld b, h
-	ld c, l
+; Generate new random IVs (wild legendaries get some perfect ones)
+	farcall GenerateWildIVs
+	ld bc, wTempIVs
 
 .UpdateIVs:
 ; Input bc pointer to IVs
@@ -6392,6 +6382,8 @@ LoadEnemyMon:
 	ld [wSkipMovesBeforeLevelUp], a
 ; Fill moves based on level
 	predef FillMoves
+; Some species know a special move in certain places
+	farcall CheckUniqueWildMove
 
 .PP:
 ; Trainer battle?
@@ -8290,6 +8282,7 @@ ExitBattle:
 	and $f
 	ret nz
 	call CheckPayDay
+	farcall WildMonDropItem
 	xor a
 	ld [wForceEvolution], a
 	predef EvolveAfterBattle

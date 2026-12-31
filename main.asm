@@ -697,6 +697,11 @@ SECTION "newBank", ROMX
 INCLUDE "data/trainers/class_names.asm"
 
 
+SECTION "Unique Wild Moves", ROMX
+
+INCLUDE "engine/battle/unique_wild_moves.asm"
+
+
 SECTION "IV Judge", ROMX
 
 INCLUDE "engine/events/iv_judge.asm"
@@ -705,6 +710,16 @@ INCLUDE "engine/events/iv_judge.asm"
 SECTION "Move Reminder", ROMX
 
 INCLUDE "engine/events/move_reminder.asm"
+
+
+SECTION "Wild Item Drop", ROMX
+
+INCLUDE "engine/battle/wild_item_drop.asm"
+
+
+SECTION "Wild IVs", ROMX
+
+INCLUDE "engine/battle/wild_ivs.asm"
 
 
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
