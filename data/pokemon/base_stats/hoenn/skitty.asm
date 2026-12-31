@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db  50,  45,  45,  50,  35,  35
+	db  50,  45,  45,  70,  35,  35
 	evs  0,   0,   0,   1,   0,   0
 	;   hp  atk  def  spd  sat  sdf
 
