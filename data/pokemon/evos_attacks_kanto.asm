@@ -516,6 +516,7 @@ PikachuEvosAttacks:
 	dbw 20, SLAM
 	dbw 26, THUNDERBOLT
 	dbw 33, AGILITY
+	dbw 39, PLAY_ROUGH
 	dbw 41, THUNDER
 	dbw 50, LIGHT_SCREEN
 	db 0 ; no more level-up moves
@@ -526,6 +527,7 @@ RaichuEvosAttacks:
 	dbw 1, TAIL_WHIP
 	dbw 1, SLAM
 	dbw 1, THUNDERBOLT
+	dbw 50, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 SandshrewEvosAttacks:
@@ -660,6 +662,7 @@ ClefableEvosAttacks:
 	dbw 1, METRONOME
 	dbw 1, COSMIC_POWER
 	dbw 1, SING
+	dbw 1, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 VulpixEvosAttacks:
@@ -697,6 +700,7 @@ JigglypuffEvosAttacks:
 	dbw 14, DISABLE
 	dbw 19, ROLLOUT
 	dbw 24, DOUBLESLAP
+	dbw 24, PLAY_ROUGH
 	dbw 29, REST
 	dbw 34, BODY_SLAM
 	dbw 39, MIMIC
@@ -903,6 +907,7 @@ PersianEvosAttacks:
 	dbw 20, PAY_DAY
 	dbw 29, FAINT_ATTACK
 	dbw 38, FURY_SWIPES
+	dbw 44, PLAY_ROUGH
 	dbw 46, BURNING_SAND
 	dbw 53, SLASH
 	dbw 59, FAKE_OUT
@@ -1216,13 +1221,14 @@ GeodudeEvosAttacks:
 	dbw 21, SELFDESTRUCT
 	dbw 26, ROCK_BLAST
 	dbw 31, ROCK_SLIDE
+	dbw 33, BODY_PRESS
 	dbw 36, EARTHQUAKE
 	dbw 41, EXPLOSION
 	dbw 46, STONE_EDGE
 	db 0 ; no more level-up moves
 
 GravelerEvosAttacks:
-	evolve EVOLVE_LEVEL, 35, GRAVELER
+	evolve EVOLVE_LEVEL, 35, GOLEM
 	db 0 ; no more evolutions
 	dbw 1, TACKLE
 	dbw 1, DEFENSE_CURL
@@ -1233,6 +1239,7 @@ GravelerEvosAttacks:
 	dbw 16, MAGNITUDE
 	dbw 21, SELFDESTRUCT
 	dbw 29, ROCK_BLAST
+	dbw 33, BODY_PRESS
 	dbw 37, ROCK_SLIDE
 	dbw 45, EARTHQUAKE
 	dbw 53, EXPLOSION
@@ -1252,6 +1259,7 @@ GolemEvosAttacks:
 	dbw 29, ROCK_BLAST
 	dbw 35, ROCK_SLIDE
 	dbw 40, STEAMROLLER
+	dbw 41, BODY_PRESS
 	dbw 45, EARTHQUAKE
 	dbw 53, EXPLOSION
 	dbw 62, STONE_EDGE
@@ -1284,6 +1292,7 @@ RapidashEvosAttacks:
 	dbw 31, TAKE_DOWN
 	dbw 38, FLAME_CHARGE
 	dbw 40, FURY_ATTACK
+	dbw 44, PLAY_ROUGH
 	dbw 50, BOUNCE
 	dbw 63, FIRE_BLAST
 	db 0 ; no more level-up moves
@@ -1549,6 +1558,7 @@ OnixEvosAttacks:
 	dbw 25, RAGE
 	dbw 33, SANDSTORM
 	dbw 37, SLAM
+	dbw 41, BODY_PRESS
 	dbw 45, STONE_EDGE
 	dbw 49, IRON_TAIL
 	dbw 57, HEAD_SMASH
@@ -1800,6 +1810,7 @@ RhyhornEvosAttacks:
 	dbw 15, ROCK_THROW
 	dbw 24, ROCK_BLAST
 	dbw 29, HORN_DRILL
+	dbw 33, BODY_PRESS
 	dbw 38, STONE_EDGE
 	dbw 43, TAKE_DOWN
 	dbw 52, EARTHQUAKE
@@ -1816,6 +1827,7 @@ RhydonEvosAttacks:
 	dbw 15, ROCK_THROW
 	dbw 24, ROCK_BLAST
 	dbw 29, HORN_DRILL
+	dbw 33, BODY_PRESS
 	dbw 38, STONE_EDGE
 	dbw 42, ROCK_WRECKER
 	dbw 46, CRUSH_CLAW
@@ -2220,6 +2232,7 @@ OmastarEvosAttacks:
 	dbw 31, DIVE
 	dbw 37, PROTECT
 	dbw 40, SPIKE_CANNON
+	dbw 43, BODY_PRESS
 	dbw 46, TICKLE
 	dbw 55, ANCIENTPOWER
 	dbw 65, HYDRO_PUMP

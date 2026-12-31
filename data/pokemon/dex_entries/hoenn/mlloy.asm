@@ -1,6 +1,6 @@
 	db "BRAWLER@" ; species name
 
-	db   "This #MON loves to"
+	db   "It really loves to"
 	next "drink BERRYJUICE."
 	next "Once it has had"
 

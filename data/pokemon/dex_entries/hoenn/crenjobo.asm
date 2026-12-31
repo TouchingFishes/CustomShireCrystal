@@ -1,4 +1,4 @@
-	db "MASKED FLAME@" ; species name
+	db "MASK FLAME@" ; species name
 
     db   "Legends say it was"
     next "born from fire and"

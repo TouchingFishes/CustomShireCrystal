@@ -292,8 +292,8 @@ DEF HOENN_POKEMON EQU const_value
 	const MLLOY      ; 10c
 	const LOTUGA	 ; 10d  
 	const VERTUGA    ; 10e
-	const COLIJOBO   ; 10f  
-	const CRENJOBO   ; 110  
+	const COLIJOBO   ; 10f PANCHAM
+	const CRENJOBO   ; 110 PANGORO 
 	const ELECTIVIRE ; 111
 	const MAGMORTAR  ; 112
 	const VOLTREL    ; 113
@@ -314,9 +314,9 @@ DEF HOENN_POKEMON EQU const_value
 	const TINKATINK  ; 122
 	const TINKATUFF  ; 123
 	const TINKATON   ; 124
-	const MAKUHITA   ; 125
-	const HARIYAMA   ; 126
-	const DUSCORN    ; 127
+	const MAKUHITA   ; 125 BURMY
+	const HARIYAMA   ; 126 MOTHIM
+	const DUSCORN    ; 127 WORMADAM
 	const FLETCHLING ; 128
 	const FLETCHINDA ; 129
 	const TALONFLAME ; 12a
@@ -342,37 +342,37 @@ DEF HOENN_POKEMON EQU const_value
 	const SHARPEDO   ; 13c
 	const BARBOACH   ; 13d CLAUNCHER
 	const WHISCASH   ; 13e CLAWITZER
-	const BRONZOR	 ; 13f
-	const BRONZONG   ; 140
-	const SMOGUANA   ; 141
-	const SMOKOMODO  ; 142
+	const BRONZOR	 ; 13f MAKUHITA
+	const BRONZONG   ; 140 HARIYAMA
+	const SMOGUANA   ; 141 NUMEL
+	const SMOKOMODO  ; 142 CAMERUPT
 	const TORKOAL    ; 143 TOTEMORN
 	const VANILLITE  ; 144
 	const VANILLISH  ; 145
 	const VANILLUXE  ; 146
-	const TRAPINCH   ; 147
-	const VIBRAVA    ; 148
-	const FLYGON     ; 149
-	const NOHFACE    ; 14a
-	const KITSUNOH   ; 14b
-	const KROLUCADA  ; 14c
-	const KROLUCARD  ; 14d
+	const TRAPINCH   ; 147 replace
+	const VIBRAVA    ; 148 replace
+	const FLYGON     ; 149 replace
+	const NOHFACE    ; 14a GREAVARD
+	const KITSUNOH   ; 14b HOUNDSTONE
+	const KROLUCADA  ; 14c replace
+	const KROLUCARD  ; 14d replace
 	const SWABLU     ; 14e
 	const ALTARIA    ; 14f
 	const LARVESTA   ; 150
 	const VOLCARONA  ; 151
-	const IMPIDIMP   ; 152
-	const MORGREM    ; 153
-	const GRIMMSNARL ; 154
+	const IMPIDIMP   ; 152 replace
+	const MORGREM    ; 153 replace
+	const GRIMMSNARL ; 154 replace
 	const WYRDEER    ; 155
 	const BALTOY     ; 156
 	const CLAYDOL    ; 157
-	const PURGISLUG  ; 158
+	const PURGISLUG  ; 158 replace
 	const LARVICID   ; 159 
 	const PENDRAGON  ; 15a 
 	const FEEBAS     ; 15b
 	const MILOTIC    ; 15c
-	const CASTFORM   ; 15d
+	const CASTFORM   ; 15d replace
 	const LITWICK    ; 15e HONEDGE / FLABEBE
 	const LAMPENT    ; 15f DOUBLADE / FLOETTE
 	const CHANDELURE ; 160 AEGISLASH / FLORGES
@@ -381,7 +381,7 @@ DEF HOENN_POKEMON EQU const_value
 	const DECIBELLE  ; 163 
 	const CHIMECHO   ; 164
 	const ABSOL      ; 165
-	const MAGNEZONE  ; 166
+	const MAGNEZONE  ; 166 replace MIMIKYU
 	const SNOVER     ; 167
 	const ABOMASNOW  ; 168
 	const SHUPPET    ; 169

@@ -2,7 +2,7 @@
 
     db   "A tiny sprite seen"
     next "at dusk. It floats"
-    next "through calm peaks."
+    next "over calm peaks."
 
     page "Its glow wards off"
     next "evil and guides" 

@@ -347,7 +347,7 @@ PokemonNames::
 	dname "LARVESTA"
 	dname "VOLCARONA"
 	dname "IMPIDIMP"
-	dname "MOGREM"
+	dname "MORGREM"
 	dname "GRIMMSNARL"
 	dname "WYRDEER"
 	dname "BALTOY"

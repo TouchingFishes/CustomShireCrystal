@@ -124,6 +124,7 @@ CyndaquilEggMoves:
 	dw QUICK_ATTACK
 	dw REVERSAL
 	dw THRASH
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 TotodileEggMoves:
@@ -432,6 +433,7 @@ TeddiursaEggMoves:
 	dw SLEEP_TALK
 	dw TAKE_DOWN
 	dw YAWN
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 SlugmaEggMoves:
@@ -524,6 +526,7 @@ PhanpyEggMoves:
 	dw FISSURE
 	dw FOCUS_ENERGY
 	dw SNORE
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 StantlerEggMoves:

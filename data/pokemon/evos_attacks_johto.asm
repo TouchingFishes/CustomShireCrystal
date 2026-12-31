@@ -164,6 +164,7 @@ CyndaquilEvosAttacks:
 	dbw 27, FLAME_WHEEL
 	dbw 36, SWIFT
 	dbw 46, FLAMETHROWER
+	dbw 57, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 QuilavaEvosAttacks:
@@ -177,6 +178,7 @@ QuilavaEvosAttacks:
 	dbw 21, QUICK_ATTACK
 	dbw 31, FLAME_WHEEL
 	dbw 42, SWIFT
+	dbw 42, PLAY_ROUGH
 	dbw 54, FLAMETHROWER
 	db 0 ; no more level-up moves
 
@@ -191,6 +193,7 @@ TyphlosionEvosAttacks:
 	dbw 21, QUICK_ATTACK
 	dbw 31, FLAME_WHEEL
 	dbw 36, FLAME_CHARGE
+	dbw 43, PLAY_ROUGH
 	dbw 45, SWIFT
 	dbw 60, FLAMETHROWER
 	dbw 68, ERUPTION
@@ -269,6 +272,7 @@ FurretEvosAttacks:
 	dbw 37, BELLY_DRUM
 	dbw 48, REST
 	dbw 59, AMNESIA
+	dbw 59, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 HoothootEvosAttacks:
@@ -283,6 +287,7 @@ HoothootEvosAttacks:
 	dbw 28, TAKE_DOWN
 	dbw 34, CONFUSION
 	dbw 48, DREAM_EATER
+	dbw 48, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 NoctowlEvosAttacks:
@@ -298,6 +303,7 @@ NoctowlEvosAttacks:
 	dbw 25, REFLECT
 	dbw 33, TAKE_DOWN
 	dbw 41, DREAM_EATER
+	dbw 49, PLAY_ROUGH
 	dbw 57, OMINOUS_WIND
 	db 0 ; no more level-up moves
 
@@ -419,6 +425,7 @@ PichuEvosAttacks:
 	dbw 6, TAIL_WHIP
 	dbw 8, THUNDER_WAVE
 	dbw 11, SWEET_KISS
+	dbw 23, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 CleffaEvosAttacks:
@@ -429,6 +436,7 @@ CleffaEvosAttacks:
 	dbw 4, ENCORE
 	dbw 8, SING
 	dbw 13, SWEET_KISS
+	dbw 23, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 IgglybuffEvosAttacks:
@@ -439,6 +447,7 @@ IgglybuffEvosAttacks:
 	dbw 4, DEFENSE_CURL
 	dbw 9, POUND
 	dbw 14, SWEET_KISS
+	dbw 23, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 TogepiEvosAttacks:
@@ -449,6 +458,7 @@ TogepiEvosAttacks:
 	dbw 6, METRONOME
 	dbw 11, SWEET_KISS
 	dbw 16, YAWN
+	dbw 19, PLAY_ROUGH
 	dbw 21, ENCORE
 	dbw 26, RETURN
 	dbw 31, WISH
@@ -463,6 +473,7 @@ TogeticEvosAttacks:
 	dbw 6, METRONOME
 	dbw 11, SWEET_KISS
 	dbw 16, YAWN
+	dbw 19, PLAY_ROUGH
 	dbw 21, ENCORE
 	dbw 26, RETURN
 	dbw 31, WISH
@@ -554,6 +565,7 @@ MarillEvosAttacks:
 	dbw 10, WATER_GUN
 	dbw 15, ROLLOUT
 	dbw 21, BUBBLEBEAM
+	dbw 27, PLAY_ROUGH
 	dbw 28, DOUBLE_EDGE
 	dbw 36, RAIN_DANCE
 	dbw 45, HYDRO_PUMP
@@ -570,6 +582,7 @@ AzumarillEvosAttacks:
 	dbw 10, WATER_GUN
 	dbw 15, ROLLOUT
 	dbw 24, BUBBLEBEAM
+	dbw 30, PLAY_ROUGH
 	dbw 34, DOUBLE_EDGE
 	dbw 45, RAIN_DANCE
 	dbw 57, HYDRO_PUMP
@@ -834,6 +847,7 @@ GirafarigEvosAttacks:
 	dbw 37, BATON_PASS
 	dbw 43, TWIN_BEAM
 	dbw 49, CRUNCH
+	dbw 56, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 PinecoEvosAttacks:
@@ -909,6 +923,7 @@ SteelixEvosAttacks:
 	dbw 25, RAGE
 	dbw 33, SANDSTORM
 	dbw 37, CRUNCH
+	dbw 41, BODY_PRESS
 	dbw 45, STONE_EDGE
 	dbw 49, IRON_TAIL
 	dbw 57, HEAD_SMASH
@@ -926,6 +941,7 @@ SnubbullEvosAttacks:
 	dbw 19, LICK
 	dbw 26, ROAR
 	dbw 34, RAGE
+	dbw 40, PLAY_ROUGH
 	dbw 43, TAKE_DOWN
 	dbw 53, CRUNCH
 	db 0 ; no more level-up moves
@@ -940,6 +956,7 @@ GranbullEvosAttacks:
 	dbw 19, LICK
 	dbw 28, ROAR
 	dbw 38, RAGE
+	dbw 43, PLAY_ROUGH
 	dbw 49, TAKE_DOWN
 	dbw 61, CRUNCH
 	db 0 ; no more level-up moves
@@ -1028,6 +1045,7 @@ TeddiursaEvosAttacks:
 	dbw 37, SLASH
 	dbw 43, SNORE
 	dbw 49, THRASH
+	dbw 52, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 UrsaringEvosAttacks:
@@ -1044,6 +1062,7 @@ UrsaringEvosAttacks:
 	dbw 37, SLASH
 	dbw 43, SNORE
 	dbw 49, THRASH
+	dbw 54, PLAY_ROUGH
 	dbw 57, HAMMER_ARM
 	db 0 ; no more level-up moves
 
@@ -1115,6 +1134,7 @@ CorsolaEvosAttacks:
 	dbw 17, REFRESH
 	dbw 23, BUBBLEBEAM
 	dbw 28, SPIKE_CANNON
+	dbw 31, BODY_PRESS
 	dbw 34, ROCK_BLAST
 	dbw 39, MIRROR_COAT
 	dbw 45, ANCIENTPOWER
@@ -1177,6 +1197,7 @@ SkarmoryEvosAttacks:
 	dbw 26, FURY_ATTACK
 	dbw 29, AIR_CUTTER
 	dbw 32, STEEL_WING
+	dbw 37, BODY_PRESS
 	dbw 42, SPIKES
 	dbw 45, METAL_SOUND
 	db 0 ; no more level-up moves
@@ -1240,6 +1261,7 @@ PhanpyEvosAttacks:
 	dbw 33, ROLLOUT
 	dbw 41, ENDURE
 	dbw 49, DOUBLE_EDGE
+	dbw 55, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 DonphanEvosAttacks:
@@ -1254,6 +1276,7 @@ DonphanEvosAttacks:
 	dbw 41, RAPID_SPIN
 	dbw 49, EARTHQUAKE
 	dbw 56, HEAD_SMASH
+	dbw 56, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 Porygon2EvosAttacks:
@@ -1378,6 +1401,7 @@ MiltankEvosAttacks:
 	dbw 26, ROLLOUT
 	dbw 34, HEAL_BELL
 	dbw 43, BODY_SLAM
+	dbw 48, PLAY_ROUGH
 	dbw 53, SUPERPOWER
 	db 0 ; no more level-up moves
 

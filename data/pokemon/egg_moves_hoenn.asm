@@ -393,6 +393,7 @@ SwabluEggMoves:
 	dw PURSUIT
 	dw RAGE
 	dw HURRICANE
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 LarvestaEggMoves:
@@ -473,6 +474,7 @@ AbsolEggMoves:
 	dw MAGIC_COAT
 	dw SUBSTITUTE
 	dw HEX
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 SnoverEggMoves:
@@ -516,6 +518,7 @@ AxewEggMoves:
 	dw ENDEAVOR
 	dw STOMP
 	dw UPROAR
+	dw PLAY_ROUGH
 	dw -1 ; end
 
 RelicanthEggMoves:

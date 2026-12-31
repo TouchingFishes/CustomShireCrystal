@@ -476,8 +476,11 @@ ElectivireEvosAttacks:
 	dbw 18, LIGHT_SCREEN
 	dbw 26, SWIFT
 	dbw 37, SCREECH
+	dbw 42, BRICK_BREAK
 	dbw 48, THUNDERBOLT
+	dbw 58, BULK_UP
 	dbw 59, THUNDER
+	dbw 69, SUPERPOWER
 	db 0 ; no more level-up moves
 
 MagmortarEvosAttacks:
@@ -505,7 +508,7 @@ VoltrelEvosAttacks:
 	dbw 7, SUPERSONIC
 	dbw 13, QUICK_ATTACK
 	dbw 21, MIST
-	dwb 27, UPROAR
+	dbw 27, UPROAR
 	dbw 31, WING_ATTACK
 	dbw 43, PURSUIT
 	dbw 55, AGILITY
@@ -858,7 +861,7 @@ FletchlingEvosAttacks:
 	db 0 ; no more level-up moves
 	
 FletchindaEvosAttacks:
-	evolve EVOLVE_LEVEL, 35, FLETCHINDA
+	evolve EVOLVE_LEVEL, 35, TALONFLAME
 	db 0 ; no more evolutions
 	dbw 1, TACKLE
 	dbw 1, GROWL
@@ -905,6 +908,7 @@ SkittyEvosAttacks:
 	dbw 31, COVET
 	dbw 37, HEAL_BELL
 	dbw 39, DOUBLE_EDGE
+	dbw 43, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 DelcattyEvosAttacks:
@@ -913,6 +917,7 @@ DelcattyEvosAttacks:
 	dbw 1, DOUBLESLAP
 	dbw 1, MAGICAL_LEAF
 	dbw 1, SING
+	dbw 53, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 TropiusEvosAttacks:
@@ -961,6 +966,7 @@ AronEvosAttacks:
 	dbw 25, TAKE_DOWN
 	dbw 29, IRON_TAIL
 	dbw 34, PROTECT
+	dbw 36, BODY_PRESS
 	dbw 39, METAL_SOUND
 	dbw 44, DOUBLE_EDGE
 	db 0 ; no more level-up moves
@@ -981,6 +987,7 @@ LaironEvosAttacks:
 	dbw 25, TAKE_DOWN
 	dbw 29, IRON_TAIL
 	dbw 37, PROTECT
+	dbw 41, BODY_PRESS
 	dbw 45, METAL_SOUND
 	dbw 53, DOUBLE_EDGE
 	db 0 ; no more level-up moves
@@ -1000,6 +1007,7 @@ AggronEvosAttacks:
 	dbw 25, TAKE_DOWN
 	dbw 29, IRON_TAIL
 	dbw 37, PROTECT
+	dbw 44, BODY_PRESS
 	dbw 50, METAL_SOUND
 	dbw 58, DOUBLE_EDGE
 	dbw 63, HEAVY_SLAM
@@ -1112,6 +1120,7 @@ GekoponEvosAttacks:
 
 TynamoEvosAttacks:
 	evolve EVOLVE_LEVEL, 39, EELEKTRIK
+	db 0 ; no more evolutions
 	dbw 1, CHARGE_BEAM
 	dbw 1, VICEGRIP
 	dbw 1, SCREECH
@@ -1154,6 +1163,7 @@ CorsoreefEvosAttacks:
 	dbw 18, REFRESH
 	dbw 24, BUBBLEBEAM
 	dbw 29, INGRAIN
+	dbw 32, BODY_PRESS
 	dbw 35, ROCK_BLAST
 	dbw 40, MIRROR_COAT
 	dbw 46, ANCIENTPOWER
@@ -1279,7 +1289,7 @@ BronzongEvosAttacks:
 	db 0 ; no more level-up moves
 
 SmoguanaEvosAttacks:
-	evolve EVOLVE_LEVEL, 33, SMOGUANA
+	evolve EVOLVE_LEVEL, 33, SMOKOMODO
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 1, LEER
@@ -1493,6 +1503,7 @@ SwabluEvosAttacks:
 	dbw 21, SAFEGUARD
 	dbw 28, MIST
 	dbw 31, TAKE_DOWN
+	dbw 36, PLAY_ROUGH
 	dbw 38, MIRROR_MOVE
 	dbw 41, REFRESH
 	dbw 48, PERISH_SONG
@@ -1512,6 +1523,7 @@ AltariaEvosAttacks:
 	dbw 31, TAKE_DOWN
 	dbw 35, DRAGONBREATH
 	dbw 40, DRAGON_DANCE
+	dbw 43, PLAY_ROUGH
 	dbw 45, REFRESH
 	dbw 54, PERISH_SONG
 	dbw 59, SKY_ATTACK
@@ -1569,7 +1581,7 @@ MorgremEvosAttacks:
 	dbw 16, LOW_KICK
 	dbw 23, FAINT_ATTACK
 	dbw 30, SWAGGER
-	dwb 35, FAINT_ATTACK
+	dbw 32, PLAY_ROUGH
 	dbw 40, BEAT_UP
 	dbw 44, REVENGE
 	dbw 49, TAUNT
@@ -1584,7 +1596,7 @@ GrimmsnarlEvosAttacks:
 	dbw 17, LOW_KICK
 	dbw 24, FAINT_ATTACK
 	dbw 30, SWAGGER
-	dwb 33, FAINT_ATTACK
+	dbw 32, PLAY_ROUGH
 	dbw 37, BEAT_UP
 	dbw 42, REVENGE
 	dbw 52, HAMMER_ARM
@@ -1919,7 +1931,7 @@ BanetteEvosAttacks:
 	dbw 25, SPITE
 	dbw 32, WILL_O_WISP
 	dbw 39, FAINT_ATTACK
-	dbw 48, SHADOW_BALL
+	dbw 48, POLTERGEIST
 	dbw 55, SNATCH
 	dbw 64, GRUDGE
 	db 0 ; no more level-up moves
@@ -2002,10 +2014,12 @@ AxewEvosAttacks:
 	dbw 36, DIG
 	dbw 41, SWORDS_DANCE
 	dbw 48, X_SCISSOR
+	dbw 61, PLAY_ROUGH
 	db 0 ; no more level-up moves
 	
 FraxureEvosAttacks:
 	evolve EVOLVE_LEVEL, 48, HAXORUS
+	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 5, LEER
 	dbw 10, SCARY_FACE
@@ -2018,6 +2032,7 @@ FraxureEvosAttacks:
 	dbw 49, X_SCISSOR
 	dbw 56, OUTRAGE
 	dbw 61, GUILLOTINE
+	dbw 62, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 HaxorusEvosAttacks:
@@ -2046,6 +2061,7 @@ RelicanthEvosAttacks:
 	dbw 22, YAWN
 	dbw 29, TAKE_DOWN
 	dbw 36, DOUBLE_EDGE 
+	dbw 40, BODY_PRESS
 	dbw 43, ANCIENTPOWER
 	dbw 50, REST
 	dbw 57, HEAD_SMASH
@@ -2064,6 +2080,7 @@ LuvdiscEvosAttacks:
 	dbw 40, TAKE_DOWN
 	dbw 48, SAFEGUARD
 	dbw 56, FLAIL
+	dbw 64, PLAY_ROUGH
 	db 0 ; no more level-up moves
 
 RaelicEvosAttacks:
@@ -2246,6 +2263,7 @@ JirachiEvosAttacks:
 	dbw 30, REST
 	dbw 35, DOUBLE_EDGE
 	dbw 40, FUTURE_SIGHT
+	dbw 42, PLAY_ROUGH
 	dbw 45, COSMIC_POWER
 	dbw 50, DOOM_DESIRE
 	db 0 ; no more level-up moves
