@@ -1425,7 +1425,7 @@ FlygonEvosAttacks:
 	db 0 ; no more level-up moves
 
 NohfaceEvosAttacks:
-	evolve EVOLVE_HAPPINESS, TR_EVENITE, KITSUNOH
+	evolve EVOLVE_HAPPINESS_TIME, TR_EVENITE, KITSUNOH
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 1, LEER
@@ -1689,7 +1689,7 @@ PendragonEvosAttacks:
 	db 0 ; no more level-up moves
 
 FeebasEvosAttacks:
-	evolve EVOLVE_HAPPINESS, TR_MORNDAY, MILOTIC
+	evolve EVOLVE_HAPPINESS_TIME, TR_MORNDAY, MILOTIC
 	db 0 ; no more evolutions
 	dbw 1, SPLASH
 	dbw 15, TACKLE
@@ -1818,7 +1818,7 @@ DecibelleEvosAttacks:
 	db 0 ; no more level-up moves
 
 ChimechoEvosAttacks:
-	evolve EVOLVE_HAPPINESS, TR_MORNDAY, DECIBELLE
+	evolve EVOLVE_HAPPINESS_TIME, TR_MORNDAY, DECIBELLE
 	db 0 ; no more evolutions
 	dbw 1, WRAP
 	dbw 6, GROWL

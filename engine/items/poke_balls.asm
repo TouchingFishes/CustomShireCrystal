@@ -44,7 +44,9 @@ GetModifiedCaptureRate:
 	xor a
 	ldh [hMultiplicand], a
 
-	; * ball bonus
+	; * ball bonus (ball routines must preserve b, the base capture rate)
+	ld a, [wEnemyMonCatchRate]
+	ld b, a
 	ld a, [wCurItem]
 	call GetItemIndexFromID
 
@@ -84,7 +86,7 @@ GetModifiedCaptureRate:
 .skip_or_return_from_ball_fn
 
 	; * base capture rate (might have been modified by Heavy Ball)
-	ld a, [wEnemyMonCatchRate]
+	ld a, b
 	ldh [hMultiplier], a
 	call Multiply
 	call CheckBallOverflow
@@ -257,22 +259,27 @@ RepeatBallMultiplier:
 TimerBallMultiplier:
 ; multiply catch rate by 1 + (turns passed * 3) / 10, capped at 4
 	ld a, [wTotalBattleTurns]
-	ld b, a
-	add a
-	add b
-	add 10
-	cp 40
+	; wTotalBattleTurns already counts the current turn
+	and a
+	jr z, .nocap
+	dec a
+	cp 10
 	jr c, .nocap
-	ld a, 40
+	ld a, 10 ; 3 * 10 + 10 = 40, the x4 cap
 .nocap
+	ld c, a
+	add a
+	add c
+	add 10
 	ldh [hMultiplier], a
 	call Multiply
-	ln a, 1, 10 ; x0.1 after the above multiplier gives 1.3x, 1.6x, 1.9x, ..., 4x.
+	ln a, 1, 10 ; x0.1 after the above multiplier gives 1x, 1.3x, 1.6x, ..., 4x.
 	jmp MultiplyAndDivide
 
 FastBallMultiplier:
 ; multiply catch rate by 4 if the enemy mon's Base Speed is at least 100
 	ld a, [wTempEnemyMonSpecies]
+	ld [wCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseSpeed]
 	cp 100
@@ -424,7 +431,9 @@ LoveBallMultiplier:
 	cp c
 	ret nz
 
+	push bc ; farcall returns CheckOppositeGender's b (a gender bit)
 	farcall CheckOppositeGender
+	pop bc
 	ret c ; genderless
 	ret z ; same gender
 

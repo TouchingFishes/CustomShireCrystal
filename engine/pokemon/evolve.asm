@@ -93,7 +93,7 @@ EvolveAfterBattle_MasterLoop:
 
 ; EVOLVE_HAPPINESS_TIME
 	call GetEvoTime
-	jmp c, .skip_evolution_species ; MORN_F or DAY_F < NITE_F
+	jmp nz, .skip_evolution_species ; wrong time of day
 
 .happiness
 	ld a, [wTempMonHappiness]
@@ -101,7 +101,7 @@ EvolveAfterBattle_MasterLoop:
 	jmp c, .skip_evolution_species
 
 	call IsMonHoldingEverstone
-	jmp nc, .skip_evolution_species ; NITE_F or EVE_F >= NITE_F
+	jmp z, .skip_evolution_species
 	jmp .proceed
 
 .trade
@@ -699,7 +699,7 @@ DetermineEvolutionItemResults::
 	jr z, .skip_two_species_parameter_byte
 	cp EVOLVE_LEVEL
 	jr z, .skip_species_parameter_byte
-	cp EVOLVE_HAPPINESS
+	cp EVOLVE_HAPPINESS_TIME
 	jr z, .skip_species_parameter_byte
 	cp EVOLVE_ITEM
 	jr nz, .skip_species_parameter_word
@@ -783,7 +783,43 @@ GiveShedinja:
 	ld a, b
 	cp MON_LEVEL
 	jr nz, .loop
+; Like pokefirered's CreateShedinja: no held item or status, and stats for
+; Shedinja. (After a battle, TryAddMonToParty copied the enemy's item, HP and
+; stats, and the loop above copied the status.)
+	ld a, [wPartyCount]
+	dec a
+	ld hl, wPartyMon1
+	ld bc, PARTYMON_STRUCT_LENGTH
+	rst AddNTimes
+	ld b, h
+	ld c, l
+	xor a
+	ld hl, MON_ITEM
+	add hl, bc
+	ld [hl], a
+	ld hl, MON_STATUS
+	add hl, bc
+	ld [hl], a
+	ld hl, MON_MAXHP
+	add hl, bc
+	ld d, h
+	ld e, l
+	ld hl, MON_EVS - 1
+	add hl, bc
+	push bc
+	ld b, TRUE
+	predef CalcMonStats ; Shedinja's base data and wCurPartyLevel are still loaded
+	pop bc
+	ld hl, MON_MAXHP
+	add hl, bc
+	ld a, [hli]
+	ld e, [hl]
+	ld hl, MON_HP
+	add hl, bc
+	ld [hli], a
+	ld [hl], e
 ; Set the approprite Caught Data for Shedinja
+	ld b, CAUGHT_BY_UNKNOWN
 	farjp SetGiftPartyMonCaughtData
 
 GetEvoItem:

@@ -2,14 +2,15 @@
 
 SECTION "Evolutions and Attacks Pointers", ROMX
 
-; Evos+attacks data structure:
+; Evos+attacks data structure (see the evolve macro in macros/evolve.asm):
 ; - Evolution methods:
-;    * dbbw EVOLVE_LEVEL, level, species
-;    * dbww EVOLVE_ITEM, used item, species
-;    * dbww EVOLVE_TRADE, held item (or -1 for none), species
-;    * dbbw EVOLVE_HAPPINESS, TR_* constant (ANYTIME, MORNDAY, EVENITE), species
-;    * dbbbw EVOLVE_STAT, level, ATK_*_DEF constant (LT, GT, EQ), species
-;    * dbww EVOLVE_PV, level, species 1, species 2
+;    * evolve EVOLVE_LEVEL, level, species
+;    * evolve EVOLVE_ITEM, used item, species
+;    * evolve EVOLVE_TRADE, held item (or -1 for none), species
+;    * evolve EVOLVE_HAPPINESS, species
+;    * evolve EVOLVE_HAPPINESS_TIME, TR_* constant (MORNDAY, EVENITE), species
+;    * evolve EVOLVE_STAT, ATK_*_DEF constant (LT, GT, EQ), level, species
+;    * evolve EVOLVE_PV, level, species 1, species 2
 ; - db 0 ; no more evolutions
 ; - Learnset (in increasing level order):
 ;    * dbw level, move

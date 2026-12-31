@@ -510,9 +510,9 @@ StartMenu_Pokemon:
 	jr z, .menu
 	and a
 	jr z, .choosemenu
-	cp 1
+	dec a ; 1?
 	jr z, .menunoreload
-	cp 2
+	dec a ; 2?
 	jr z, .quit
 
 .return

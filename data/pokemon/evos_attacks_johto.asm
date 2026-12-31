@@ -884,7 +884,7 @@ DunsparceEvosAttacks:
 	db 0 ; no more level-up moves
 
 GligarEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_MORNDAY, GLISCOR
+	evolve EVOLVE_HAPPINESS_TIME, TR_MORNDAY, GLISCOR
 	db 0 ; no more evolutions
 	dbw 1, POISON_STING
 	dbw 1, SCREECH
@@ -999,7 +999,7 @@ HeracrossEvosAttacks:
 	db 0 ; no more level-up moves
 
 SneaselEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_EVENITE, WEAVILE
+	evolve EVOLVE_HAPPINESS_TIME, TR_EVENITE, WEAVILE
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 1, LEER
@@ -1106,7 +1106,7 @@ PiloswineEvosAttacks:
 	db 0 ; no more level-up moves
 
 CorsolaEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_MORNDAY, CORSOREEF
+	evolve EVOLVE_HAPPINESS_TIME, TR_MORNDAY, CORSOREEF
 	db 0 ; no more evolutions
 	dbw 1, TACKLE
 	dbw 6, HARDEN

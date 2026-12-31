@@ -12,6 +12,7 @@ MACRO evolve
         dw \2 ; item
         dw \3 ; species
     elif (\1) == EVOLVE_HAPPINESS
+        assert _NARG == 2, "EVOLVE_HAPPINESS takes only the species; use EVOLVE_HAPPINESS_TIME for a time of day"
         dw \2 ; species
     elif (\1) == EVOLVE_HAPPINESS_TIME
         db \2 ; time

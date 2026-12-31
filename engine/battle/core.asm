@@ -2710,7 +2710,7 @@ AskUseNextPokemon:
 
 .pressed_b
 	ld a, [wMenuCursorY]
-	cp $1 ; YES
+	dec a ; YES
 	jr z, .loop
 	ld hl, wPartyMon1Speed
 	ld de, wEnemyMonSpeed
@@ -4805,7 +4805,7 @@ BattleMenu:
 	ld a, $1
 	ldh [hBGMapMode], a
 	ld a, [wBattleMenuCursorPosition]
-	cp $1
+	cp $1 ; no-optimize a == 1 (a is compared again)
 	jr z, BattleMenu_Fight
 	cp $3
 	jr z, BattleMenu_Pack
@@ -4939,7 +4939,7 @@ BattleMenuPKMN_Loop:
 	jr c, BattleMenuPKMN_Loop ; .PressedB
 	call PlaceHollowCursor
 	ld a, [wMenuCursorY]
-	cp $1 ; SWITCH
+	cp $1 ; no-optimize a == 1 (SWITCH; a is compared again)
 	jr z, TryPlayerSwitch
 	cp $2 ; STATS
 	jr z, .Stats
@@ -5227,7 +5227,7 @@ MoveSelectionScreen:
 	ld a, b
 	ld [w2DMenuCursorInitX], a
 	ld a, [wMoveSelectionMenuType]
-	cp $1
+	cp $1 ; no-optimize a == 1 (a is used at .skip_inc)
 	jr z, .skip_inc
 	ld a, [wCurMoveNum]
 	inc a

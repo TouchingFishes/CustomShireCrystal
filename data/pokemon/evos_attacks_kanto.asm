@@ -1355,7 +1355,7 @@ MagnetonEvosAttacks:
 	db 0 ; no more level-up moves
 
 FarfetchDEvosAttacks:
-	evolve EVOLVE_HAPPINESS, TR_EVENITE, MLLOY
+	evolve EVOLVE_HAPPINESS_TIME, TR_EVENITE, MLLOY
 	db 0 ; no more evolutions
 	dbw 1, PECK
 	dbw 1, FALSE_SWIPE

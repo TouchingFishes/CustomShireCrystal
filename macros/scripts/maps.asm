@@ -131,6 +131,7 @@ MACRO object_event
 	; the dummy PlayerObjectTemplate object_event has no def_object_events
 	if DEF(_NUM_OBJECT_EVENTS)
 		DEF {_NUM_OBJECT_EVENTS} += 1
+		assert {_NUM_OBJECT_EVENTS} < NUM_OBJECTS, "too many object_events (max {d:NUM_OBJECTS} - 1, the player takes a slot)"
 	endc
 ENDM
 

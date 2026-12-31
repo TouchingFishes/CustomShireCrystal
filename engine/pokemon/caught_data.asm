@@ -68,6 +68,7 @@ CheckPartyFullAfterContest:
 	call GetPartyLocation
 	ld a, [hl]
 	ld [wCurPartyLevel], a
+	call SetContestMonBall
 	call SetCaughtData
 	ld a, [wPartyCount]
 	dec a
@@ -122,6 +123,7 @@ CheckPartyFullAfterContest:
 .BoxFull:
 	ld a, [wBufferMonLevel]
 	ld [wCurPartyLevel], a
+	call SetContestMonBall
 	call SetBoxMonCaughtData
 	ld hl, wBufferMonCaughtLocation
 	ld [hl], LANDMARK_NATIONAL_PARK
@@ -135,6 +137,12 @@ CheckPartyFullAfterContest:
 .DidntCatchAnything:
 	ld a, BUGCONTEST_NO_CATCH
 	ld [wScriptVar], a
+	ret
+
+SetContestMonBall:
+	ld hl, PARK_BALL
+	call GetItemIDFromIndex
+	ld [wCurItem], a
 	ret
 
 GiveANickname_YesNo:
@@ -210,23 +218,34 @@ SetGiftPartyMonCaughtData:
 	call GetPartyLocation
 	pop bc
 SetGiftMonCaughtData:
-	xor a
+; hl = the caught level byte, b = CAUGHT_BY_*: level 0 with the OT's gender in
+; CAUGHT_GENDER_MASK, then LANDMARK_GIFT as the location
+	ld a, b
+	rrca ; CAUGHT_BY_GIRL (bit 0) -> CAUGHT_GENDER_MASK (bit 7)
+	and CAUGHT_GENDER_MASK
 	ld [hli], a
-	ld a, LANDMARK_GIFT
-	rrc b
-	or b
-	ld [hl], a
+	ld [hl], LANDMARK_GIFT
 	ret
 
 SetEggMonCaughtData:
+; a hatched mon was "caught" in a Poke Ball at CAUGHT_EGG_LEVEL
 	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1CaughtLevel
+	ld hl, wPartyMon1CaughtData
 	call GetPartyLocation
+	ld a, [wCurItem]
+	push af
 	ld a, [wCurPartyLevel]
 	push af
+	push hl
+	ld hl, POKE_BALL
+	call GetItemIDFromIndex
+	ld [wCurItem], a
+	pop hl
 	ld a, CAUGHT_EGG_LEVEL
 	ld [wCurPartyLevel], a
 	call SetBoxmonOrEggmonCaughtData
 	pop af
 	ld [wCurPartyLevel], a
+	pop af
+	ld [wCurItem], a
 	ret

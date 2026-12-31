@@ -1120,12 +1120,14 @@ Script_reloadmapafterbattle:
 	ld hl, wBattleScriptFlags
 	ld d, [hl]
 	ld [hl], 0
-	ld hl, wWildBattlePanic
-	ld [hl], d
 	ld a, [wBattleResult]
 	and ~BATTLERESULT_BITMASK
 	cp LOSE
 	jr nz, .notblackedout
+	; only a battle whiteout sets this; the whiteout script clears it,
+	; so overworld whiteouts always use the non-trainer text
+	ld hl, wWildBattlePanic
+	ld [hl], d
 	ld b, BANK(Script_BattleWhiteout)
 	ld hl, Script_BattleWhiteout
 	jmp ScriptJump

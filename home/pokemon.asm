@@ -282,9 +282,14 @@ GetBaseData::
 GetLeadAbility::
 ; Returns ability of lead mon unless it's an Egg. Used for field
 ; abilities
+	; an Egg's struct holds its real species, the species list holds EGG
+	ld a, [wPartySpecies]
+	cp EGG
+	jr z, .no_ability
 	ld a, [wPartyMon1Species]
 	call IsAPokemon
 	jr nc, .valid_mon
+.no_ability
 	xor a
 	ret
 

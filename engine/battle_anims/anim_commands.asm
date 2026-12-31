@@ -89,6 +89,9 @@ BattleAnimRunScript:
 	call RunBattleAnimScript
 
 .done
+	; the after-anim plays once: callers that set it don't clear it later
+	xor a
+	ld [wBattleAfterAnim], a
 	jmp BattleAnim_RevertPals
 
 RunBattleAnimScript:
