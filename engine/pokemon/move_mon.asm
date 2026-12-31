@@ -196,7 +196,7 @@ endr
 	push hl
 	ld a, [wBattleMode]
 	and a
-	jr nz, .copywildmonIVs
+	jmp nz, .copywildmonIVs
 
 	ld bc, wTempMonIVs + 3
 	call Random
@@ -227,12 +227,39 @@ endr
 	ld [de], a
 	inc de
 
-	; Initialize Personality
-	ld a, NUM_NATURES
-	call RandomRange
-	and NATURE_MASK
+	; Initialize Personality: the player's mons roll their ability slot,
+	; trainer mons always use ability 1
+	ld b, 0
+	ld a, [wMonType]
+	and $f
+	jr nz, .got_ability_slot
+	call Random
+	and ABILITY_SLOT_2
+	ld b, a
+.got_ability_slot
+	ld a, b
 	ld [de], a
 	inc de
+	; Gender: trainer mons get one fixed by the trainer, party slot and
+	; species, the player's mons roll it. The egg and form bits start clear.
+	xor a
+	ld [de], a
+	push hl
+	ld h, d
+	ld l, e
+	ld a, [wMonType]
+	and $f
+	jr z, .random_gender
+	ld a, [wOTPartyCount]
+	dec a
+	farcall SetTrainerMonGender
+	jr .got_gender
+
+.random_gender
+	call Random
+	farcall SetGenderFromRatio
+.got_gender
+	pop hl
 	inc de
 
 	; Initialize PP.
@@ -1202,7 +1229,7 @@ CalcMonStatC:
 	ld a, [wCurPartyLevel]
 	ld b, a
 	ld a, [wBaseStats]
-	cp 1 ; Check for Shedinja
+	dec a ; Check for Shedinja
 	jr z, .set_one
 	ldh a, [hQuotient + 3]
 	add b
@@ -1248,77 +1275,8 @@ CalcMonStatC:
 	ldh [hMultiplicand + 2], a
 
 .stat_value_okay
-	; do natures here
-	xor a
-	ldh [hMultiplicand + 0], a
-	push hl
-	push bc
-	ld bc, MON_NATURE - MON_IVS
-	add hl, bc ; hl points to Nature
-	ld a, [hl]
-	and NATURE_MASK
-	pop bc
-	push bc
-	call GetNatureStatMultiplier
-	pop bc
-	pop hl
-	ldh [hMultiplier], a
-	call Multiply
-	ldh a, [hProduct + 1]
-	ldh [hDividend + 0], a
-	ldh a, [hProduct + 2]
-	ldh [hDividend + 1], a
-	ldh a, [hProduct + 3]
-	ldh [hDividend + 2], a
-	ld a, 10
-	ldh [hDivisor], a
-	ld a, 3
-	ld b, a
-	call Divide
+	; the stat is in hMultiplicand + 1 and + 2 (= hQuotient + 2 and + 3)
 	jmp PopBCDEHL
-
-GetNatureStatMultiplier::
-; a points to Nature
-; c is 1-6 according to the stat (STAT_HP to STAT_SDEF)
-; returns (sets a to) 9 if c is lowered, 11 if raised, 10 if neutral
-; (to be used in calculations in CalcPkmnStatC)
-	push de
-	ld d, a
-	ld a, c
-	cp STAT_HP
-	jr z, .neutral
-	ld a, d
-	and NATURE_MASK
-	cp NO_NATURE
-	jr z, .neutral
-	ld d, STAT_HP
-.loop
-	inc d
-	sub 5
-	jr nc, .loop
-	add 7 ; Atk-SDf is 2-6, not 0-4
-	cp c
-	jr z, .penalty
-	ld a, d
-	cp c
-	jr z, .bonus
-.neutral
-	ld a, 10
-	pop de
-	ret
-.bonus
-	ld a, 11
-	pop de
-	ret
-.penalty
-	; Neutral natures (divisible by 6) raise and lower the same stat,
-	; but +10% -10% isn't neutral (the result is 99%), so we need to
-	; avoid messing with it altogether.
-	cp d
-	jr z, .neutral
-	ld a, 9
-	pop de
-	ret
 
 GivePoke::
 	push de
@@ -1350,6 +1308,11 @@ GivePoke::
 	jr nz, .skip
 	ld [wFirstUnownSeen], a
 .skip
+	; keep the gender bit
+	ld b, a
+	ld a, [hl]
+	and GENDER_MASK
+	or b
 	ld [hl], a
 
 	ld a, [wCurItem]
@@ -1367,9 +1330,15 @@ GivePoke::
 	ld a, [wCurPartySpecies]
 	ld [wTempEnemyMonSpecies], a
 	farcall LoadEnemyMon
+	; outside of battle LoadEnemyMon takes the item from a stale enemy party
+	; slot; the mon only holds the item the script gives it
+	xor a
+	ld [wEnemyMonItem], a
 	call SendMonIntoBox
 	jmp nc, .FailedToGiveMon
-	ld a, BOXMON
+	; wBufferMon still holds the mon (BOXMON would hang in GetGender when it
+	; gets a nickname)
+	ld a, BUFFERMON
 	ld [wMonType], a
 	xor a
 	ld [wCurPartyMon], a
@@ -1380,11 +1349,13 @@ GivePoke::
 	push bc
 	push de
 	push af
+	; keep the gender bit, and save the form even without an item
 	ld a, [wCurPartyForm]
+	ld b, a
+	ld a, [wBufferMonForm]
+	and GENDER_MASK
+	or b
 	ld [wBufferMonForm], a
-	ld a, [wCurItem]
-	and a
-	jr z, .done
 	ld a, [wCurItem]
 	ld [wBufferMonItem], a
 	farcall UpdateStorageBoxMonFromTemp

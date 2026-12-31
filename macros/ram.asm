@@ -20,8 +20,7 @@ MACRO box_struct
 \1IVs::            ds 4
 \1Personality::
 \1Shiny::
-\1Ability::
-\1Nature::         db
+\1Ability::        db
 \1Gender::
 \1IsEgg::
 \1ExtraBit::
@@ -55,8 +54,7 @@ MACRO savemon_struct
 \1IVs::            ds 4
 \1Personality::
 \1Shiny::
-\1Ability::
-\1Nature::         db
+\1Ability::        db
 \1Gender::
 \1IsEgg::
 \1ExtraBit::
@@ -148,8 +146,7 @@ MACRO battle_struct
 \1IVs::         ds 4
 \1Personality::
 \1Shiny::
-\1Ability::
-\1Nature::      db
+\1Ability::     db
 \1Gender::
 \1IsEgg::
 \1ExtraBit::
@@ -335,8 +332,7 @@ MACRO trademon
 \1IVs::         dw
 \1Personality::
 \1Shiny::
-\1Ability::
-\1Nature::      db
+\1Ability::     db
 \1Gender::
 \1IsEgg::
 \1ExtraBit::

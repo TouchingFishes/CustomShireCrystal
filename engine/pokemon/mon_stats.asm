@@ -121,6 +121,119 @@ PrintTempMonStats:
 	next "SPEED"
 	next "@"
 
+SetTrainerMonGender:
+; Set the gender bit at hl for the trainer's mon in party slot a
+; (wCurPartySpecies). It's fixed by the trainer, the slot and the species, so a
+; trainer's mon has the same gender in every battle. Preserves bc, de and hl.
+	push bc
+	push hl
+	ld b, a
+	ld a, [wCurPartySpecies]
+	call GetPokemonIndexFromID
+	ld c, 0
+	ld a, [wOtherTrainerClass]
+	call .Mix
+	ld a, [wOtherTrainerID]
+	call .Mix
+	ld a, b
+	call .Mix
+	ld a, l
+	call .Mix
+	ld a, h
+	call .Mix
+	ld a, c
+	swap a
+	xor c
+	pop hl
+	pop bc
+	jr SetGenderFromRatio
+
+.Mix:
+; c = (c xor a) * 5 + 59
+	xor c
+	ld c, a
+	add a
+	add a
+	add c
+	add 59
+	ld c, a
+	ret
+
+SetGenderFromRatio:
+; Set or clear the gender bit at hl from the gender ratio of wCurPartySpecies:
+; female if a (0-255) is at most the ratio. Preserves bc, de and hl.
+	push bc
+	push de
+	push hl
+	ld e, a
+	ld a, [wCurPartySpecies]
+	call GetPokemonIndexFromID
+	ld b, h
+	ld c, l
+	ld hl, BaseData
+	ld a, BANK(BaseData)
+	call LoadIndirectPointer
+	ld bc, BASE_GENDER
+	add hl, bc
+	call GetFarByte
+	pop hl
+	res MON_GENDER_F, [hl]
+	cp GENDER_UNKNOWN
+	jr z, .done
+	and a ; GENDER_F0
+	jr z, .done
+	cp GENDER_F100
+	jr z, .female
+	cp e
+	jr c, .done
+.female
+	set MON_GENDER_F, [hl]
+.done
+	pop de
+	pop bc
+	ret
+
+CuteCharmLeadGender:
+; A lead with Cute Charm makes 2/3 of wild mons the opposite gender of the lead
+; (pokeemerald's CreateWildMon). hl = the wild mon's gender byte (the bit only
+; matters for mixed-gender species). Preserves hl.
+	call GetLeadAbility
+	cp CUTE_CHARM
+	ret nz
+	ld a, 3
+	call BattleRandomRange
+	and a
+	ret z
+	push hl
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, [wCurPartyMon]
+	push af
+	ld a, [wMonType]
+	push af
+	ld a, [wPartyMon1Species]
+	ld [wCurPartySpecies], a
+	xor a ; PARTYMON
+	ld [wMonType], a
+	ld [wCurPartyMon], a
+	call GetGender
+	pop bc
+	ld a, b
+	ld [wMonType], a
+	pop bc
+	ld a, b
+	ld [wCurPartyMon], a
+	pop bc
+	ld a, b
+	ld [wCurPartySpecies], a
+	pop hl
+	ret c ; a genderless lead
+	; the lead is male (nz) or female (z)
+	res MON_GENDER_F, [hl]
+	ret z
+	set MON_GENDER_F, [hl]
+	ret
+
 GetGender:
 ; Return the gender of a given monster (wCurPartyMon/wCurOTMon/wCurWildMon).
 ; When calling this function, a should be set to an appropriate wMonType value.

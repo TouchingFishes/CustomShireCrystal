@@ -583,14 +583,9 @@ GetHeritableMoves:
 	push af
 	ld a, [wBreedMon2Species]
 	ld [wCurPartySpecies], a
-	ld a, [wBreedMon2IVs]
-	ld [wTempMonIVs], a
-	ld a, [wBreedMon2IVs + 1]
-	ld [wTempMonIVs + 1], a
-	ld a, [wBreedMon2IVs + 2]
-	ld [wTempMonIVs + 2], a
-	ld a, [wBreedMon2IVs + 3]
-	ld [wTempMonIVs + 3], a
+	; GetGender reads wTempMonGender
+	ld a, [wBreedMon2Gender]
+	ld [wTempMonGender], a
 	ld a, TEMPMON
 	ld [wMonType], a
 	predef GetGender
@@ -603,14 +598,9 @@ GetHeritableMoves:
 	push af
 	ld a, [wBreedMon1Species]
 	ld [wCurPartySpecies], a
-	ld a, [wBreedMon1IVs]
-	ld [wTempMonIVs], a
-	ld a, [wBreedMon1IVs + 1]
-	ld [wTempMonIVs + 1], a
-	ld a, [wBreedMon1IVs + 2]
-	ld [wTempMonIVs + 2], a
-	ld a, [wBreedMon1IVs + 3]
-	ld [wTempMonIVs + 3], a
+	; GetGender reads wTempMonGender
+	ld a, [wBreedMon1Gender]
+	ld [wTempMonGender], a
 	ld a, TEMPMON
 	ld [wMonType], a
 	predef GetGender

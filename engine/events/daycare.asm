@@ -659,66 +659,27 @@ DayCare_GenerateEgg:
 	ld [wEggMonPersonality], a
 	ld [wEggMonPersonality + 1], a
 
-	; TODO: Breeding abilities
+	; Ability: like Gen 3, an egg gets either ability slot at random
+	; (the shiny bit is added to the same byte below)
+	call Random
+	and ABILITY_SLOT_2
+	ld [wEggMonPersonality], a
 
+	; Shiny: EGG_SHINY_NUMERATOR in 65536
 	call Random
 	and a
-	jr nz, .not_shiny ; 255/256 not shiny
-
-	; Shiny. Shiny rate after the above pass is:
-	; 1/16 - Usual
-	ld a, 16
-	call RandomRange
-	ld b, a
-	ld c, 1
-	ld a, b
-	cp c
+	jr nz, .not_shiny
+	call Random
+	cp EGG_SHINY_NUMERATOR
 	jr nc, .not_shiny
-	ld a, SHINY_MASK
 	ld hl, wEggMonShiny
-	or [hl]
-	ld [hl], a
+	set MON_SHINY_F, [hl]
 .not_shiny
 
-	; Nature
-	ld hl , wEggMonNature
-	ld a, NUM_NATURES
-	call RandomRange
-	and NATURE_MASK
-	or [hl]
-	ld [hl], a
-
 	; Gender
-	ld hl, wEggMonGender
 	call Random
-	and 1
-	rrca
-	or [hl]
-	ld [hl], a
-
-	ld a, [wCurPartySpecies]
-	call GetPokemonIndexFromID
-	ld b, h
-	ld c, l
-	ld hl, BaseData
-	ld a, BANK(BaseData)
-	call LoadIndirectPointer
-	ld bc, BASE_GENDER
-	add hl, bc
-	call GetFarByte
-	cp -1
-	jr z, .genderless_or_male
-	cp GENDER_F100
-	jr z, .female
-	ld b, a
 	ld hl, wEggMonGender
-	call Random
-	cp b
-	jr c, .female
-	jr nz, .genderless_or_male
-.female
-	set MON_GENDER_F, [hl]
-.genderless_or_male
+	farcall SetGenderFromRatio
 
 
 	ld hl, wStringBuffer1

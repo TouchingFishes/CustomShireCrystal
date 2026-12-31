@@ -753,30 +753,8 @@ LoadBluePage:
 	dw wBufferMonOT ; unused
 	dw wBufferMonOT
 
-; TODO - Load and print nature
 LoadOrangePage:
-	farcall PrintAbility
-	; Place "Nature:"
-	ld de, .NatureString1
-	hlcoord 0, 13
-	rst PlaceString
-
-	; Snag our nature
-	push bc
-	ld a, [wCurPartyMon]
-	ld bc, PARTYMON_STRUCT_LENGTH
-	ld hl, wPartyMon1Personality
-	rst AddNTimes
-	ld a, [hl]
-	and NATURE_MASK
-	ld b, a
-	hlcoord 4, 14
-	farcall PrintNature
-	pop bc
-	ret
-
-.NatureString1
-	db "Nature:@"
+	farjp PrintAbility
 
 IDNoString:
 	db "<ID>№.@"

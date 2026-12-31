@@ -6119,13 +6119,36 @@ LoadEnemyMon:
 	ld a, [bc]
 	ld [hl], a
 
-; generate nature
-	ld a, NUM_NATURES
-	ld hl, wEnemyMonNature
-	call BattleRandomRange
-	and NATURE_MASK
-	or [hl]
-	ld [hl], a
+; generate ability slot: trainer mons always use ability 1,
+; anything else (wild mons, gift mons sent to the box) rolls it
+	ld a, [wBattleMode]
+	cp TRAINER_BATTLE
+	jr z, .ability_slot_done
+	call BattleRandom
+	rrca
+	jr nc, .ability_slot_done
+	ld hl, wEnemyMonPersonality
+	set ABILITY_SLOT_2_F, [hl]
+.ability_slot_done
+
+; generate gender: trainer mons get one fixed by the trainer, party slot and
+; species; anything else rolls it from the species' gender ratio
+	ld hl, wEnemyMonGender
+	ld a, [wBattleMode]
+	cp TRAINER_BATTLE
+	jr nz, .random_gender
+	ld a, [wCurPartyMon]
+	farcall SetTrainerMonGender
+	jr .gender_done
+
+.random_gender
+	call BattleRandom
+	farcall SetGenderFromRatio
+	ld a, [wBattleMode]
+	dec a ; WILD_BATTLE
+	jr nz, .gender_done
+	farcall CuteCharmLeadGender
+.gender_done
 
 ; We've still got more to do if we're dealing with a wild monster
 	ld a, [wBattleMode]
