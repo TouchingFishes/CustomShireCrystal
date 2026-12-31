@@ -7,9 +7,24 @@ CinnabarIsland_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CinnabarIslandFlypointCallback
+	callback MAPCALLBACK_OBJECTS, CinnabarIslandMoltresCallback
 
 CinnabarIslandFlypointCallback:
 	setflag ENGINE_FLYPOINT_CINNABAR
+	endcallback
+
+CinnabarIslandMoltresCallback:
+; The three birds share one object flag, so each map shows or hides its own
+; bird whenever it loads: it's there after Lugia until the player fights it.
+	checkevent EVENT_FOUGHT_MOLTRES
+	iftrue .NoAppear
+	checkevent EVENT_FOUGHT_LUGIA
+	iffalse .NoAppear
+	appear CINNABARISLAND_MOLTRES
+	endcallback
+
+.NoAppear:
+	disappear CINNABARISLAND_MOLTRES
 	endcallback
 
 CinnabarIslandBlue:

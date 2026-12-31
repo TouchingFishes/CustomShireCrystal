@@ -10,10 +10,25 @@ Route17_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route17AlwaysOnBikeCallback
+	callback MAPCALLBACK_OBJECTS, Route17ZapdosCallback
 
 Route17AlwaysOnBikeCallback:
 	setflag ENGINE_ALWAYS_ON_BIKE
 	setflag ENGINE_DOWNHILL
+	endcallback
+
+Route17ZapdosCallback:
+; The three birds share one object flag, so each map shows or hides its own
+; bird whenever it loads: it's there after Lugia until the player fights it.
+	checkevent EVENT_FOUGHT_ZAPDOS
+	iftrue .NoAppear
+	checkevent EVENT_FOUGHT_LUGIA
+	iffalse .NoAppear
+	appear ROUTE17_ZAPDOS
+	endcallback
+
+.NoAppear:
+	disappear ROUTE17_ZAPDOS
 	endcallback
 
 TrainerBikerCharles:

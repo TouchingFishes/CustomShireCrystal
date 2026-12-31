@@ -8,6 +8,21 @@ SeafoamIslandsB4F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, SeafoamIslandsB4FArticunoCallback
+
+SeafoamIslandsB4FArticunoCallback:
+; The three birds share one object flag, so each map shows or hides its own
+; bird whenever it loads: it's there after Lugia until the player fights it.
+	checkevent EVENT_FOUGHT_ARTICUNO
+	iftrue .NoAppear
+	checkevent EVENT_FOUGHT_LUGIA
+	iffalse .NoAppear
+	appear SEAFOAMISLANDSB4F_ARTICUNO
+	endcallback
+
+.NoAppear:
+	disappear SEAFOAMISLANDSB4F_ARTICUNO
+	endcallback
 
 SeafoamIslandsB4FArticuno:
 	faceplayer

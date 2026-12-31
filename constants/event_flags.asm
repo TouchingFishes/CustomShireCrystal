@@ -1632,7 +1632,7 @@
 	const EVENT_FOUGHT_MOLTRES
 	const EVENT_FOUGHT_ARTICUNO
 	const EVENT_FOUGHT_ZAPDOS
-	const EVENT_BIRDS_VISIBLE ;Articuno, Zapdos, Moltres
+	const EVENT_BIRDS_VISIBLE ; object flag of Articuno, Zapdos and Moltres, set by each map's callback
 	const EVENT_NEW_BARK_TOWN_STEVEN
 	const EVENT_PICKED_KANTO_STARTER
 	const EVENT_GOT_NATIONAL_PARK_GIFT_VANILLITE

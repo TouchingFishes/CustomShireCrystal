@@ -31,13 +31,13 @@ TinTowerHoOh:
 	pause 15
 	closetext
 	setevent EVENT_FOUGHT_HO_OH
+	setevent EVENT_SET_WHEN_FOUGHT_HO_OH
+	clearevent EVENT_YAMA_VISIBLE
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon HO_OH, 75
 	startbattle
 	disappear TINTOWERROOF_HO_OH
 	reloadmapafterbattle
-	setevent EVENT_SET_WHEN_FOUGHT_HO_OH
-	clearevent EVENT_YAMA_VISIBLE
 	end
 
 YamaScript_Battle:
