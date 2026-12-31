@@ -4,16 +4,10 @@ CalcAbility_StatsScreen:
 	push hl
 	push bc
 
-	; Target the relevant mon.
-	ld a, [wCurPartyMon]
-	ld bc, PARTYMON_STRUCT_LENGTH
-	ld hl, wPartyMon1Species
-	rst AddNTimes
-
-	ld a, [hl]
-	ld bc, wPartyMon1Personality - wPartyMon1Species
-	add hl, bc
+	; Target the shown mon (party, box or link partner's).
+	ld a, [wTempMonSpecies]
 	ld c, a
+	ld hl, wTempMonPersonality
 	call GetAbility
 	pop bc
 	pop hl
@@ -33,21 +27,31 @@ PrintAbility:
 	hlcoord 4, 9
 	rst PlaceString
 	call CalcAbility_StatsScreen
-	push bc
-	ld bc, AbilityDescriptions
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, bc
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	pop bc
 	hlcoord 0, 10
-	jp PlaceString
+	xcall PlaceAbilityDescription
+	ret
 
 .AbilityString1:
 	db "Ability:@"
 
+CopyAbilityName:
+; Copy the name of ability b to de (at most ABILITY_NAME_LENGTH bytes), for
+; the ability banner. It lives here, in the bank of AbilityNames.
+	ld a, b
+	ld hl, AbilityNames
+	call GetNthString
+	ld c, ABILITY_NAME_LENGTH - 1
+.loop
+	ld a, [hli]
+	cp '@'
+	jr z, .done
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .loop
+.done
+	ld a, '@'
+	ld [de], a
+	ret
+
 INCLUDE "data/abilities/names.asm"
-INCLUDE "data/abilities/descriptions.asm"

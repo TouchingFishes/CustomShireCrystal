@@ -683,6 +683,11 @@ SECTION "Abilities", ROMX
 
 INCLUDE "engine/abilities/ability_prints.asm"
 
+
+SECTION "Ability Descriptions", ROMX
+
+INCLUDE "engine/abilities/ability_descriptions.asm"
+
 SECTION "Fade System", ROMX
 
 INCLUDE "engine/gfx/fade.asm"

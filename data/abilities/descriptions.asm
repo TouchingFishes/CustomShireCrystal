@@ -4,6 +4,7 @@
 ; Used to display the ability description on the Stats screen
 
 AbilityDescriptions:
+	table_width 2
 	dw NoAbilityDesc
 	dw ArenaTrapDesc
 	dw ShadowTagDesc
@@ -12,26 +13,29 @@ AbilityDescriptions:
 	dw OvergrowDesc
 	dw TorrentDesc
 	dw SwarmDesc
+	dw IlluminateDesc
 	dw GutsDesc
 	dw MarvelScaleDesc
-	dw PlusDesc
-	dw MinusDesc
 	dw CompoundeyesDesc
 	dw HustleDesc
 	dw HugePowerDesc
 	dw PurePowerDesc
 	dw SpeedBoostDesc
+	dw NoGuardDesc
+	dw PsiConduitDesc
+	dw TechnicianDesc
 	dw AirLockDesc
 	dw CloudNineDesc
 	dw ChlorophyllDesc
 	dw SwiftSwimDesc
-	dw ForecastDesc
+	dw CursedBodyDesc
 	dw DroughtDesc
 	dw DrizzleDesc
 	dw SandStreamDesc
-	dw SandVeilDesc
+	dw SnowWarningDesc
+	dw SandForceDesc
 	dw RainDishDesc
-	dw CacophonyDesc
+	dw ScrappyDesc
 	dw SoundproofDesc
 	dw LevitateDesc
 	dw WonderGuardDesc
@@ -46,8 +50,8 @@ AbilityDescriptions:
 	dw InnerFocusDesc
 	dw KeenEyeDesc
 	dw HyperCutterDesc
-	dw VitalSpiritDesc
 	dw InsomniaDesc
+	dw VitalSpiritDesc
 	dw ImmunityDesc
 	dw LimberDesc
 	dw WaterVeilDesc
@@ -57,6 +61,7 @@ AbilityDescriptions:
 	dw ShieldDustDesc
 	dw StickyHoldDesc
 	dw ThickFatDesc
+	dw SolidRockDesc
 	dw CuteCharmDesc
 	dw EffectSporeDesc
 	dw FlameBodyDesc
@@ -73,15 +78,48 @@ AbilityDescriptions:
 	dw RoughSkinDesc
 	dw TruantDesc
 	dw ShedSkinDesc
-	dw EarlyBirdDesc
 	dw NaturalCureDesc
 	dw IntimidateDesc
 	dw TraceDesc
 	dw PressureDesc
-	dw RunAwayDesc
-	dw IlluminateDesc
+	dw SkittishDesc
 	dw StenchDesc
 	dw PickupDesc
+	dw DownloadDesc
+	dw SapSipperDesc
+	dw IceBodyDesc
+	dw RecklessDesc
+	dw ChitinizeDesc
+	dw GalvanizeDesc
+	dw SkillLinkDesc
+	dw StormDrainDesc
+	dw GaleWingsDesc
+	dw WeakArmorDesc
+	dw GrassPeltDesc
+	dw HeliotropeDesc
+	dw ShortFuseDesc
+	dw ShroudDesc
+	dw MoxieDesc
+	dw EarthEaterDesc
+	dw OvercoatDesc
+	dw MultiscaleDesc
+	dw StrikerDesc
+	dw IronFistDesc
+	dw SharpnessDesc
+	dw StrongJawDesc
+	dw AdaptabilityDesc
+	dw QuickFeetDesc
+	dw SuperLuckDesc
+	dw TintedLensDesc
+	dw ToughClawsDesc
+	dw AerilateDesc
+	dw AnalyticDesc
+	dw DefiantDesc
+	dw CompetitiveDesc
+	dw MagicGuardDesc
+	dw DisguiseDesc
+	dw ZenModeDesc
+	assert_table_length NUM_ABILITIES + 1
 
 ; Actual descriptions start here
 NoAbilityDesc:
@@ -122,13 +160,13 @@ MarvelScaleDesc:
 	db    "Boosts DEFENSE if"
 	next1 "status afflicted.@"
 
-PlusDesc:
-	db    "Boosts SP.ATK in"
-	next1 "presence of Minus.@"
+NoGuardDesc:
+	db    "Moves used by or"
+	next1 "on it always hit.@"
 
-MinusDesc:
-	db    "Boosts SP.ATK in"
-	next1 "presence of Plus.@"
+PsiConduitDesc:
+	db    "Powers up PSYCHIC"
+	next1 "type moves.@"
 
 CompoundeyesDesc:
 	db    "Boosts ACCURACY"
@@ -160,9 +198,9 @@ SwiftSwimDesc:
 	db    "Boosts SPEED in"
 	next1 "rainy conditions.@"
 
-ForecastDesc:
-	db    "Transforms upon"
-	next1 "weather changes.@"
+CursedBodyDesc:
+	db    "May disable a move"
+	next1 "that hits it.@"
 
 DroughtDesc:
 	db    "Causes harsh sun"
@@ -176,15 +214,22 @@ SandStreamDesc:
 	db    "Causes a sandstorm"
 	next1 "upon entrance.@"
 
-SandVeilDesc:
-	db    "Boosts EVASION in"
-	next1 "sandstorms.@"
+SnowWarningDesc:
+	db    "Causes hail"
+	next1 "upon entrance.@"
+
+SandForceDesc:
+	db    "ROCK/GROUND/STEEL"
+	next1 "power up in sand.@"
 
 RainDishDesc:
 	db    "Heals HP during"
 	next1 "rainy weather.@"
 
-CacophonyDesc:
+ScrappyDesc:
+	db    "NORMAL, FIGHTING"
+	next1 "moves hit GHOSTS.@"
+
 SoundproofDesc:
 	db    "Protects against"
 	next1 "sound-based moves.@"
@@ -198,8 +243,8 @@ WonderGuardDesc:
 	next1 "SE moves.@"
 
 SturdyDesc:
-	db    "Protects against"
-	next1 "1-hit KO attacks.@"
+	db    "Can't be KO'd in"
+	next1 "one hit from full.@"
 
 SuctionCupsDesc:
 	db    "Cannot be forced"
@@ -317,8 +362,8 @@ SynchronizeDesc:
 	next1 "status effects.@"
 
 LightningrodDesc:
-	db    "Draws all ELECTRIC"
-	next1 "moves.@"
+	db    "Absorbs ELECTRIC"
+	next1 "and raises SP.ATK.@"
 
 VoltAbsorbDesc:
 	db    "Heals HP when hit"
@@ -340,9 +385,13 @@ ShedSkinDesc:
 	db    "May heal from a"
 	next1 "status effect.@"
 
-EarlyBirdDesc:
-	db    "Wakes up quicker"
-	next1 "from SLEEP.@"
+TechnicianDesc:
+	db    "Boosts moves with"
+	next1 "60 power or less.@"
+
+SolidRockDesc:
+	db    "Weakness hits do"
+	next1 "less damage.@"
 
 NaturalCureDesc:
 	db    "Heals from status"
@@ -360,18 +409,154 @@ PressureDesc:
 	db    "Increases PP usage"
 	next1 "of foes.@"
 
-RunAwayDesc:
-	db    "Guarantees escape"
-	next1 "from battles.@"
+SkittishDesc:
+	db    "Always escapes and"
+	next1 "wakes up quickly.@"
 
 IlluminateDesc:
-	db    "Increases #MON"
-	next1 "encounter rate.@"
+	db    "Boosts ELECTRIC"
+	next1 "moves in a pinch.@"
 
 StenchDesc:
-	db    "Decreases #MON"
-	next1 "encounter rate.@"
+	db    "May make the foe"
+	next1 "flinch on a hit.@"
 
 PickupDesc:
 	db    "May find items"
 	next1 "after battles.@"
+
+DownloadDesc:
+	db    "Adjusts power to"
+	next1 "the foe's defense.@"
+
+SapSipperDesc:
+	db    "Eats GRASS moves"
+	next1 "and raises ATTACK.@"
+
+IceBodyDesc:
+	db    "Heals HP during"
+	next1 "a hailstorm.@"
+
+RecklessDesc:
+	db    "Powers up moves"
+	next1 "that have recoil.@"
+
+ChitinizeDesc:
+	db    "Powered-up NORMAL"
+	next1 "moves go BUG.@"
+
+GalvanizeDesc:
+	db    "Powered-up NORMAL"
+	next1 "moves go ELECTRIC.@"
+
+SkillLinkDesc:
+	db    "Multi-strike moves"
+	next1 "hit the most times.@"
+
+StormDrainDesc:
+	db    "Eats WATER moves"
+	next1 "and raises SP.ATK.@"
+
+GaleWingsDesc:
+	db    "FLYING moves go"
+	next1 "first at full HP.@"
+
+WeakArmorDesc:
+	db    "Physical hits drop"
+	next1 "DEF, boost SPEED.@"
+
+GrassPeltDesc:
+	db    "Boosts DEFENSE in"
+	next1 "harsh sunlight.@"
+
+HeliotropeDesc:
+	db    "Eats FIRE moves to"
+	next1 "up SPEED/SP.ATK.@"
+
+ShortFuseDesc:
+	db    "Raises ATTACK when"
+	next1 "hit by contact.@"
+
+ShroudDesc:
+	db    "Weakness hits do"
+	next1 "normal damage.@"
+
+MoxieDesc:
+	db    "Raises ATTACK"
+	next1 "after a KO.@"
+
+EarthEaterDesc:
+	db    "Eats GROUND moves"
+	next1 "to restore HP.@"
+
+IronFistDesc:
+	db    "Powers up punching"
+	next1 "moves.@"
+
+StrikerDesc:
+	db    "Powers up kicking"
+	next1 "moves.@"
+
+OvercoatDesc:
+	db    "Blocks weather and"
+	next1 "powder moves.@"
+
+MultiscaleDesc:
+	db    "Halves damage"
+	next1 "taken at full HP.@"
+
+SharpnessDesc:
+	db    "Powers up slicing"
+	next1 "moves.@"
+
+StrongJawDesc:
+	db    "Powers up biting"
+	next1 "moves.@"
+
+AdaptabilityDesc:
+	db    "Powers up moves of"
+	next1 "the same type.@"
+
+QuickFeetDesc:
+	db    "Boosts SPEED when"
+	next1 "it has a status.@"
+
+SuperLuckDesc:
+	db    "Heightens the odds"
+	next1 "of critical hits.@"
+
+TintedLensDesc:
+	db    "Powers up not very"
+	next1 "effective moves.@"
+
+ToughClawsDesc:
+	db    "Powers up moves"
+	next1 "that make contact.@"
+
+AerilateDesc:
+	db    "Powered-up NORMAL"
+	next1 "moves go FLYING.@"
+
+AnalyticDesc:
+	db    "Powers up moves if"
+	next1 "it moves last.@"
+
+DefiantDesc:
+	db    "Sharply ups ATTACK"
+	next1 "if foes cut stats.@"
+
+CompetitiveDesc:
+	db    "Sharply ups SP.ATK"
+	next1 "if foes cut stats.@"
+
+MagicGuardDesc:
+	db    "Only direct hits"
+	next1 "can hurt it.@"
+
+DisguiseDesc:
+	db    "Its disguise takes"
+	next1 "one hit a battle.@"
+
+ZenModeDesc:
+	db    "Changes form at"
+	next1 "half HP or less.@"

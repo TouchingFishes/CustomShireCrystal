@@ -561,11 +561,32 @@ CheckRepelEffect::
 	ret
 
 ApplyAbilityEffectsOnEncounterMon:
+; b = encounter rate, c = level of the first mon that can battle. The lead's
+; ability can change b or the wild mon (wTempWildMonSpecies, wCurPartyLevel).
+; A local lookup, since BattleJumptable would put the ability in b and restore
+; bc afterwards.
+	push bc
 	call GetLeadAbility
+	pop bc
 	and a
 	ret z
+	ld e, a
 	ld hl, .AbilityEffects
-	jmp BattleJumptable
+.find_effect
+	ld a, [hli]
+	cp -1
+	ret z
+	cp e
+	jr z, .got_effect
+	inc hl
+	inc hl
+	jr .find_effect
+
+.got_effect
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp hl
 
 .AbilityEffects:
 	dbw ARENA_TRAP,    .ArenaTrap
@@ -594,11 +615,8 @@ ApplyAbilityEffectsOnEncounterMon:
 .WhiteSmoke:
 .halve_encounter_rate
 	srl b
-.avoid_rate_underflow
-	ld a, b
-	and a
 	ret nz
-	ld b, 1
+	inc b ; at least 1
 	ret
 
 .Hustle:
@@ -606,40 +624,58 @@ ApplyAbilityEffectsOnEncounterMon:
 .VitalSpirit:
 ; Vanilla 3gen+: 50% to force upper bound in a level range
 ; Since we don't have level ranges, 50% to increase level by 1/8 (min 1)
+	ld a, [wBattleType]
+	cp BATTLETYPE_ROAMING
+	ret z ; roamers keep their level
 	call Random
 	rrca
 	ret c
-	ld a, c
-	cp 100
-	ret nc
-	inc c
+	ld a, [wCurPartyLevel]
+	ld e, a
+	rrca
+	rrca
+	rrca
+	and %00011111 ; level / 8
+	jr nz, .got_level_bonus
+	inc a
+.got_level_bonus
+	add e
+	cp MAX_LEVEL + 1
+	jr c, .got_level
+	ld a, MAX_LEVEL
+.got_level
+	ld [wCurPartyLevel], a
 	ret
 
 .Intimidate:
 .KeenEye:
 ; Halve encounter rate if enemy is 5+ levels below leading nonfainted mon
 	ld a, [wCurPartyLevel]
-	add 5
+	add 4
 	cp c
 	ret nc
 	jr .halve_encounter_rate
 
 .FlashFire:
-	push bc
-	ld c, FIRE
+	ld e, FIRE
 	jr .force_wildtype
 .MagnetPull:
-	push bc
-	ld c, STEEL
+	ld e, STEEL
 	jr .force_wildtype
 .Static:
-	push bc
-	ld c, ELECTRIC
+	ld e, ELECTRIC
 .force_wildtype
-	; Force type (if we can) 50% of the time
+	; Force type (if we can) 50% of the time, but not over a roaming mon: the
+	; battle type would stay roaming
+	ld a, [wBattleType]
+	cp BATTLETYPE_ROAMING
+	ret z
 	call Random
 	add a
-	call nc, _ChooseWildEncounter
+	ret c
+	push bc
+	ld c, e
+	call _ChooseWildEncounter
 	pop bc
 	ret
 

@@ -11,7 +11,7 @@
 	db GENDER_F0 ; gender ratio
 	db 20 ; step cycles to hatch
 	INCBIN "gfx/pokemon/hoenn/duscorn/front.dimensions"
-	db ILLUMINATE, ILLUMINATE ; wBaseAbility1, wBaseAbility2
+	db GRASS_PELT, GRASS_PELT ; wBaseAbility1, wBaseAbility2
 	dw NULL ; Padding left-over from the unused back pic
 	db GROWTH_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups

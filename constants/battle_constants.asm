@@ -277,3 +277,11 @@ DEF BATTLERESULT_BITMASK EQU (1 << BATTLERESULT_CAUGHT_CELEBI) | (1 << BATTLERES
 ; link_battle_record struct
 DEF LINK_BATTLE_RECORD_LENGTH EQU 2 + (NAME_LENGTH - 1) + 2 * 3
 DEF NUM_LINK_BATTLE_RECORDS EQU 5
+
+; ability banner (engine/battle/ability_banner.asm)
+; Each side's banner is 2 rows of ABILITY_BANNER_WIDTH tiles in VRAM1: the
+; enemy's from ABILITY_BANNER_START_TILE, the player's right after it.
+DEF ABILITY_BANNER_WIDTH EQU 11 ; tiles
+DEF ABILITY_BANNER_START_TILE EQU $d4
+assert ABILITY_BANNER_START_TILE + 2 * 2 * ABILITY_BANNER_WIDTH <= $100
+DEF ABILITY_NAME_LENGTH EQU 13 ; longest name (12) + "@"

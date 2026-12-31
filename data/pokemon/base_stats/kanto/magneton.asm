@@ -11,7 +11,7 @@
 	db GENDER_UNKNOWN ; gender ratio
 	db 20 ; step cycles to hatch
 	INCBIN "gfx/pokemon/kanto/magneton/front.dimensions"
-	db MAGNET_PULL, STURDY ; wBaseAbility1, wBaseAbility2
+	db MAGNET_PULL, ANALYTIC ; wBaseAbility1, wBaseAbility2
 	dw NULL ; Padding left-over from the unused back pic
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_MINERAL, EGG_MINERAL ; egg groups
