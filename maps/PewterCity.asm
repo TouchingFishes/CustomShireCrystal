@@ -28,7 +28,6 @@ PewterCityGrampsScript:
 	iftrue .GotSilverWing
 	writetext PewterCityGrampsIntroText
 	waitbutton
-	closetext
 	readvar VAR_BADGES
 	ifequal 16, .WorthyOfWing
 	writetext PewterCityGrampsNotReadyText
@@ -43,7 +42,6 @@ PewterCityGrampsScript:
 	end
 
 .WorthyOfWing:
-	opentext
 	writetext PewterCityGrampsGiveSilverWingText
 	promptbutton
 	verbosegiveitem SILVER_WING

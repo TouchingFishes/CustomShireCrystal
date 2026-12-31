@@ -477,7 +477,7 @@ _ChooseWildEncounter:
 	jr nz, .done
 
 	ld a, [wUnlockedUnowns]
-	and a
+	and (1 << NUM_UNLOCKED_UNOWN_SETS) - 1 ; older saves may have bit 5 set
 	jr z, .nowildbattle
 
 .done

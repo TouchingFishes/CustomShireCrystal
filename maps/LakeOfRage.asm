@@ -36,11 +36,11 @@ LakeOfRageWesleyCallback:
 	readvar VAR_WEEKDAY
 	ifequal WEDNESDAY, .WesleyAppears
 	disappear LAKEOFRAGE_WESLEY
-	endcallback
+	sjump LakeOfRageGekoponCallback
 
 .WesleyAppears:
 	appear LAKEOFRAGE_WESLEY
-	endcallback
+	sjump LakeOfRageGekoponCallback ; a map runs only one MAPCALLBACK_OBJECTS
 
 LakeOfRageLanceScript:
 	checkevent EVENT_REFUSED_TO_HELP_LANCE_AT_LAKE_OF_RAGE
@@ -275,6 +275,8 @@ LakeOfRageLanceTeleportIntoSkyMovement:
 	step_end
 
 LakeOfRageGekoponCallback:
+; Gekopon is here every Wednesday, like the Union Cave Lapras on Fridays,
+; unless the player already fought it today
 	checkflag ENGINE_LAKE_OF_RAGE_GEKOPON
 	iftrue .NoAppear
 	readvar VAR_WEEKDAY
@@ -594,5 +596,5 @@ LakeOfRage_MapEvents:
 	object_event  4,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WesleyScript, EVENT_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
 	object_event  7, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageFireStone, EVENT_LAKE_OF_RAGE_FIRE_STONE
 	object_event 20,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageTMFacade, EVENT_LAKE_OF_RAGE_TM_FACADE
-	object_event 35,  2, SPRITE_GEKOPON, SPRITEMOVEDATA_STILL, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, LakeOfRageGekopon, LAKEOFRAGE_GEKOPON
+	object_event 35,  2, SPRITE_GEKOPON, SPRITEMOVEDATA_STILL, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, LakeOfRageGekopon, EVENT_LAKE_OF_RAGE_GEKOPON
 	object_event  4, 27, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBugManiacLarson, -1

@@ -177,9 +177,6 @@ RuinsOfAlphOutsideFossilGuyScript:
 	faceplayer
 	checkitem STARDUST
     iffalse .NoStardust
-    ; Prevent giving if party full
-    ;readvar VAR_PARTYCOUNT
-    ;ifequal PARTY_LENGTH, .PartyFull
 
     ; Check if all four Pokémon were already received
     checkevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_OMANYTE
@@ -240,31 +237,32 @@ RuinsOfAlphOutsideFossilGuyScript:
     end
 
 .ChooseOmanyte:
-    takeitem STARDUST
-    givepoke OMANYTE, PLAIN_FORM, 7
-    setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_OMANYTE
+	givepoke OMANYTE, PLAIN_FORM, 7
+	ifequal 2, .NoRoom
+	setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_OMANYTE
     sjump .Receive
 
 .ChooseKabuto:
-    takeitem STARDUST
-    givepoke KABUTO, PLAIN_FORM, 7
-    setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_KABUTO
+	givepoke KABUTO, PLAIN_FORM, 7
+	ifequal 2, .NoRoom
+	setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_KABUTO
     sjump .Receive
 
 .ChooseLileep:
-    takeitem STARDUST
-    givepoke LILEEP, PLAIN_FORM, 7
-    setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_LILEEP
+	givepoke LILEEP, PLAIN_FORM, 7
+	ifequal 2, .NoRoom
+	setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_LILEEP
     sjump .Receive
 
 .ChooseAnorith:
-    takeitem STARDUST
-    givepoke ANORITH, PLAIN_FORM, 7
-    setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_ANORITH
-    sjump .Receive
+	givepoke ANORITH, PLAIN_FORM, 7
+	ifequal 2, .NoRoom
+	setevent EVENT_RUINS_OF_ALPH_OUTSIDE_GOT_ANORITH
+	; fallthrough
 
 .Receive:
-    opentext
+	takeitem STARDUST
+	opentext
     writetext RuinsOfAlphOutsideFossilGuyReceivedGiftText
     waitbutton
     closetext
@@ -284,9 +282,10 @@ RuinsOfAlphOutsideFossilGuyScript:
     closetext
     end
 
-.PartyFull:
-    opentext
-    writetext RuinsOfAlphOutsideFossilGuyPartyFullGiftText
+.NoRoom:
+; givepoke found no room in the party or the PC box
+	opentext
+	writetext RuinsOfAlphOutsideFossilGuyNoRoomText
     waitbutton
     closetext
     end
@@ -427,7 +426,7 @@ RuinsOfAlphOutsideFossilGuyIntroText:
 	done
 
 RuinsOfAlphOutsideFossilGuyAlreadyTakenText:
-    text "You already "
+    text "You already"
 	line "claimed that"
 	cont "#MON!"
     done
@@ -441,12 +440,13 @@ RuinsOfAlphOutsideFossilGuyNoStardustText:
 	cont "bother me."
     done
 
-RuinsOfAlphOutsideFossilGuyPartyFullGiftText:
-    text "Your party seems"
-	line "to be full."
+RuinsOfAlphOutsideFossilGuyNoRoomText:
+	text "Your party and"
+	line "your PC BOX are"
+	cont "both full."
 
-    para "Make space first."
-    done
+	para "Make space first."
+	done
 
 RuinsOfAlphOutsideFossilGuyAllGiftsTakenText:
     text "Sadly, there is"

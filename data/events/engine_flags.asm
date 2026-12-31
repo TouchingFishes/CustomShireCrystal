@@ -125,6 +125,7 @@ EngineFlags:
 
 	engine_flag wSwarmFlags, SWARMFLAGS_BUENAS_PASSWORD_F
 	engine_flag wSwarmFlags, SWARMFLAGS_GOLDENROD_DEPT_STORE_SALE_F
+	engine_flag wSwarmFlags, SWARMFLAGS_LAKE_OF_RAGE_GEKOPON_F
 
 	engine_flag wGameTimerPaused, GAME_TIMER_MOBILE_F
 

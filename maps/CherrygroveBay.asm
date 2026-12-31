@@ -114,7 +114,7 @@ SwimmerFLisaBeatenText:
 	done
 
 SwimmerFLisaAfterBattleText:
-	text "I love #MON that"
+	text "I love #MON who"
 	line "splash and play."
 
 	para "Watching them"

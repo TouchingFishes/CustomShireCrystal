@@ -64,7 +64,7 @@ CeladonCityTutorSoftboiledScript:
 	writetext CeladonCityTutorSoftboiledText2
 	yesorno
 	iffalse .TutorRefused
-	setval SOFTBOILED
+	setval MOVETUTOR_SOFTBOILED
 	writetext CeladonCityTutorSoftboiledClear
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -230,6 +230,7 @@ CeladonCityTutorSoftboiledText2:
 
 	para "#MON to use"
 	line "SOFTBOILED?"
+	done
 
 CeladonCityTutorSoftboiledRefused:
 	text "OK then."
