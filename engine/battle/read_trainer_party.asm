@@ -24,43 +24,9 @@ ReadTrainerParty:
 	ld a, [wOtherTrainerID]
 	cp CAL2
 	jr z, .cal2
-	ld a, [wOtherTrainerClass]
 .not_cal2
 
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, TrainerGroups
-	add hl, bc
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld [wTrainerGroupBank], a
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
-	ld a, [wOtherTrainerID]
-	ld b, a
-.skip_trainer
-	dec b
-	jr z, .got_trainer
-.loop
-	ld a, [wTrainerGroupBank]
-	call GetFarByte
-	add l
-	ld l, a
-	jr nc, .skip_trainer
-	inc h
-	jr .skip_trainer
-.got_trainer
-	inc hl
-
-.skip_name
-	call GetNextTrainerDataByte
-	cp '@'
-	jr nz, .skip_name
-
+	call FindOtherTrainerParty
 	call GetNextTrainerDataByte
 	ld [wOtherTrainerType], a
 	ld d, h
@@ -89,6 +55,7 @@ ReadTrainerPartyPieces:
 	cp $ff
 	ret z
 
+	farcall AdjustLevelForBadges
 	ld [wCurPartyLevel], a
 	call GetNextTrainerDataByte
 	push hl
@@ -299,18 +266,9 @@ GetNextTrainerDataByte:
 
 INCLUDE "data/trainers/party_pointers.asm"
 
-SetTrainerBattleLevel:
-	ld a, 255
-	ld [wCurPartyLevel], a
-
-	ld a, [wInBattleTowerBattle]
-	bit 0, a
-	ret nz
-
-	ld a, [wLinkMode]
-	and a
-	ret nz
-
+FindOtherTrainerParty:
+; Return hl = the trainer type byte of trainer [wOtherTrainerID] of class
+; [wOtherTrainerClass], in bank [wTrainerGroupBank].
 	ld a, [wOtherTrainerClass]
 	dec a
 	ld c, a
@@ -318,6 +276,9 @@ SetTrainerBattleLevel:
 	ld hl, TrainerGroups
 	add hl, bc
 	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld [wTrainerGroupBank], a
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -327,19 +288,40 @@ SetTrainerBattleLevel:
 .skip_trainer
 	dec b
 	jr z, .got_trainer
-.skip_party
-	ld a, [hli]
-	cp $ff
-	jr nz, .skip_party
+; each trainer's data starts with its size
+	ld a, [wTrainerGroupBank]
+	call GetFarByte
+	add l
+	ld l, a
+	jr nc, .skip_trainer
+	inc h
 	jr .skip_trainer
-.got_trainer
 
+.got_trainer
+	inc hl
 .skip_name
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp '@'
 	jr nz, .skip_name
+	ret
 
-	inc hl
-	ld a, [hl]
+SetTrainerBattleLevel:
+; Set wCurPartyLevel to the level of the trainer's first #MON, which
+; StartTrainerBattle_DetermineWhichAnimation compares with the player's.
+	ld a, 255
+	ld [wCurPartyLevel], a
+
+	ld a, [wInBattleTowerBattle]
+	bit IN_BATTLE_TOWER_BATTLE_F, a
+	ret nz
+
+	ld a, [wLinkMode]
+	and a
+	ret nz
+
+	call FindOtherTrainerParty
+	inc hl ; skip the trainer type
+	call GetNextTrainerDataByte
+	farcall AdjustLevelForBadges
 	ld [wCurPartyLevel], a
 	ret

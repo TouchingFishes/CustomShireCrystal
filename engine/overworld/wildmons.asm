@@ -432,6 +432,7 @@ _ChooseWildEncounter:
 
 	dec hl ; Move the pointer back to level, which we now actually care about.
 	ld a, [hli]
+	call AdjustLevelForBadges
 	ld b, a
 ; If the Pokemon is encountered by surfing, we need to give the levels some variety.
 	call CheckOnWater
@@ -493,6 +494,58 @@ _ChooseWildEncounter:
 	ret
 
 INCLUDE "data/wild/probabilities.asm"
+
+AdjustLevelForBadges::
+; Level a above MAX_LEVEL is relative to the badge count: LEVEL_FROM_BADGES + n
+; becomes BadgeBaseLevels[badges] + n, kept within MIN_LEVEL to MAX_LEVEL.
+; Other levels are returned as they are. Preserves bc, de and hl.
+	cp MAX_LEVEL + 1
+	ret c
+	push hl
+	push de
+	push bc
+	sub LEVEL_FROM_BADGES
+	ld d, a ; signed offset from the base level
+	ld e, 0 ; badge count
+	ld hl, wBadges
+	ld b, NUM_BADGES / 8
+	assert NUM_BADGES % 8 == 0
+.next_byte
+	ld a, [hli]
+.next_bit
+	and a
+	jr z, .byte_done
+	srl a
+	jr nc, .next_bit
+	inc e
+	jr .next_bit
+
+.byte_done
+	dec b
+	jr nz, .next_byte
+	ld hl, BadgeBaseLevels
+	ld c, e
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	add d
+	cp MIN_LEVEL
+	jr c, .min_level
+	cp MAX_LEVEL + 1
+	jr c, .done
+	; 101 to 177 went past MAX_LEVEL; 178 and up wrapped below 0
+	cp LEVEL_FROM_BADGES
+	ld a, MAX_LEVEL
+	jr c, .done
+.min_level
+	ld a, MIN_LEVEL
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+INCLUDE "data/wild/badge_base_levels.asm"
 
 CheckRepelEffect::
 ; If there is no active Repel, there's no need to be here.

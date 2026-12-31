@@ -3,6 +3,12 @@ DEF MAX_LEVEL EQU 100
 DEF MIN_LEVEL EQU 2
 DEF EGG_LEVEL EQU 5
 
+; Wild and trainer levels above MAX_LEVEL scale with the player's badges:
+; LEVEL_FROM_BADGES + n becomes BadgeBaseLevels[badges] + n, kept within
+; MIN_LEVEL to MAX_LEVEL (see AdjustLevelForBadges). n can be -77 to +76.
+DEF LEVEL_FROM_BADGES EQU 178
+	assert LEVEL_FROM_BADGES - 77 > MAX_LEVEL && LEVEL_FROM_BADGES + 76 < $ff
+
 ; maximum moves known per mon
 DEF NUM_MOVES EQU 4
 
