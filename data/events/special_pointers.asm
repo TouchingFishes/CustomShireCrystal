@@ -154,5 +154,6 @@ SpecialsPointers::
 
 	add_special FadeInPalettes_EnableDynNoApply
 
+	add_special IVJudge
 	add_special MoveReminder_CheckPayment
 	add_special MoveReminder

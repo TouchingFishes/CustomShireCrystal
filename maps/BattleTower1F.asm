@@ -4,6 +4,7 @@
 	const BATTLETOWER1F_COOLTRAINER_F
 	const BATTLETOWER1F_BUG_CATCHER
 	const BATTLETOWER1F_GRANNY
+	const BATTLETOWER1F_GENTLEMAN
 
 	const_def 1 ; locked Pokémon ID table entries, used for item checking
 	const BATTLETOWER1F_INDEX_POTION
@@ -187,6 +188,14 @@ BattleTower1FBugCatcherScript:
 
 BattleTower1FGrannyScript:
 	jumptextfaceplayer Text_BattleTowerGranny
+
+BattleTower1FIVJudgeScript:
+	faceplayer
+	opentext
+	special IVJudge
+	waitbutton
+	closetext
+	end
 
 MovementData_BattleTower1FWalkToElevator:
 	step UP
@@ -514,3 +523,4 @@ BattleTower1F_MapEvents:
 	object_event  4,  9, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BattleTower1FCooltrainerFScript, -1
 	object_event  1,  3, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BattleTower1FBugCatcherScript, -1
 	object_event 14,  3, SPRITE_GRANNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleTower1FGrannyScript, -1
+	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BattleTower1FIVJudgeScript, -1

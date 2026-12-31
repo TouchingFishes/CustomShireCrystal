@@ -697,6 +697,11 @@ SECTION "newBank", ROMX
 INCLUDE "data/trainers/class_names.asm"
 
 
+SECTION "IV Judge", ROMX
+
+INCLUDE "engine/events/iv_judge.asm"
+
+
 SECTION "Move Reminder", ROMX
 
 INCLUDE "engine/events/move_reminder.asm"
