@@ -1510,8 +1510,8 @@ JohtoGrassWildMons:
 	dbw 17, MAGNEMITE
 	dbw 20, NOCTOWL
 	dbw 18, MEOWTH
-	dbw 14, IMPIDIMP   ;MEOWTH
-	dbw 17, IMPIDIMP   ;MEOWTH
+	dbw 14, MEOWTH
+	dbw 17, MEOWTH
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_39
@@ -1764,6 +1764,34 @@ JohtoGrassWildMons:
 	dbw 23, SOLOSIS
 	dbw 24, RATICATE
 	dbw 24, RATICATE
+	end_grass_wildmons
+
+	def_grass_wildmons OLIVINE_BAY
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 17, SENTRET
+	dbw 18, SKIPLOOM
+	dbw 17, LEDIAN
+	dbw 16, VOLTREL
+	dbw 14, ODDISH
+	dbw 19, PIDGEOTTO
+	dbw 21, RATICATE
+	; day
+	dbw 17, SENTRET
+	dbw 18, SKIPLOOM
+	dbw 17, LEDIAN
+	dbw 16, VOLTREL
+	dbw 14, ODDISH
+	dbw 19, PIDGEOTTO
+	dbw 21, RATICATE
+	; nite
+	dbw 17, ZUBAT
+	dbw 19, SHUPPET
+	dbw 17, SPINARAK
+	dbw 21, NOCTOWL
+	dbw 18, VULPIX
+	dbw 14, IMPIDIMP
+	dbw 17, IMPIDIMP
 	end_grass_wildmons
 
 	db -1 ; end

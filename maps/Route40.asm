@@ -251,7 +251,7 @@ Route40LadyText:
 	text "I swam all the way"
 	line "here. But my date"
 
-	para "isnt showing!"
+	para "isn't showing!"
 	done
 
 Route40AceTrainerFText:

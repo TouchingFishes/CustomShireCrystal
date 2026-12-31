@@ -414,6 +414,7 @@ PidgeotEvosAttacks:
 	dbw 34, FEATHERDANCE
 	dbw 48, AGILITY
 	dbw 62, MIRROR_MOVE
+	dbw 67, HURRICANE
 	db 0 ; no more level-up moves
 
 RattataEvosAttacks:
@@ -630,7 +631,7 @@ NidokingEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, DOUBLE_KICK
 	dbw 1, POISON_FANG
-	dbw 1, PECK
+	dbw 1, FURY_ATTACK
 	dbw 1, THRASH
 	dbw 37, MEGAHORN
 	db 0 ; no more level-up moves
@@ -914,7 +915,7 @@ PsyduckEvosAttacks:
 	dbw 1, SCRATCH
 	dbw 1, DISABLE
 	dbw 5, CONFUSION
-	dbw 10, CONFUSION
+	dbw 10, WATER_GUN
 	dbw 16, PSYCH_UP
 	dbw 23, PSYBEAM
 	dbw 31, WATER_PULSE
@@ -929,11 +930,11 @@ GolduckEvosAttacks:
 	dbw 1, TAIL_WHIP
 	dbw 1, CONFUSION
 	dbw 5, FURY_SWIPES
-	dbw 10, CONFUSION
+	dbw 10, WATER_GUN
 	dbw 16, PSYCH_UP
 	dbw 23, PSYBEAM
 	dbw 31, WATER_PULSE
-	dbw 32, CALM_MIND
+	dbw 33, CALM_MIND
 	dbw 44, PSYCHIC_M
 	dbw 58, HYDRO_PUMP
 	db 0 ; no more level-up moves
@@ -1380,7 +1381,10 @@ DoduoEvosAttacks:
 	dbw 25, RAGE
 	dbw 33, UPROAR
 	dbw 37, DRILL_PECK
-	dbw 45, AGILITY
+	dbw 42, JUMP_KICK
+	dbw 47, AGILITY
+	dbw 53, ENDEAVOR
+	dbw 56, THRASH
 	db 0 ; no more level-up moves
 
 DodrioEvosAttacks:
@@ -1392,9 +1396,13 @@ DodrioEvosAttacks:
 	dbw 13, DOUBLE_KICK
 	dbw 21, TRI_ATTACK
 	dbw 25, RAGE
+	dbw 31, BOUNCE
 	dbw 38, UPROAR
-	dbw 47, DRILL_PECK
-	dbw 60, AGILITY
+	dbw 43, DRILL_PECK
+	dbw 49, JUMP_KICK
+	dbw 56, AGILITY
+	dbw 62, ENDEAVOR
+	dbw 68, THRASH
 	db 0 ; no more level-up moves
 
 SeelEvosAttacks:
@@ -1460,7 +1468,9 @@ ShellderEvosAttacks:
 	evolve EVOLVE_ITEM, WATER_STONE, CLOYSTER
 	db 0 ; no more evolutions
 	dbw 1, TACKLE
+	dbw 1, WATER_GUN
 	dbw 1, WITHDRAW
+	dbw 6, ICICLE_SPEAR
 	dbw 9, SUPERSONIC
 	dbw 17, AURORA_BEAM
 	dbw 25, PROTECT

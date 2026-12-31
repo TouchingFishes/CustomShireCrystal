@@ -353,4 +353,13 @@ JohtoWaterWildMons:
 	dbw 30, CORSOLA
 	end_water_wildmons
 
+	def_water_wildmons OLIVINE_BAY
+	db 6 percent ; encounter rate
+	dbw 20, VOLTREL
+	dbw 15, TENTACOOL
+	dbw 20, REMORAID
+	dbw 25, TENTACRUEL
+	dbw 30, VOLTREAN
+	end_water_wildmons
+
 	db -1 ; end

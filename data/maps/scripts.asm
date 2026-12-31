@@ -447,7 +447,6 @@ INCLUDE "maps/CeladonCity.asm"
 INCLUDE "maps/Route15.asm"
 INCLUDE "maps/VermilionCity.asm"
 INCLUDE "maps/Route9.asm"
-INCLUDE "maps/Route19FuchsiaGate.asm"
 
 
 SECTION "Map Scripts 24", ROMX
@@ -497,5 +496,7 @@ INCLUDE "maps/SeafoamIslandsB1F.asm"
 INCLUDE "maps/SeafoamIslandsB2F.asm"
 INCLUDE "maps/SeafoamIslandsB3F.asm"
 INCLUDE "maps/SeafoamIslandsB4F.asm"
+INCLUDE "maps/OlivineBay.asm"
+INCLUDE "maps/Route19FuchsiaGate.asm"
 
 ENDSECTION

@@ -102,7 +102,13 @@ RocketBaseBoss:
 	applymovement TEAMROCKETBASEB3F_ROCKET1, RocketBaseBossApproachesPlayerMovement
 	winlosstext ExecutiveM4BeatenText, 0
 	setlasttalked TEAMROCKETBASEB3F_ROCKET1
+	readvar VAR_BADGES
+	if_greater_than 5, .Stronger
 	loadtrainer EXECUTIVEM, EXECUTIVEM_4
+	sjump .Battle
+.Stronger:
+	loadtrainer EXECUTIVEM, EXECUTIVEM_5
+.Battle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_ROCKET_EXECUTIVEM_4

@@ -229,6 +229,27 @@ NewBarkTownRivalScript:
 	applymovement NEWBARKTOWN_RIVAL, NewBarkTown_RivalReturnsToTheShadowsMovement
 	end
 
+MoriScript_Battle:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_SCHOOLBOY_MORI
+	iftrue MoriScript_AfterBattle
+	writetext MoriScript_MoriBeforeText
+	waitbutton
+	closetext
+	winlosstext MoriScript_MoriBeatenText, 0
+	loadtrainer SCHOOLBOY, MORI
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_SCHOOLBOY_MORI
+	end
+
+MoriScript_AfterBattle:
+	writetext MoriScript_MoriDefeatText
+	waitbutton
+	closetext
+	end
+
 NewBarkTownSign:
 	jumptext NewBarkTownSignText
 
@@ -479,6 +500,35 @@ NewBarkTownStevenEpilogueText:
 	para "See you then."
 	done
 
+MoriScript_MoriBeforeText:
+	text "MORI: Thank you"
+	line "for finding me!"
+
+	para "This is the place"
+	line "where my journey"
+
+	para "started too. I"
+	line "have traveled far"
+
+	para "and wide. Let's"
+	line "see how much my"
+	cont "TEAM has grown!"
+	done
+
+MoriScript_MoriBeatenText:
+	text "Wow! You won…"
+	done
+
+MoriScript_MoriDefeatText:
+	text "MORI: Thank you"
+	line "for that nice"
+
+	para "battle. I still"
+	line "have a lot to"
+
+	para "learn, but that is"
+	line "what I'm here for…"
+	done
 
 NewBarkTown_MapEvents:
 	db 0, 0 ; filler
@@ -508,3 +558,4 @@ NewBarkTown_MapEvents:
 	object_event 12,  9, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownFatGuyScript, -1
 	object_event  3,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownRivalScript, EVENT_RIVAL_NEW_BARK_TOWN
 	object_event  6,  4, SPRITE_STEVEN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_WHITE, OBJECTTYPE_SCRIPT, 0, NewBarkTownRivalScript, EVENT_NEW_BARK_TOWN_STEVEN
+	object_event 17,  9, SPRITE_STANDING_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MoriScript_Battle, EVENT_VIRIDIAN_GYM_BLUE

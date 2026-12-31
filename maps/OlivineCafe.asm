@@ -2,6 +2,7 @@
 	const OLIVINECAFE_SAILOR1
 	const OLIVINECAFE_FAT_GUY
 	const OLIVINECAFE_SAILOR2
+	const OLIVINECAFE_GRANNY
 
 OlivineCafe_MapScripts:
 	def_scene_scripts
@@ -28,6 +29,9 @@ OlivineCafeFatGuyScript:
 
 OlivineCafeSailorScript:
 	jumptextfaceplayer OlivineCafeSailorText
+
+OlivineCafeGrannyScript:
+	jumptextfaceplayer OlivineCafeGrannyText
 
 OlivineCafeStrengthSailorText:
 	text "Hah! Your #MON"
@@ -76,6 +80,30 @@ OlivineCafeSailorText:
 	line "stop eating!"
 	done
 
+OlivineCafeGrannyText:
+	text "Ah, Elder SHUI…"
+
+	para "Lives out in"
+	line "OLIVINE BAY and"
+	cont "never leaves his"
+	cont "house."
+
+	para "He is said to be"
+	line "very strong."
+
+	para "People say he is"
+	line "very cocky and ex-"
+	cont "clusively battles"
+
+	para "trainers who beat"
+	line "CHALLENGER'S CAVE."
+
+	para "Some say he's too"
+	line "proud, I think he"
+	cont "is just very"
+	cont "private."
+	done
+
 OlivineCafe_MapEvents:
 	db 0, 0 ; filler
 
@@ -91,3 +119,4 @@ OlivineCafe_MapEvents:
 	object_event  4,  3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeStrengthSailorScript, -1
 	object_event  7,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeFatGuyScript, -1
 	object_event  6,  6, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeSailorScript, -1
+	object_event  0,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeGrannyScript, -1

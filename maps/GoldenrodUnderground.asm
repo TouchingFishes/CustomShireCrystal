@@ -367,6 +367,100 @@ EitherHaircutBrotherScript_MuchHappier:
 	closetext
 	end
 
+GoldenrodUndergroundBurglarScript:
+	faceplayer
+	opentext
+	writetext UndergroundBurglarIntroText
+	yesorno
+	iffalse .Refused
+
+	checkmoney YOUR_MONEY, 5000
+	if_less_than 5000, .NoMoney
+
+	readvar VAR_WEEKDAY
+	ifequal MONDAY,    .TM1
+	ifequal TUESDAY,   .TM2
+	ifequal WEDNESDAY, .TM3
+	ifequal THURSDAY,  .TM4
+	ifequal FRIDAY,    .TM5
+	ifequal SATURDAY,  .TM6
+	ifequal SUNDAY,    .TM7
+	end
+
+.TM1:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_SUBSTITUTE
+	jr .AfterSale
+
+.TM2:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_SLEEP_TALK
+	jr .AfterSale
+
+.TM3:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_TAUNT
+	jr .AfterSale
+
+.TM4:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_RETURN
+	jr .AfterSale
+
+.TM5:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_CURSE
+	jr .AfterSale
+
+.TM6:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_NIGHTMARE
+	jr .AfterSale
+
+.TM7:
+	takemoney YOUR_MONEY, 5000
+	playsound SFX_TRANSACTION
+	waitsfx
+	verbosegiveitem TM_THIEF
+	jr .AfterSale
+
+.AfterSale:
+	iffalse .BagFull
+	writetext UndergroundBurglarAfterText
+	waitbutton
+	closetext
+	end
+
+.BagFull:
+	writetext UndergroundBurglarBagFullText
+	waitbutton
+	closetext
+	end
+
+.NoMoney:
+	writetext UndergroundBurglarNoMoneyText
+	waitbutton
+	closetext
+	end
+
+.Refused:
+	writetext UndergroundBurglarRefusedText
+	waitbutton
+	closetext
+	end
+
 BasementDoorScript::
 	opentext
 	checkevent EVENT_USED_BASEMENT_KEY
@@ -505,6 +599,54 @@ PokemaniacDonaldAfterBattleText:
 	para "He'll phone you if"
 	line "he sees any rare"
 	cont "#MON."
+	done
+
+UndergroundBurglarIntroText:
+	text "Psst."
+
+	para "Down here, the"
+	line "rules change."
+
+	para "I sell one TM a"
+	line "day."
+
+	para "Depends on the"
+	line "weekday."
+
+	para "¥5000."
+
+	para "You buying?"
+	done
+
+UndergroundBurglarAfterText:
+	text "Heh."
+
+	para "Same time"
+	line "tomorrow…"
+
+	para "Different move."
+	done
+
+UndergroundBurglarNoMoneyText:
+	text "No cash?"
+
+	para "Then no business."
+	done
+
+UndergroundBurglarBagFullText:
+	text "Whoa!"
+
+	para "Your BAG's full."
+
+	para "I'm not holding"
+	line "onto this."
+	done
+
+UndergroundBurglarRefusedText:
+	text "Suit yourself."
+
+	para "Moves don't stay"
+	line "cheap forever."
 	done
 
 GoldenrodUndergroundTheDoorsLockedText:
@@ -675,3 +817,4 @@ GoldenrodUnderground_MapEvents:
 	object_event  7, 14, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlderHaircutBrotherScript, EVENT_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
 	object_event  7, 15, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, YoungerHaircutBrotherScript, EVENT_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	object_event  7, 21, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BitterMerchantScript, EVENT_GOLDENROD_UNDERGROUND_GRANNY
+	object_event 19, 25, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, YoungerHaircutBrotherScript, EVENT_VIRIDIAN_GYM_BLUE

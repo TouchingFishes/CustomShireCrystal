@@ -2,7 +2,7 @@
 	const VERMILIONCITY_TEACHER
 	const VERMILIONCITY_GRAMPS
 	const VERMILIONCITY_MACHOP
-	const VERMILIONCITY_SUPER_NERD
+	const VERMILIONCITY_SAILOR
 	const VERMILIONCITY_BIG_SNORLAX
 	const VERMILIONCITY_POKEFAN_M
 	const VERMILIONCITY_FAT_GUY
@@ -36,8 +36,8 @@ VermilionMachop:
 	closetext
 	end
 
-VermilionCitySuperNerdScript:
-	jumptextfaceplayer VermilionCitySuperNerdText
+VermilionCitySailorScript:
+	jumptextfaceplayer VermilionCitySailorText
 
 VermilionSnorlax:
 	opentext
@@ -186,7 +186,7 @@ VermilionMachopText2:
 	cont "the ground flat."
 	done
 
-VermilionCitySuperNerdText:
+VermilionCitySailorText:
 	text "There are eight"
 	line "GYMS in KANTO."
 
@@ -389,7 +389,7 @@ VermilionCity_MapEvents:
 	object_event 18, 11, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
 	object_event 23,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
 	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
-	object_event 14, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
+	object_event 14, 16, SPRITE_SAILOR, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionCitySailorScript, -1
 	object_event 34,  8, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
 	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1
 	object_event 12,  7, SPRITE_FAT_GUY, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, OlivineDoubleEdgeGuyScript, -1

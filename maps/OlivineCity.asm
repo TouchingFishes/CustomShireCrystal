@@ -147,6 +147,7 @@ OlivineCityTropiusGift:
 	end
 
 OlivineTropius:
+	;cry MOLTRES
 	jumptext OlivineCityTropiusText
 
 OlivineCityRivalApproachesTopMovement:
@@ -354,7 +355,7 @@ OlivineCityAlreadyGotTropiusText:
 	done
 	
 OlivineCityTropiusText:
-	text "TROOOOOOOO!"
+	text "TROPIUS: Troooo!"
 	done
 
 OlivineCity_MapEvents:

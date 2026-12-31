@@ -250,15 +250,15 @@ DEF TM01 EQU const_value
 	add_tm DYNAMICPUNCH ; 0400 cianwoood gym 
 	add_tm SWEET_SCENT  ; 0401 route 34 forest gate (swap with bullet_seed)			
 	add_tm WATER_PULSE  ; 0402 route 32, route 4
-	add_tm SUBSTITUTE   ; 0403 challengers cave
+	add_tm SUBSTITUTE   ; 0403 challengers cave + goldenrod undergound dealer
 	add_tm ROAR         ; 0404 route 32
 	add_tm TOXIC        ; 0405 fuchsia gym
 	add_tm ZAP_CANNON   ; 0406 power plant 		
-	add_tm SLEEP_TALK   ; 0407 goldenrod underground 	
+	add_tm SLEEP_TALK   ; 0407 goldenrod underground + goldenrod undergound dealer	
 	add_tm BULLET_SEED  ; 0408 route 35 					
 	add_tm HIDDEN_POWER ; 0409 lake of rage + celadon mart		
 	add_tm SUNNY_DAY    ; 040A radio tower 3 + celadon mart		
-	add_tm TAUNT        ; 040B 
+	add_tm TAUNT        ; 040B goldenrod undergound dealer
 	add_tm HAIL         ; 040C dark cave black thorn entrance
 	add_tm BLIZZARD     ; 040D goldenrod game corner
 	add_tm HYPER_BEAM   ; 040E goldenrod game corner
@@ -273,7 +273,7 @@ DEF TM01 EQU const_value
 	add_tm DRAGONBREATH ; 0417 blackthorn / dragons den
 	add_tm THUNDER      ; 0418 goldenrod game corner
 	add_tm EARTHQUAKE   ; 0419 victory road
-	add_tm RETURN       ; 041A goldenrod dept store return guy
+	add_tm RETURN       ; 041A goldenrod dept store return guy + goldenrod undergound dealer
 	add_tm DIG          ; 041B national park
 	add_tm PSYCHIC_M    ; 041C mr. psychic + celadon game corner
 	add_tm SHADOW_BALL  ; 041D ecruteak gym
@@ -292,11 +292,11 @@ DEF TM01 EQU const_value
 	add_tm FACADE       ; 042A lake of rage + route 44
 	add_tm REST         ; 042B ice path + route 39 farmhouse
 	add_tm ATTRACT      ; 042C goldenrod gym
-	add_tm THIEF        ; 042D team rocket base
+	add_tm THIEF        ; 042D team rocket base + goldenrod undergound dealer
 	add_tm STEEL_WING   ; 042E rock tunnel + steel wing house
 	add_tm FIRE_PUNCH   ; 042F goldenrod mart
 	add_tm FURY_CUTTER  ; 0430 azalea gym
-	add_tm NIGHTMARE    ; 0431 route 31
+	add_tm NIGHTMARE    ; 0431 route 31 + goldenrod undergound dealer
 	add_tm BRICK_BREAK  ; 0432 celadon mart
 	add_tm SKILL_SWAP   ; 0433
 	add_tm GRASS_KNOT   ; 0434 route 6
@@ -318,7 +318,7 @@ DEF TM01 EQU const_value
 	add_tm SHEER_COLD   ; 0444 seafoam islands b3f
 	add_tm THUNDER_WAVE ; 0445 blackthorn city
 	add_tm RAZOR_WIND   ; 0446 route 21
-	add_tm CURSE        ; 0447 celadon mansion curse guy
+	add_tm CURSE        ; 0447 celadon mansion curse guy + goldenrod undergound dealer
 	add_tm DOUBLE_EDGE  ; 0448 vermilion city
 	add_tm DRAGON_CLAW  ; 0449 challengers cave
 	add_tm OVERHEAT     ; 044A blaine

@@ -2057,6 +2057,28 @@ SchoolboyGroup:
 	dw ZAP_CANNON, THUNDER_WAVE, LOCK_ON, SWIFT
 	db -1 ; end
 
+	next_list_item ; SCHOOLBOY (25)
+	db "MORI@", TRAINERTYPE_MOVES
+	db 75
+	dw ALTARIA
+	dw DRAGON_CLAW, FLAMETHROWER, EARTHQUAKE, AERIAL_ACE
+	db 77
+	dw DUSCLOPS
+	dw ICE_BEAM, EARTHQUAKE, SHADOW_PUNCH, THUNDERPUNCH
+	db 75
+	dw CLAYDOL
+	dw PSYCHIC_M, ANCIENTPOWER, ICE_BEAM, EARTHQUAKE
+	db 77
+	dw MILOTIC
+	dw DRAGON_PULSE, SURF, ICE_BEAM, RECOVER
+	db 77
+	dw HOUNDOOM
+	dw FLAMETHROWER, CRUNCH, SHADOW_BALL, SLUDGE_BOMB
+	db 79
+	dw CRADILY
+	dw GIGA_DRAIN, ANCIENTPOWER, SLUDGE_BOMB, RECOVER
+	db -1 ; end
+
 	end_list_items
 
 BirdKeeperGroup:
@@ -3002,7 +3024,7 @@ AceTrainerFGroup:
 	db "JENN@", TRAINERTYPE_NORMAL
 	db 34 ;24
 	dw STARYU
-	db 36 ;36
+	db 36 ;26
 	dw STARMIE
 	db -1 ; end
 
@@ -3641,10 +3663,11 @@ GruntMGroup:
 	dw ZUBAT
 	db -1 ; end
 
-	next_list_item ; GRUNTM (28) ROCKET HIDEOUT
-	db "GRUNT@", TRAINERTYPE_NORMAL
-	db 28 ;19
-	dw RATICATE
+	next_list_item ; GRUNTM (28) ROCKET HIDEOUT password grunt
+	db "GRUNT@", TRAINERTYPE_MOVES
+	db 29 ;19
+	dw ELECTABUZZ
+	dw THUNDERPUNCH, REFLECT, LIGHT_SCREEN, BRICK_BREAK
 	db -1 ; end
 
 	next_list_item ; GRUNTM (29) SLOWPOKE WELL
@@ -4504,12 +4527,8 @@ SwimmerMGroup:
 
 	next_list_item ; SWIMMERM (13)
 	db "TONY@", TRAINERTYPE_NORMAL
-	db 13
-	dw STARYU
-	db 18
-	dw STARMIE
-	db 16
-	dw HORSEA
+	db 22
+	dw CARVANHA
 	db -1 ; end
 
 	next_list_item ; SWIMMERM (14)
@@ -5880,13 +5899,7 @@ FirebreatherGroup:
 	dw MAGMAR
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (2)
-	db "DICK@", TRAINERTYPE_NORMAL
-	db 17
-	dw CHARMELEON
-	db -1 ; end
-
-	next_list_item ; FIREBREATHER (3) seafoam island b1f
+	next_list_item ; FIREBREATHER (2) seafoam island b1f
 	db "NED@", TRAINERTYPE_NORMAL
 	db 62
 	dw NINETALES
@@ -5896,7 +5909,7 @@ FirebreatherGroup:
 	dw TYPHLOSION
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (4) rock tunnel
+	next_list_item ; FIREBREATHER (3) rock tunnel
 	db "BURT@", TRAINERTYPE_NORMAL
 	db 56 ;new mon
 	dw TORKOAL
@@ -5906,7 +5919,7 @@ FirebreatherGroup:
 	dw WEEZING
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (5)
+	next_list_item ; FIREBREATHER (4)
 	db "BILL@", TRAINERTYPE_NORMAL
 	db 6
 	dw KOFFING
@@ -5914,7 +5927,7 @@ FirebreatherGroup:
 	dw KOFFING
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (6)
+	next_list_item ; FIREBREATHER (5)
 	db "WALT@", TRAINERTYPE_NORMAL
 	db 13 ;11
 	dw MAGMAR
@@ -5922,13 +5935,13 @@ FirebreatherGroup:
 	dw MAGMAR
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (7)
+	next_list_item ; FIREBREATHER (6)
 	db "RAY@", TRAINERTYPE_NORMAL
 	db 9
 	dw VULPIX
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (8)
+	next_list_item ; FIREBREATHER (7)
 	db "LYLE@", TRAINERTYPE_NORMAL
 	db 28
 	dw KOFFING
@@ -6184,7 +6197,7 @@ ExecutiveMGroup:
 	dw FIRE_PUNCH, THUNDERPUNCH, BRICK_BREAK, PSYCHIC_M
 	db 40 ;new mon
 	dw NIDOKING
-	dw X_SCISSOR, ROCK_SLIDE, BRICK_BREAK, VICEGRIP
+	dw X_SCISSOR, MOVE_SWAGGER, BRICK_BREAK, VICEGRIP
 	db 43 ;new mon
 	dw GRIMMSNARL
 	dw REVENGE, FAINT_ATTACK, FIRE_PUNCH, ICE_PUNCH
@@ -6234,6 +6247,18 @@ ExecutiveMGroup:
 	db 29 ;new mon
 	dw ARIADOS
 	db 31 ;22
+	dw PERSIAN
+	db -1 ; end
+
+	next_list_item ; EXECUTIVEM (5) ARCHER ROCKET HIDEOUT 6 badges
+	db "EXECUTIVE@", TRAINERTYPE_NORMAL
+	db 35
+	dw MURKROW
+	db 35
+	dw QWILFISH
+	db 35
+	dw ARIADOS
+	db 37
 	dw PERSIAN
 	db -1 ; end
 
@@ -6911,7 +6936,7 @@ ExecutiveFGroup:
 	db 37 ;new mon
 	dw LICKITUNG
 	dw STOMP, ICE_PUNCH, SUPERSONIC, FIRE_PUNCH
-	db 40 ;32
+	db 41 ;32
 	dw HONCHKROW
 	dw FLY, FAINT_ATTACK, HEAT_WAVE, MUD_SLAP
 	db -1 ; end
@@ -6928,6 +6953,22 @@ ExecutiveFGroup:
 	dw LICKITUNG
 	dw STOMP, ICE_PUNCH, SUPERSONIC, FIRE_PUNCH
 	db 33 ;25
+	dw HONCHKROW
+	dw FLY, PURSUIT, HAZE, MUD_SLAP
+	db -1 ; end
+
+	next_list_item ; EXECUTIVEF (3) ROCKET HIDEOUT 6 BADGES
+	db "EXECUTIVE@", TRAINERTYPE_MOVES
+	db 37 ;23
+	dw ARBOK
+	dw WRAP, LEER, POISON_STING, BITE
+	db 35 ;23
+	dw VILEPLUME
+	dw SLASH, SPORE, CUT, GIGA_DRAIN
+	db 35 ;23
+	dw LICKITUNG
+	dw STOMP, ICE_PUNCH, SUPERSONIC, FIRE_PUNCH
+	db 38 ;25
 	dw HONCHKROW
 	dw FLY, PURSUIT, HAZE, MUD_SLAP
 	db -1 ; end
@@ -8204,7 +8245,7 @@ GideonGroup:
 
 DragonTamerGroup:
 	next_list_item ; DRAGON_TAMER (1)
-	db "KEEGAN@", TRAINERTYPE_NORMAL
+	db "DRAKE@", TRAINERTYPE_NORMAL
 	db 53
 	dw YANMEGA
 	db -1 ; end

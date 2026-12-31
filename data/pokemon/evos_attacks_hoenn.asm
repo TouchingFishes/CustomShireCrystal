@@ -2070,24 +2070,25 @@ RaelicEvosAttacks:
 	evolve EVOLVE_LEVEL, 50, ROMUSHU
 	db 0 ; no more evolutions
 	dbw 1, HARDEN
-	dbw 5, CONFUSION
+	dbw 5, BIDE
 	dbw 9, DEFENSE_CURL
 	dbw 17, HEADBUTT
 	dbw 21, AMNESIA
-	dbw 25, MAGICAL_LEAF
+	dbw 27, MAGICAL_LEAF
 	dbw 33, DRAGONBREATH
-	dbw 37, MAGIC_COAT
-	dbw 41, WOOD_HAMMER
-	dbw 49, DRAGON_PULSE
+	dbw 38, MAGIC_COAT
+	dbw 44, WOOD_HAMMER
+	dbw 52, DRAGON_PULSE
+	dbw 57, REST
+	dbw 65, MUD_SHOT ;EARTH_POWER
 	db 0 ; no more level-up moves
 
 RomushuEvosAttacks:
 	evolve EVOLVE_LEVEL, 64, FUSANG
 	db 0 ; no more evolutions
-	dbw 1, CONFUSION
 	dbw 1, HEADBUTT
 	dbw 1, DEFENSE_CURL
-	dbw 5, CONFUSION
+	dbw 5, BIDE
 	dbw 9, DEFENSE_CURL
 	dbw 17, HEADBUTT
 	dbw 21, AMNESIA

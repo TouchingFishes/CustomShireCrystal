@@ -926,4 +926,7 @@ SeafoamIslandsB3F_Blocks:
 SeafoamIslandsB4F_Blocks:
 	INCBIN "maps/SeafoamIslandsB4F.ablk"
 
+OlivineBay_Blocks:
+	INCBIN "maps/OlivineBay.ablk"
+
 ENDSECTION

@@ -85,7 +85,11 @@ RedGyarados:
 	pause 15
 	cry GYARADOS
 	closetext
-	loadwildmon GYARADOS, 30
+	;level scaling
+	readvar VAR_BADGES
+	ifequal 5, .Normal
+	ifequal 6, .Higher
+	loadwildmon GYARADOS, 38
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle
 	ifequal LOSE, .NotBeaten
@@ -103,6 +107,22 @@ RedGyarados:
 	setscene 0 ; Lake of Rage does not have a scene variable
 	appear LAKEOFRAGE_LANCE
 	end
+
+.Normal:
+	loadwildmon GYARADOS, 30
+	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
+	startbattle
+	ifequal LOSE, .NotBeaten
+	disappear LAKEOFRAGE_GYARADOS
+	sjump .NotBeaten
+
+.Higher:
+	loadwildmon GYARADOS, 34
+	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
+	startbattle
+	ifequal LOSE, .NotBeaten
+	disappear LAKEOFRAGE_GYARADOS
+	sjump .NotBeaten
 
 LakeOfRageGrampsScript:
 	faceplayer

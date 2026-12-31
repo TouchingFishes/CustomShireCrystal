@@ -198,6 +198,7 @@ DEF KRIS EQU __trainer_class__
 	const ALAN5
 	const CHAD4
 	const CHAD5
+	const MORI
 
 	trainerclass BIRD_KEEPER ; 18
 	const ROD
@@ -452,7 +453,7 @@ DEF KRIS EQU __trainer_class__
 	const PATON
 	const DARYL
 	const WALTER ; unused
-	const TONY ; unused
+	const TONY
 	const JEROME
 	const TUCKER
 	const RICK ; unused
@@ -590,7 +591,6 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass FIREBREATHER ; 30
 	const OTIS
-	const DICK ; unused
 	const NED
 	const BURT
 	const BILL
@@ -625,6 +625,7 @@ DEF KRIS EQU __trainer_class__
 	const EXECUTIVEM_2
 	const EXECUTIVEM_3
 	const EXECUTIVEM_4
+	const EXECUTIVEM_5
 
 	trainerclass PSYCHIC_T ; 34
 	const NATHAN
@@ -698,6 +699,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass EXECUTIVEF ; 37
 	const EXECUTIVEF_1
 	const EXECUTIVEF_2
+	const EXECUTIVEF_3
 
 	trainerclass SAGE ; 38
 	const CHOW
@@ -846,7 +848,7 @@ DEF KRIS EQU __trainer_class__
 	const GIDEON1
 
 	trainerclass DRAGON_TAMER ; 4e
-	const KEEGAN
+	const DRAKE ; unused
 	const KARL
 	const OZ
 	const JEB

@@ -122,9 +122,10 @@ ENDM
 	connection north, Route35, ROUTE_35, 5
 	connection south, Route34, ROUTE_34, 5
 
-	map_attributes OlivineCity, OLIVINE_CITY, $35, NORTH | WEST
+	map_attributes OlivineCity, OLIVINE_CITY, $35, NORTH | WEST | EAST
 	connection north, Route39, ROUTE_39, 5
 	connection west, Route40, ROUTE_40, 7
+	connection east, OlivineBay, OLIVINE_BAY, 4
 
 	map_attributes EcruteakCity, ECRUTEAK_CITY, $05, SOUTH | WEST | EAST
 	connection south, Route37, ROUTE_37, 5
@@ -378,6 +379,9 @@ ENDM
 	map_attributes CherrygroveBay, CHERRYGROVE_BAY, $35, WEST | EAST
 	connection west, Route32, ROUTE_32, -18
 	connection east, CherrygroveCity, CHERRYGROVE_CITY, 0
+
+	map_attributes OlivineBay, OLIVINE_BAY, $35, WEST
+	connection west, OlivineCity, OLIVINE_CITY, -4
 
 	map_attributes Route23, ROUTE_23, $0f, 0
 	map_attributes SproutTower1F, SPROUT_TOWER_1F, $00, 0

@@ -95,7 +95,13 @@ RocketBaseBossFScript:
 	applymovement TEAMROCKETBASEB2F_ROCKET_GIRL, RocketBaseBossFBattlesPlayerMovement
 	winlosstext RocketBaseBossWinText, 0
 	setlasttalked TEAMROCKETBASEB2F_ROCKET_GIRL
+	readvar VAR_BADGES
+	if_greater_than 5, .Stronger
 	loadtrainer EXECUTIVEF, EXECUTIVEF_2
+	sjump .Battle
+.Stronger:
+	loadtrainer EXECUTIVEF, EXECUTIVEF_3
+.Battle:
 	startbattle
 	disappear TEAMROCKETBASEB2F_DRAGON
 	setevent EVENT_TEAM_ROCKET_BASE_B2F_EXECUTIVE
