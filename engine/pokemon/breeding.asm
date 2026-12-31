@@ -158,15 +158,14 @@ CheckBreedmonCompatibility:
 
 
 DoEggStep::
+; Takes egg cycles off the party's eggs until one is ready to hatch (then nz).
 	ld a, [wPartyCount]
 	and a
 	ret z
 
-	; TODO: Breeding Cycles for Flame Body/Magama Armor
-
+	call GetEggCyclesToSubtract
 	ld de, wPartySpecies
 	ld hl, wPartyMon1Happiness
-	ld c, 0
 .loop
 	ld a, [de]
 	inc de
@@ -174,10 +173,15 @@ DoEggStep::
 	ret z
 	cp EGG
 	jr nz, .next
-	dec [hl]
-	jr nz, .next
-	ld a, 1
+	ld a, [hl]
+	sub b
+	jr nc, .got_cycles
+	xor a
+.got_cycles
+	ld [hl], a
 	and a
+	jr nz, .next
+	inc a ; nz
 	ret
 
 .next
@@ -186,6 +190,36 @@ DoEggStep::
 	add hl, de
 	pop de
 	jr .loop
+
+GetEggCyclesToSubtract:
+; b = egg cycles per 256 steps: 2 if a party mon that isn't an Egg has Flame
+; Body or Magma Armor (as in Emerald), else 1
+	ld b, 1
+	ld de, wPartySpecies
+	ld hl, wPartyMon1Personality
+.loop
+	ld a, [de]
+	inc de
+	cp -1
+	ret z
+	cp EGG
+	jr z, .next
+	ld c, a
+	call GetAbility
+	cp FLAME_BODY
+	jr z, .found
+	cp MAGMA_ARMOR
+	jr z, .found
+.next
+	push de
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	pop de
+	jr .loop
+
+.found
+	inc b
+	ret
 
 OverworldHatchEgg::
 	call ReanchorMap
@@ -390,54 +424,74 @@ HatchEggs:
 	text_end
 
 InitEggMoves:
+; Same order as Emerald: first the father's moves that are egg moves of the egg
+; species, then his TM/HM moves the egg can learn, then the egg's level-up
+; moves that both parents know. A full moveset drops its first move for each
+; new one.
+	ld bc, CheckEggMoveList
+	call .Pass
+	ld bc, CheckTMHMMoveList
+	call .Pass
+	ld bc, CheckSharedLevelUpMove
+	; fallthrough
+
+.Pass:
+; bc = the check: carry if the move at de qualifies (preserves bc and de)
+	push bc
 	call GetHeritableMoves
+	pop bc
 	ld d, h
 	ld e, l
-	ld b, NUM_MOVES
+	ld a, NUM_MOVES
 .loop
+	push af
 	ld a, [de]
 	and a
-	ret z
-	ld hl, wEggMonMoves
-	ld c, NUM_MOVES
-.next
-	ld a, [de]
-	cp [hl]
-	jr z, .skip
-	inc hl
-	dec c
-	jr nz, .next
-	call GetEggMove
+	jr z, .done
+	call EggKnowsMove
+	jr z, .next
+	ld h, b
+	ld l, c
+	call _hl_
 	call c, LoadEggMove
-; fallthrough
-.skip
+.next
 	inc de
-	dec b
+	pop af
+	dec a
 	jr nz, .loop
 	ret
 
-GetEggMove:
+.done
+	pop af
+	ret
+
+EggKnowsMove:
+; z if the egg already knows move a. Preserves a, bc, de and hl.
+	push hl
+	push bc
+	ld hl, wEggMonMoves
+	ld c, NUM_MOVES
+.loop
+	cp [hl]
+	jr z, .done
+	inc hl
+	dec c
+	jr nz, .loop
+	inc c ; nz
+.done
+	pop bc
+	pop hl
+	ret
+
+CheckEggMoveList:
+; carry if the move at de is an egg move of the egg species.
+; Preserves bc and de.
 	push bc
 	push de
-	call GetBreedmonMovePointer
-	ld b, NUM_MOVES
 	ld a, [de]
-	ld c, a
-.breedmon_loop
-	ld a, [hli]
-	and a
-	jr z, .not_breedmon
-	cp c
-	jr z, .breedmon_found
-	dec b
-	jr nz, .breedmon_loop
-.not_breedmon
-
-	ld a, c
 	call GetMoveIndexFromID
 	ld d, h
 	ld e, l
-.not_learnset_move
 	ld a, [wEggMonSpecies]
 	call GetPokemonIndexFromID
 	ld b, h
@@ -445,53 +499,100 @@ GetEggMove:
 	ld hl, EggMovePointers
 	ld a, BANK(EggMovePointers)
 	call LoadDoubleIndirectPointer
-.egg_move_loop
+.loop
 	push hl
 	call GetFarWord
 	ld a, h
 	and l
-	ld c, a
+	ld c, a ; $ff at the -1 end marker
 	ld a, h
 	cp d
-	jr nz, .no_egg_match
+	jr nz, .no_match
 	ld a, l
 	cp e
-.no_egg_match
+.no_match
 	pop hl
-	jr z, .is_egg_move
+	jr z, EggMoveCheckPassed
 	inc hl
 	inc hl
 	ld a, b
 	inc c
-	jr nz, .egg_move_loop
+	jr nz, .loop
+	jr EggMoveCheckFailed
 
-	ld bc, TMHMMoves
-.tmhm_loop
+CheckTMHMMoveList:
+; carry if the move at de is a TM or HM move the egg species can learn. Tutor
+; moves don't count, as in Emerald. Preserves bc and de.
+	push bc
+	push de
+	ld a, [de]
+	call GetMoveIndexFromID
+	ld d, h
+	ld e, l
+	ld hl, TMHMMoves
+	assert NUM_TMS + NUM_HMS < $100
+	ld b, NUM_TMS + NUM_HMS
+.loop
+	push hl
 	ld a, BANK(TMHMMoves)
-	ld h, b
-	ld l, c
 	call GetFarWord
 	ld a, h
-	and l
-	jr z, .done
-	inc bc
-	inc bc
-	ld a, h
 	cp d
-	jr nz, .tmhm_loop
+	jr nz, .no_match
 	ld a, l
 	cp e
-	jr nz, .tmhm_loop
+.no_match
+	pop hl
+	jr z, .found
+	inc hl
+	inc hl
+	dec b
+	jr nz, .loop
+	jr EggMoveCheckFailed
+
+.found
 	pop de
-	ld a, [de]
 	push de
+	ld a, [de]
 	ld [wPutativeTMHMMove], a
 	predef CanLearnTMHMMove
-	xor a
-	cp c ;will carry if non-zero
-	jr .done
+	ld a, c
+	and a
+	jr z, EggMoveCheckFailed
+	; fallthrough
 
-.breedmon_found
+EggMoveCheckPassed:
+	pop de
+	pop bc
+	scf
+	ret
+
+EggMoveCheckFailed:
+	pop de
+	pop bc
+	and a
+	ret
+
+CheckSharedLevelUpMove:
+; carry if the mother knows the move at de too and it's a level-up move of the
+; egg species. Preserves bc and de.
+	push bc
+	push de
+	call GetBreedmonMovePointer ; hl = the mother's moves
+	ld a, [de]
+	ld c, a
+	ld b, NUM_MOVES
+.mother_loop
+	ld a, [hli]
+	and a
+	jr z, EggMoveCheckFailed
+	cp c
+	jr z, .mother_knows_it
+	dec b
+	jr nz, .mother_loop
+	jr EggMoveCheckFailed
+
+.mother_knows_it
 	call GetMoveIndexFromID
 	ld d, h
 	ld e, l
@@ -508,8 +609,9 @@ GetEggMove:
 	call GetFarByte
 	inc hl
 	and a
-	jr z, .not_learnset_move
+	jr z, EggMoveCheckFailed
 	push hl
+	ld a, b
 	call GetFarWord
 	ld a, l
 	cp e
@@ -520,17 +622,18 @@ GetEggMove:
 	jr nz, .learnset_loop
 	cp d
 	jr nz, .learnset_loop
-.is_egg_move
-	scf
-.done
-	pop de
-	pop bc
-	ret
+	jr EggMoveCheckPassed
 
 LoadEggMove:
+; Adds the move at de to the egg's moveset. Preserves bc and de.
+	ld a, [de]
+	; fallthrough
+
+AddEggMove:
+; Adds move a to the egg's moveset; a full moveset drops its first move.
+; Preserves bc and de.
 	push de
 	push bc
-	ld a, [de]
 	ld b, a
 	ld hl, wEggMonMoves
 	ld c, NUM_MOVES
@@ -559,6 +662,30 @@ LoadEggMove:
 	predef FillPP
 	pop bc
 	pop de
+	ret
+
+GiveVoltTackleIfLightBall:
+; As in Emerald, a Pichu egg knows Volt Tackle if either parent holds a Light Ball
+	ld a, [wEggMonSpecies]
+	call GetPokemonIndexFromID
+	cphl16 PICHU
+	ret nz
+	ld a, [wBreedMon1Item]
+	call .IsLightBall
+	jr z, .give
+	ld a, [wBreedMon2Item]
+	call .IsLightBall
+	ret nz
+.give
+	ld hl, VOLT_TACKLE
+	call GetMoveIDFromIndex
+	call EggKnowsMove
+	ret z
+	jr AddEggMove
+
+.IsLightBall:
+	call GetItemIndexFromID
+	cphl16 LIGHT_BALL
 	ret
 
 GetHeritableMoves:

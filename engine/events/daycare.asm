@@ -477,7 +477,7 @@ DayCare_GiveEgg:
 	rst AddNTimes
 	ld b, h
 	ld c, l
-	ld hl, MON_OT_ID + 1
+	ld hl, MON_EVS - 1
 	add hl, bc
 	push hl
 	ld hl, MON_MAXHP
@@ -540,14 +540,9 @@ DayCare_GenerateEgg:
 	ld hl, wEggMonOT
 	ld bc, NAME_LENGTH
 	rst ByteFill
-	ld a, [wBreedMon1IVs]
-	ld [wTempMonIVs], a
-	ld a, [wBreedMon1IVs + 1]
-	ld [wTempMonIVs + 1], a
-	ld a, [wBreedMon1IVs + 2]
-	ld [wTempMonIVs + 2], a
-	ld a, [wBreedMon1IVs + 3]
-	ld [wTempMonIVs + 3], a
+	; GetGender reads wTempMonGender
+	ld a, [wBreedMon1Gender]
+	ld [wTempMonGender], a
 	ld a, [wBreedMon1Species]
 	ld [wCurPartySpecies], a
 	ld a, TEMPMON
@@ -600,6 +595,7 @@ DayCare_GenerateEgg:
 	ld [wSkipMovesBeforeLevelUp], a
 	predef FillMoves
 	call InitEggMoves
+	call GiveVoltTackleIfLightBall
 	ld hl, wEggMonID
 	ld a, [wPlayerID]
 	ld [hli], a
@@ -752,7 +748,7 @@ GetParentAddr:
 	pop bc
 	ret
 
-InheritIV: ; TODO actually adapt this for IVs
+InheritIV:
 ; Inherit IV e (0=HP, 1=Atk, 2=Def, 3=Speed, 4=Sp.Atk, 5=Sp.Def)
 ; from parent IVs in hl. Returns nz if we can't inherit anything else.
 ; b: inheritance counts left, c: already inherited bitfield
@@ -766,7 +762,7 @@ InheritIV: ; TODO actually adapt this for IVs
 	; Have we inherited every stat?
 	ld a, c
 	cp %111111
-	jmp z, .cant_inherit_any_more
+	jr z, .cant_inherit_any_more
 
 	; Have we already inherited the given stat?
 	push de
@@ -790,19 +786,14 @@ InheritIV: ; TODO actually adapt this for IVs
 	dec b
 
 	; Inherit the stat
-	; inc/dec doesn't alter carry flag
 	; IVs are stored as %0SSa_aaaa, %sssd_dddd, %0HHt_tttt, %hhhf_ffff
 	; Hh=HP, a=Atk, d=Def, Ss=Speed, t=SpAtk, f=SpDef
 	ld a, e
 	push de
 	push hl
-	ld de, wEggMonIVs
-	bit 0, a ; Test if a is odd
+	ld de, wEggMonIVs ; the getters below read the parent's IVs at hl
 	push de
-	; current HL is Parent, DE is Egg, if a is odd, swap
-	call nz, SwapHLDE
-	inc a
-	dec a
+	and a
 	jr z, .HP
 	dec a
 	jr z, .Atk

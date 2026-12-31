@@ -9,24 +9,26 @@ OddEggProbabilities:
 ; entries correspond to OddEggs (below)
 	table_width 2
 DEF prob_total = 0
+; Odd Eggs are special: 20% are shiny (14% in Crystal), with the same share
+; of each species. The second entry of each pair is the shiny one.
 ; Pichu
-	prob 8
-	prob 1
+	prob 7
+	prob 2
 ; Cleffa
-	prob 16
-	prob 3
+	prob 15
+	prob 4
 ; Igglybuff
-	prob 16
-	prob 3
+	prob 15
+	prob 4
 ; Smoochum
-	prob 14
-	prob 2
+	prob 13
+	prob 3
 ; Magby
-	prob 10
-	prob 2
+	prob 9
+	prob 3
 ; Elekid
-	prob 12
-	prob 2
+	prob 11
+	prob 3
 ; Tyrogue
 	prob 10
 	prob 1
@@ -76,8 +78,8 @@ OddEggs:
 	dw 02048 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 30, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -98,8 +100,8 @@ OddEggs:
 	dw 00256 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 30, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -120,8 +122,8 @@ OddEggs:
 	dw 04096 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -142,8 +144,8 @@ OddEggs:
 	dw 00768 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -164,8 +166,8 @@ OddEggs:
 	dw 04096 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 15, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -186,8 +188,8 @@ OddEggs:
 	dw 00768 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 15, 20, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -208,8 +210,8 @@ OddEggs:
 	dw 03584 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 30, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -230,8 +232,8 @@ OddEggs:
 	dw 00512 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 30, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -252,8 +254,8 @@ OddEggs:
 	dw 02560 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 25, 10, 0, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -274,8 +276,8 @@ OddEggs:
 	dw 00512 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 25, 10, 0, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -296,8 +298,8 @@ OddEggs:
 	dw 03072 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 30, 30, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -318,8 +320,8 @@ OddEggs:
 	dw 00512 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 30, 30, 10, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -340,8 +342,8 @@ OddEggs:
 	dw 02560 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 0, 0, 0, 0, 0, 0 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db 0, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 10, 0, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data
@@ -362,8 +364,8 @@ OddEggs:
 	dw 00256 ; OT ID
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
-	ivs 16, 4, 20, 20, 20, 20 ; IVs
-	db 0, 0 ; padding
+	ivs 0, 0, 0, 0, 0, 0 ; IVs (rolled: 24-31 each)
+	db SHINY_MASK, 0 ; Personality (ability slot and gender are rolled)
 	db 35, 10, 0, 0 ; PP
 	db 20 ; Step cycles to hatch
 	db 0, 0, 0, 0 ; Pokerus, Caught data

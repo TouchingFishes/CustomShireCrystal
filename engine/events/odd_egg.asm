@@ -78,6 +78,39 @@ _GiveOddEgg:
 	dec c
 	jr nz, .move_loop
 
+	; Odd Eggs are special: every IV is 24-31. In the ivs macro's layout,
+	; ivs 24, 24, 24, 24, 24, 24 is $78, $18, $78, $18, and bit 7 of bytes
+	; 0 and 2 is unused.
+	ld hl, wOddEggIVs
+	call Random
+	and %00000111
+	or %01111000
+	ld [hli], a
+	call Random
+	or %00011000
+	ld [hli], a
+	call Random
+	and %00000111
+	or %01111000
+	ld [hli], a
+	call Random
+	or %00011000
+	ld [hli], a
+	; ability slot (the shiny entries already set the shiny bit)
+	call Random
+	and ABILITY_SLOT_2
+	or [hl]
+	ld [hli], a
+	; gender, from the species' gender ratio
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, [wOddEggSpecies]
+	ld [wCurPartySpecies], a
+	call Random
+	farcall SetGenderFromRatio
+	pop af
+	ld [wCurPartySpecies], a
+
 	push hl
 	ld hl, EGG_TICKET
 	call GetItemIDFromIndex
