@@ -954,8 +954,23 @@ DoRepelStep:
 	ld [wRepelEffect], a
 	ret nz
 
+	; offer another Repel of the kind that wore off, if the PACK has one
+	ld a, [wRepelType]
+	and a
+	jr z, .wore_off
+	ld l, a
+	ld h, 0
+	call GetItemIDFromIndex
+	ld [wCurItem], a
+	ld hl, wNumItems
+	call CheckItem
+	ld a, BANK(UseAnotherRepelScript)
+	ld hl, UseAnotherRepelScript
+	jr c, .got_script
+.wore_off
 	ld a, BANK(RepelWoreOffScript)
 	ld hl, RepelWoreOffScript
+.got_script
 	call CallScript
 	scf
 	ret

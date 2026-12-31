@@ -1739,6 +1739,12 @@ UseRepel:
 
 	ld a, b
 	ld [wRepelEffect], a
+	; remember which Repel it was, for the "use another?" prompt (DoRepelStep)
+	assert HIGH(REPEL) == 0 && HIGH(SUPER_REPEL) == 0 && HIGH(MAX_REPEL) == 0
+	ld a, [wCurItem]
+	call GetItemIndexFromID
+	ld a, l
+	ld [wRepelType], a
 	jmp UseItemText
 
 RepelUsedEarlierIsStillInEffectText:

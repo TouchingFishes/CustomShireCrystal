@@ -2944,7 +2944,8 @@ wUnusedTwoDayTimerOn:: db
 wUnusedTwoDayTimer:: db
 wUnusedTwoDayTimerStartDate:: db
 wMobileOrCable_LastSelection:: db
-	ds 9
+wRepelType:: db ; low byte of the item index of the last Repel used (0 = none)
+	ds 8
 wBuenasPassword:: db
 wBlueCardBalance:: db
 wDailyRematchFlags:: ds 4
