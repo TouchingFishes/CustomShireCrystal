@@ -1666,15 +1666,7 @@ SECTION UNION "Miscellaneous WRAM 1", WRAMX
 
 ; mart items
 wMartItem1BCD:: ds 3
-wMartItem2BCD:: ds 3
-wMartItem3BCD:: ds 3
-wMartItem4BCD:: ds 3
-wMartItem5BCD:: ds 3
-wMartItem6BCD:: ds 3
-wMartItem7BCD:: ds 3
-wMartItem8BCD:: ds 3
-wMartItem9BCD:: ds 3
-wMartItem10BCD:: ds 3
+	ds 3 * (MAX_MART_ITEMS - 1) ; prices of the other items
 
 
 SECTION UNION "Miscellaneous WRAM 1", WRAMX
@@ -2074,7 +2066,7 @@ wUsingItemWithSelect:: db
 UNION
 ; mart data
 wCurMartCount:: db
-wCurMartItems:: ds 15
+wCurMartItems:: ds MAX_MART_ITEMS + 1 ; + -1 terminator
 
 NEXTU
 ; elevator data

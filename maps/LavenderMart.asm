@@ -10,7 +10,7 @@ LavenderMart_MapScripts:
 
 LavenderMartClerkScript:
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_LAVENDER
+	pokemart MARTTYPE_BADGE, MART_LAVENDER
 	closetext
 	end
 

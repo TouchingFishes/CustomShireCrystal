@@ -53,28 +53,17 @@ MartCherrygroveDex:
 	dw AWAKENING
 
 MartViolet:
-	db 10 ; # items
-	dw POKE_BALL
-	dw POTION
-	dw ESCAPE_ROPE
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 4 ; # items
 	dw X_DEFEND
 	dw X_ATTACK
 	dw X_SPEED
 	dw FLOWER_MAIL
 
 MartAzalea:
-	db 9 ; # items
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 2 ; # items
 	dw CHARCOAL
-	dw POKE_BALL
-	dw POTION
-	dw SUPER_POTION
-	dw ESCAPE_ROPE
-	dw REPEL
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
 	dw FLOWER_MAIL
 
 MartCianwood:
@@ -153,29 +142,13 @@ MartGoldenrod5F4:
 	dw TM_ROCK_SMASH
 
 MartOlivine:
-	db 9 ; # items
-	dw GREAT_BALL
-	dw SUPER_POTION
-	dw HYPER_POTION
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw ICE_HEAL
-	dw SUPER_REPEL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 1 ; # items
 	dw SURF_MAIL
 
 MartEcruteak:
-	db 10 ; # items
-	dw POKE_BALL
-	dw GREAT_BALL
-	dw POTION
-	dw SUPER_POTION
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw BURN_HEAL
-	dw ICE_HEAL
-	dw REVIVE
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 0 ; # items
 
 MartMahogany1:
 	db 4 ; # items
@@ -185,83 +158,41 @@ MartMahogany1:
 	dw POTION
 
 MartMahogany2:
-	db 9 ; # items
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 2 ; # items
 	dw RAGECANDYBAR
-	dw GREAT_BALL
-	dw SUPER_POTION
-	dw HYPER_POTION
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw SUPER_REPEL
-	dw REVIVE
 	dw FLOWER_MAIL
 
 MartBlackthorn:
-	db 9 ; # items
-	dw GREAT_BALL
-	dw ULTRA_BALL
-	dw HYPER_POTION
-	dw MAX_POTION
-	dw FULL_HEAL
-	dw REVIVE
-	dw MAX_REPEL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 2 ; # items
 	dw X_DEFEND
 	dw X_ATTACK
 
 MartViridian:
-	db 9 ; # items
-	dw ULTRA_BALL
-	dw HYPER_POTION
-	dw FULL_HEAL
-	dw REVIVE
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw BURN_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 1 ; # items
 	dw FLOWER_MAIL
 
 MartPewter:
-	db 7 ; # items
-	dw GREAT_BALL
-	dw SUPER_POTION
-	dw SUPER_REPEL
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw BURN_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 0 ; # items
 
 MartCerulean:
-	db 9 ; # items
-	dw GREAT_BALL
-	dw ULTRA_BALL
-	dw SUPER_POTION
-	dw SUPER_REPEL
-	dw FULL_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 4 ; # items
 	dw X_DEFEND
 	dw X_ATTACK
 	dw DIRE_HIT
 	dw SURF_MAIL
 
 MartLavender:
-	db 8 ; # items
-	dw GREAT_BALL
-	dw POTION
-	dw SUPER_POTION
-	dw MAX_REPEL
-	dw ANTIDOTE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw BURN_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 0 ; # items
 
 MartVermilion:
-	db 8 ; # items
-	dw ULTRA_BALL
-	dw SUPER_POTION
-	dw HYPER_POTION
-	dw REVIVE
-	dw PARLYZ_HEAL
-	dw AWAKENING
-	dw BURN_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 1 ; # items
 	dw LITEBLUEMAIL
 
 MartCeladon2F1:
@@ -288,7 +219,7 @@ MartCeladon2F2:
 	dw PARLYZ_HEAL
 
 MartCeladon3F:
-	db 5 ; # items
+	db 6 ; # items
 	dw TM_HIDDEN_POWER
 	dw TM_BRICK_BREAK
 	dw TM_SUNNY_DAY
@@ -325,22 +256,13 @@ MartCeladon5F2:
 	dw X_SPECIAL
 
 MartFuchsia:
-	db 7 ; # items
-	dw GREAT_BALL
-	dw ULTRA_BALL
-	dw SUPER_POTION
-	dw HYPER_POTION
-	dw FULL_HEAL
-	dw MAX_REPEL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 1 ; # items
 	dw FLOWER_MAIL
 
 MartSaffron:
-	db 8 ; # items
-	dw GREAT_BALL
-	dw ULTRA_BALL
-	dw HYPER_POTION
-	dw MAX_POTION
-	dw FULL_HEAL
+; sold after the badge stock (MARTTYPE_BADGE)
+	db 3 ; # items
 	dw X_ATTACK
 	dw X_DEFEND
 	dw FLOWER_MAIL

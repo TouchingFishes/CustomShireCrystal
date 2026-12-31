@@ -23,10 +23,19 @@ MartTypeDialogs:
 	dw BargainShop
 	dw Pharmacist
 	dw RooftopSale
+	dw BadgeMartDialog
 	assert_table_length NUM_MART_TYPES
 
 MartDialog:
 	ld a, MARTTYPE_STANDARD
+	ld [wMartType], a
+	xor a ; STANDARDMART_HOWMAYIHELPYOU
+	ld [wMartJumptableIndex], a
+	jmp StandardMart
+
+BadgeMartDialog:
+; A standard Poké Mart whose stock grows with the badge count (ReadBadgeMart).
+	ld a, MARTTYPE_BADGE
 	ld [wMartType], a
 	xor a ; STANDARDMART_HOWMAYIHELPYOU
 	ld [wMartJumptableIndex], a
@@ -101,7 +110,7 @@ LoadMartPointer:
 	ld hl, wCurMartCount
 	assert wCurMartCount + 1 == wCurMartItems
 	xor a
-	ld bc, 16
+	ld bc, 1 + MAX_MART_ITEMS + 1
 	rst ByteFill
 	xor a ; STANDARDMART_HOWMAYIHELPYOU
 	ld [wMartJumptableIndex], a
@@ -170,9 +179,9 @@ StandardMart:
 	call VerticalMenu
 	jr c, .quit
 	ld a, [wMenuCursorY]
-	cp $1
+	dec a ; 1?
 	jr z, .buy
-	cp $2
+	dec a ; 2?
 	jr z, .sell
 .quit
 	ld a, STANDARDMART_QUIT
@@ -186,7 +195,14 @@ StandardMart:
 
 .Buy:
 	call ExitMenu
+	ld a, [wMartType]
+	cp MARTTYPE_BADGE
+	jr z, .badge_mart
 	call FarReadMart
+	jr .got_items
+.badge_mart
+	call ReadBadgeMart
+.got_items
 	call BuyMenu
 	and a
 	ld a, STANDARDMART_ANYTHINGELSE
@@ -281,6 +297,93 @@ FarReadMart: ; read mart items (index -> ID conversion)
 	call GetMartItemPrice
 	pop de
 	jr .ReadMartItem
+
+ReadBadgeMart:
+; Read the BadgeMartItems for the current badge count, then the mart's own
+; items at wMartPointer (index -> ID conversion), at most MAX_MART_ITEMS.
+	ld hl, wBadges
+	ld b, NUM_BADGES / 8
+	call CountSetBits
+	ld b, a ; badge count
+	ld c, 0 ; item count
+	ld de, wCurMartItems
+	ld hl, BadgeMartItems
+.tier_loop
+	ld a, [hl]
+	cp -1
+	jr z, .own_items
+	ld a, b
+	cp [hl] ; fewest badges
+	inc hl
+	jr c, .skip_tier_max
+	ld a, [hli] ; most badges
+	cp b
+	jr c, .skip_tier_item
+	ld a, c
+	cp MAX_MART_ITEMS
+	jr nc, .skip_tier_item
+	push hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetItemIDFromIndex
+	pop hl
+	ld [de], a
+	inc de
+	inc c
+	jr .skip_tier_item
+
+.skip_tier_max
+	inc hl
+.skip_tier_item
+	inc hl
+	inc hl
+	jr .tier_loop
+
+.own_items
+	ld hl, wMartPointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	inc hl
+	and a
+	jr z, .done
+	ld b, a ; own items left
+.own_loop
+	ld a, c
+	cp MAX_MART_ITEMS
+	jr nc, .done
+	push bc
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ld c, a
+	inc hl
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ld b, a
+	inc hl
+	push hl
+	ld h, b
+	ld l, c
+	call GetItemIDFromIndex
+	pop hl
+	pop bc
+	ld [de], a
+	inc de
+	inc c
+	dec b
+	jr nz, .own_loop
+
+.done
+	ld a, -1
+	ld [de], a
+	ld a, c
+	ld [wCurMartCount], a
+	jmp FarReadMart.ReadPrices
+
+INCLUDE "data/items/badge_mart.asm"
 
 GetMartItemPrice:
 ; Return the price of item a in BCD at hl and in tiles at wStringBuffer1.
@@ -422,7 +525,7 @@ MartAskPurchaseQuantity:
 	ld a, [hl]
 	and a
 	jmp z, StandardMartAskPurchaseQuantity
-	cp 1
+	dec a ; 1?
 	jmp z, BargainShopAskPurchaseQuantity
 	jmp RooftopSaleAskPurchaseQuantity
 
@@ -437,11 +540,14 @@ GetMartDialogGroup:
 	ret
 
 .MartTextFunctionPointers:
+; entries correspond to MARTTYPE_* constants
 	dwb .StandardMartPointers, 0
 	dwb .HerbShopPointers, 0
 	dwb .BargainShopPointers, 1
 	dwb .PharmacyPointers, 0
 	dwb .StandardMartPointers, 2
+	dwb .StandardMartPointers, 0 ; MARTTYPE_BADGE
+	assert @ - .MartTextFunctionPointers == NUM_MART_TYPES * 3
 
 .StandardMartPointers:
 	dw MartHowManyText

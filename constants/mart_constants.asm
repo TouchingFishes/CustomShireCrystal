@@ -5,7 +5,11 @@
 	const MARTTYPE_BARGAIN
 	const MARTTYPE_PHARMACY
 	const MARTTYPE_ROOFTOP
+	const MARTTYPE_BADGE ; stock grows with the badge count (see ReadBadgeMart)
 DEF NUM_MART_TYPES EQU const_value
+
+; most items a mart can list (see wCurMartItems and wMartItem*BCD)
+DEF MAX_MART_ITEMS EQU 16
 
 ; Marts indexes (see data/items/marts.asm)
 	const_def

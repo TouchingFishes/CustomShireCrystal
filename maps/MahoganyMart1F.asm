@@ -106,7 +106,7 @@ MahoganyMart1FLanceUncoversStaircaseScript:
 MahoganyMart1FGrannyScript:
 	faceplayer
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_MAHOGANY_2
+	pokemart MARTTYPE_BADGE, MART_MAHOGANY_2
 	closetext
 	end
 
