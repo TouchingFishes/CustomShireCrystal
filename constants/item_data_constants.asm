@@ -54,6 +54,9 @@ DEF MAX_PC_ITEMS  EQU 50
 
 DEF MAX_ITEM_STACK EQU 99
 
+; HealingHPAmounts value: a quarter of the max HP (Gold Berry)
+DEF HEAL_QUARTER_MAX_HP EQU $fffe
+
 ; mail
 DEF MAIL_LINE_LENGTH      EQU $10
 DEF MAIL_MSG_LENGTH       EQU $20

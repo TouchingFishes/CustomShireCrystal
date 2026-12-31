@@ -756,11 +756,11 @@ EvoStoneEffect:
 	ret
 
 VitaminEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
+	ld hl, UseVitaminOnMon
+	jmp UseItem_SelectMon_Loop
 
-	jmp c, RareCandy_StatBooster_ExitMenu
-
+UseVitaminOnMon:
+; Return a = FALSE if the vitamin was used, TRUE if it had no effect.
 	call RareCandy_StatBooster_GetParameters
 
 	call GetEVRelativePointer
@@ -769,50 +769,16 @@ VitaminEffect:
 	call GetPartyParamLocation
 
 	ld a, [wBaseStats]
-	cp 1 ; Check for Shedinja
-	jr z, NoEffectMessage
+	dec a ; Check for Shedinja
+	jr z, .no_effect
 
-	ld d, 10
-	push bc
-	push hl
-	ld e, NUM_STATS
-	ld bc, 0
-.count_evs
-	ld a, [hli]
-	add c
-	ld c, a
-	adc b
-	sub c
-	ld b, a
-	dec e
-	jr nz, .count_evs
-	ld a, d
-	add c
-	ld c, a
-	adc b
-	sub c
-	ld b, a
-	ld e, d
-.decrease_evs_gained
-	farcall IsEvsGreaterThan510
-	jr nc, .check_ev_overflow
-	dec e
-	dec bc
-	jr .decrease_evs_gained
-.check_ev_overflow
-	pop hl
-	pop bc
-
-	ld a, e
-	and a
-	jr z, NoEffectMessage
-
+	; +10 EVs while the stat has fewer than 100 (no cap on the total)
 	add hl, bc
 	ld a, [hl]
 	cp 100
-	jr nc, NoEffectMessage
+	jr nc, .no_effect
 
-	add e
+	add 10
 	ld [hl], a
 	call UpdateStatsAfterItem
 
@@ -836,7 +802,13 @@ VitaminEffect:
 	ld c, HAPPINESS_USEDITEM
 	farcall ChangeHappiness
 
-	jmp UseDisposableItem
+	call UseDisposableItem
+	xor a ; FALSE
+	ret
+
+.no_effect
+	ld a, TRUE
+	ret
 
 NoEffectMessage:
 	ld hl, ItemWontHaveEffectText
@@ -1012,33 +984,22 @@ RareCandyEffect:
 	jmp UseDisposableItem
 
 HealPowderEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
+	ld hl, .UseOnMon
+	jmp UseItem_SelectMon_Loop
 
-	jmp c, StatusHealer_ExitMenu
-
+.UseOnMon:
 	call UseStatusHealer
-	cp FALSE
-	jr nz, .not_used
-
+	and a
+	ret nz
 	ld c, HAPPINESS_BITTERPOWDER
-	farcall ChangeHappiness
-	call LooksBitterMessage
-	xor a
-; fallthrough
-.not_used
-	jmp StatusHealer_Jumptable
+	jmp BitterItemUsed
 
 StatusHealingEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
-	jmp c, StatusHealer_ExitMenu
-
-FullyHealStatus:
-	call UseStatusHealer
-	jmp StatusHealer_Jumptable
+	ld hl, UseStatusHealer
+	jmp UseItem_SelectMon_Loop
 
 UseStatusHealer:
+; Return a = FALSE if the item was used, TRUE if it had no effect.
 	call IsMonFainted
 	ld a, TRUE
 	ret z
@@ -1152,29 +1113,22 @@ StatusHealer_Jumptable:
 	dw StatusHealer_ExitMenu
 
 RevivalHerbEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
-	jmp c, StatusHealer_ExitMenu
+	ld hl, .UseOnMon
+	jmp UseItem_SelectMon_Loop
 
+.UseOnMon:
 	call RevivePokemon
-	cp FALSE
-	jr nz, StatusHealer_Jumptable
-
+	and a
+	ret nz
 	ld c, HAPPINESS_REVIVALHERB
-	farcall ChangeHappiness
-	call LooksBitterMessage
-	xor a
-	jr StatusHealer_Jumptable
+	jmp BitterItemUsed
 
 ReviveEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
-	jmp c, StatusHealer_ExitMenu
-
-	call RevivePokemon
-	jr StatusHealer_Jumptable
+	ld hl, RevivePokemon
+	jmp UseItem_SelectMon_Loop
 
 RevivePokemon:
+; Return a = FALSE if the mon was revived, TRUE if it had no effect.
 	call IsMonFainted
 	ld a, TRUE
 	ret nz
@@ -1224,19 +1178,18 @@ RevivePokemon:
 	ret
 
 FullRestoreEffect:
-	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
-	jmp c, StatusHealer_ExitMenu
+	ld hl, .UseOnMon
+	jr UseItem_SelectMon_Loop
 
+.UseOnMon:
+; Return a = FALSE if the item was used, TRUE if it had no effect.
 	call IsMonFainted
-	jmp z, StatusHealer_NoEffect
+	ld a, TRUE
+	ret z
 
 	call IsMonAtFullHealth
-	jmp nc, FullyHealStatus
-	call .FullRestore
-	jmp StatusHealer_Jumptable
+	jmp nc, UseStatusHealer
 
-.FullRestore:
 	xor a
 	ld [wLowHealthAlarm], a
 	call ReviveFullHP
@@ -1273,47 +1226,119 @@ BitterBerryEffect:
 	jmp StatusHealer_Jumptable
 
 RestoreHPEffect:
-	call ItemRestoreHP
-	jmp StatusHealer_Jumptable
+	ld hl, RestoreHPOnMon
+	jr UseItem_SelectMon_Loop
 
 EnergypowderEffect:
+	ld hl, .UseOnMon
+	jr UseItem_SelectMon_Loop
+
+.UseOnMon:
 	ld c, HAPPINESS_BITTERPOWDER
-	jr EnergypowderEnergyRootCommon
+	jr BitterRestoreHP
 
 EnergyRootEffect:
-	ld c, HAPPINESS_ENERGYROOT
+	ld hl, .UseOnMon
+	jr UseItem_SelectMon_Loop
 
-EnergypowderEnergyRootCommon:
+.UseOnMon:
+	ld c, HAPPINESS_ENERGYROOT
+BitterRestoreHP:
 	push bc
-	call ItemRestoreHP
+	call RestoreHPOnMon
 	pop bc
 	and a
-	jr nz, .skip_happiness
-
+	ret nz
+; fallthrough
+BitterItemUsed:
+; A bitter item worked: change happiness by c and say it tasted bitter.
 	farcall ChangeHappiness
 	call LooksBitterMessage
-	xor a
-; fallthrough
-.skip_happiness
-	jmp StatusHealer_Jumptable
+	xor a ; FALSE
+	ret
 
-ItemRestoreHP:
+UseItem_SelectMon_Loop:
+; Use [wCurItem] on party mons until the player cancels or runs out of it.
+; In battle it stops after one use, since an item takes the whole turn.
+; hl = routine that uses the item on wCurPartyMon and returns
+; a = FALSE if it was used, TRUE if it had no effect.
+	ld b, FALSE ; nothing used yet
+	push bc
+	push hl
+.select
 	ld b, PARTYMENUACTION_HEALING_ITEM
-	call UseItem_SelectMon
-	ld a, 2
-	ret c
+	call UseItem_SelectMon.SelectMon
+	jr c, .done
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr nz, .not_egg
+	call CantUseOnEggMessage
+	jr .select
 
+.not_egg
+	pop hl
+	push hl
+	call _hl_
+	and a
+	jr nz, .no_effect
+	pop hl
+	pop bc
+	ld b, TRUE
+	push bc
+	push hl
+	ld a, [wBattleMode]
+	and a
+	jr nz, .done
+	ld hl, wNumItems
+	call CheckItem
+	jr c, .select
+	jr .done
+
+.no_effect
+	call WontHaveAnyEffectMessage
+	jr .select
+
+.done
+	pop hl
+	pop bc
+	ld a, b
+	ld [wItemEffectSucceeded], a
+	jmp ClearPalettes
+
+RestoreHPOnMon:
+; Return a = FALSE if the item was used, TRUE if it had no effect.
 	call IsMonFainted
-	ld a, 1
+	ld a, TRUE
 	ret z
 
 	call IsMonAtFullHealth
-	ld a, 1
+	ld a, TRUE
 	ret nc
 
 	xor a
 	ld [wLowHealthAlarm], a
 	call GetHealingItemAmount
+	ld a, d
+	cp HIGH(HEAL_QUARTER_MAX_HP)
+	jr nz, .got_amount
+	ld a, e
+	cp LOW(HEAL_QUARTER_MAX_HP)
+	jr nz, .got_amount
+	; Gold Berry: a quarter of the max HP (at least 1)
+	ld a, MON_MAXHP
+	call GetPartyParamLocation
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	srl d
+	rr e
+	srl d
+	rr e
+	ld a, d
+	or e
+	jr nz, .got_amount
+	inc e
+.got_amount
 	call RestoreHealth
 	call BattlemonRestoreHealth
 	call HealHP_SFX_GFX
@@ -1691,7 +1716,7 @@ EscapeRopeEffect:
 	call EscapeRopeFunction
 
 	ld a, [wItemEffectSucceeded]
-	cp 1
+	dec a
 	jmp z, UseDisposableItem
 	ret
 
@@ -2204,7 +2229,7 @@ BasementKeyEffect:
 SacredAshEffect:
 	farcall _SacredAsh
 	ld a, [wItemEffectSucceeded]
-	cp $1
+	dec a
 	ret nz
 	jr UseDisposableItem
 

@@ -331,5 +331,4 @@ DEF PP_UP_ONE  EQU %01000000
 DEF PP_MASK    EQU %00111111
 
 ; significant EV values
-DEF MAX_EV EQU 252
-DEF MAX_TOTAL_EV EQU 510
+DEF MAX_EV EQU 252 ; per stat; like Gen 2 stat exp, there's no cap on the total

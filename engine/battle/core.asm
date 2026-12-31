@@ -4246,6 +4246,14 @@ HandleHPHealingItem:
 	call ItemRecoveryAnim
 
 	ld b, 0 ; item should restore HP equal to c
+	ld a, c
+	and a
+	jr nz, .got_amount
+	; Gold Berry (Gen 4 Sitrus): a quarter of the holder's max HP
+	call SwitchTurnCore
+	call GetQuarterMaxHP
+	call SwitchTurnCore
+.got_amount
 	call RestoreHP
 
 UseOpponentItem:
@@ -7046,47 +7054,7 @@ GiveExperiencePoints:
 	jr z, .no_pokerus_boost
 	add a
 .no_pokerus_boost
-; Make sure total EVs never surpass 510
-	push bc
-	push hl
-	ld d, a
-	ld a, c
-.find_correct_ev_address
-	; If address of first EV is changed, find the correct one.
-	cp NUM_STATS
-	jr z, .found_address
-	dec hl
-	inc a
-	jr .find_correct_ev_address
-.found_address
-	ld e, NUM_STATS
-	ld bc, 0
-.count_evs
-	ld a, [hli]
-	add c
-	ld c, a
-	adc b
-	sub c
-	ld b, a
-	dec e
-	jr nz, .count_evs
-	ld a, d
-	add c
-	ld c, a
-	adc b
-	sub c
-	ld b, a
-	ld e, d
-.decrease_evs_gained
-	call IsEvsGreaterThan510
-	jr nc, .check_ev_overflow
-	dec e
-	dec bc
-	jr .decrease_evs_gained
-.check_ev_overflow
-	pop hl
-	pop bc
-	ld a, e
+; Like Gen 2 stat exp there's no cap on the total, each stat just stops at MAX_EV
 	add [hl]
 	jr c, .ev_overflow
 	cp MAX_EV + 1
@@ -7148,6 +7116,7 @@ GiveExperiencePoints:
 	call GetItemIndexFromID
 	cphl16 LUCKY_EGG
 	call z, BoostExp
+	call .ScaleExp
 	ldh a, [hQuotient + 3]
 	ld [wStringBuffer2 + 1], a
 	ldh a, [hQuotient + 2]
@@ -7424,14 +7393,88 @@ GiveExperiencePoints:
 	ld [hl], a
 	ret
 
-IsEvsGreaterThan510:
-; Total EVs in bc. Set Carry flag if bc > 510.
-	ld a, HIGH(MAX_TOTAL_EV)
-	cp b
+.ScaleExp:
+; Gen 5 scaled EXP: multiply the EXP in hQuotient by
+; ((2L + 10) / (L + Lp + 10))^2.5, where L is the fainted mon's level and Lp
+; the receiver's level. The base formula keeps the Gen 2/3 divisor of 7, so
+; equal levels give the same EXP as before. Clobbers bc, de and hl.
+	ld a, MON_LEVEL
+	call GetPartyParamLocation
+	ld a, [wEnemyMonLevel]
+	ld e, a
+	add [hl]
+	add 10
+	ld d, a ; d = L + Lp + 10 (at most 210)
+	ld a, e
+	add a
+	add 10
+	ld e, a ; e = 2L + 10 (at most 210)
+	cp d
+	ret z ; equal levels
+
+	; (e / d)^2
+	call .MultiplyByEDivideByD
+	call .MultiplyByEDivideByD
+
+	; sqrt(e / d) = isqrt(e * d) / d
+	ld hl, 0
+	ld b, h
+	ld c, e
+	ld a, d
+.product_loop
+	add hl, bc
+	dec a
+	jr nz, .product_loop
+	; c = isqrt(hl): count how many odd numbers can be subtracted
+	push de
+	ld c, 0
+	ld de, 1
+.sqrt_loop
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	jr c, .got_sqrt
+	inc c
+	inc de
+	inc de
+	jr .sqrt_loop
+
+.got_sqrt
+	pop de
+	ld e, c
+	call .MultiplyByEDivideByD
+
+	; At least 1 EXP, at most $ffff (EXP gained is 16 bits)
+	ldh a, [hQuotient + 1]
+	and a
+	jr nz, .max_exp
+	ldh a, [hQuotient + 2]
+	ld b, a
+	ldh a, [hQuotient + 3]
+	or b
 	ret nz
-	ld a, LOW(MAX_TOTAL_EV)
-	cp c
+	inc a
+	ldh [hQuotient + 3], a
 	ret
+
+.max_exp
+	ld a, $ff
+	ldh [hQuotient + 2], a
+	ldh [hQuotient + 3], a
+	ret
+
+.MultiplyByEDivideByD:
+; The EXP fits in 3 bytes, so hQuotient + 0 is 0 and hMultiplicand holds it.
+	ld a, e
+	ldh [hMultiplier], a
+	call Multiply
+	ld a, d
+	ldh [hDivisor], a
+	ld b, 4
+	jmp Divide
 
 BoostExp:
 ; Multiply experience by 1.5x
