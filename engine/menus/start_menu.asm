@@ -459,9 +459,20 @@ StartMenu_Pokedex:
 
 StartMenu_Pokegear:
 	call FadeToMenu
+	xor a
+	ld [wPokegearFlyChosen], a
 	farcall PokeGear
+	ld a, [wPokegearFlyChosen]
+	and a
+	jr nz, .fly
 	call CloseSubmenu
 	xor a
+	ret
+
+.fly
+; A town was picked on the map card: run the queued Fly script.
+	call ExitAllMenus
+	ld a, 4
 	ret
 
 StartMenu_Pack:

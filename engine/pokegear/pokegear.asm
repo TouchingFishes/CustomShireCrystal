@@ -547,6 +547,9 @@ PokegearMap_JohtoMap:
 PokegearMap_ContinueMap:
 	ld hl, hJoyLast
 	ld a, [hl]
+	and PAD_A
+	jr nz, .fly
+	ld a, [hl]
 	and PAD_B
 	jr nz, .cancel
 	ld a, [hl]
@@ -576,10 +579,29 @@ PokegearMap_ContinueMap:
 .done
 	jmp Pokegear_SwitchPage
 
+.fly
+; Fly to the town under the cursor, if it's a visited fly point.
+	farcall CanFlyFromPokegear
+	jr c, .cant_fly
+	ld a, [wPokegearMapCursorLandmark]
+	call GetVisitedFlypointSpawn
+	jr c, .cant_fly
+	ld a, c
+	ld [wDefaultSpawnpoint], a
+	ld a, BANK(FlyFunction.FlyScript)
+	ld hl, FlyFunction.FlyScript
+	call FarQueueScript
+	ld a, TRUE
+	ld [wPokegearFlyChosen], a
+; fallthrough
 .cancel
 	ld hl, wJumptableIndex
 	set JUMPTABLE_EXIT_F, [hl]
 	ret
+
+.cant_fly
+	ld de, SFX_WRONG
+	jmp PlaySFX
 
 .DPad:
 	ld hl, hJoyLast
@@ -2132,6 +2154,28 @@ HasVisitedSpawn:
 	ld d, 0
 	predef SmallFarFlagAction
 	ld a, c
+	ret
+
+GetVisitedFlypointSpawn:
+; Return the spawn point of fly point landmark a in c.
+; Return carry if a isn't a fly point or hasn't been visited yet.
+	ld b, a
+	ld hl, Flypoints
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .no
+	cp b
+	ld a, [hli]
+	jr nz, .loop
+	ld c, a
+	push bc
+	call HasVisitedSpawn
+	pop bc
+	and a
+	ret nz
+.no
+	scf
 	ret
 
 INCLUDE "data/maps/flypoints.asm"

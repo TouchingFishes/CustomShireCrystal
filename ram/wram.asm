@@ -709,6 +709,7 @@ wPokegearMapPlayerIconLandmark:: db
 wPokegearRadioChannelBank:: db
 wPokegearRadioChannelAddr:: dw
 wPokegearRadioMusicPlaying:: db
+wPokegearFlyChosen:: db ; set when a town was picked on the map card to fly to
 
 NEXTU
 ; trade

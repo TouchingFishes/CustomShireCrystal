@@ -1127,6 +1127,8 @@ TryTileCollisionEvent::
 .surf
 	farcall TrySurfOW
 	jr c, .done
+	farcall TryFlashOW
+	jr c, .done
 ; fallthrough
 .noevent
 	xor a

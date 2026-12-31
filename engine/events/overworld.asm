@@ -60,11 +60,16 @@ CheckBadge:
 	text_end
 
 CheckPartyMoveIndex:
-; Check if a monster in your party has move hl.
+; Check if a monster in your party has move hl, or can learn it
+; from TM/HM number e (0 = none) that the player owns.
 	call GetMoveIDFromIndex
 	ld d, a
 CheckPartyMove:
-; Check if a monster in your party has move d.
+; Check if a monster in your party has move d, or can learn it
+; from TM/HM number e (0 = none) that the player owns.
+; Returns carry if no mon can use it; otherwise wCurPartyMon is that mon.
+	ld a, e
+	push af
 
 	ld e, 0
 	xor a
@@ -76,9 +81,9 @@ CheckPartyMove:
 	add hl, bc
 	ld a, [hl]
 	and a
-	jr z, .no
+	jr z, .not_known
 	cp -1
-	jr z, .no
+	jr z, .not_known
 	cp EGG
 	jr z, .next
 
@@ -90,13 +95,51 @@ CheckPartyMove:
 .check
 	ld a, [hli]
 	cp d
-	jr z, .yes
+	jr z, .known
 	dec b
 	jr nz, .check
 
 .next
 	inc e
 	jr .loop
+
+.known
+	pop af
+	jr .yes
+
+.not_known
+; Nobody knows the move. An owned TM/HM works if a party mon could learn it.
+	pop af
+	and a
+	jr z, .no
+	ld c, a
+	call CheckTMHM
+	jr nc, .no
+	ld a, d
+	ld [wPutativeTMHMMove], a
+	ld e, 0
+.learn_loop
+	ld c, e
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .no
+	cp -1
+	jr z, .no
+	cp EGG
+	jr z, .learn_next
+	ld [wCurPartySpecies], a
+	push de
+	farcall CanLearnTMHMMove
+	pop de
+	ld a, c
+	and a
+	jr nz, .yes
+.learn_next
+	inc e
+	jr .learn_loop
 
 .yes
 	ld a, e
@@ -314,6 +357,33 @@ Script_UseFlash:
 	closetext
 	end
 
+TryFlashOW::
+; Pressing A in the dark uses Flash right away if the party can.
+; Return carry if a script was started.
+	ld a, [wTimeOfDayPalset]
+	cp DARKNESS_PALSET
+	jr nz, .quit
+	ld de, ENGINE_ZEPHYRBADGE
+	call CheckEngineFlag
+	jr c, .quit
+	ld hl, FLASH
+	ld e, FLASH_TMNUM
+	call CheckPartyMoveIndex
+	jr c, .quit
+	ld a, BANK(AutoFlashScript)
+	ld hl, AutoFlashScript
+	call CallScript
+	scf
+	ret
+
+.quit
+	xor a
+	ret
+
+AutoFlashScript:
+	opentext
+	sjump Script_UseFlash
+
 UseFlashTextScript:
 	text_far _BlindingFlashText
 	text_asm
@@ -503,6 +573,7 @@ TrySurfOW::
 	jr c, .quit
 
 	ld hl, SURF
+	ld e, SURF_TMNUM
 	call CheckPartyMoveIndex
 	jr c, .quit
 
@@ -514,8 +585,8 @@ TrySurfOW::
 	ld [wSurfingPlayerState], a
 	call GetPartyNickname
 
-	ld a, BANK(AskSurfScript)
-	ld hl, AskSurfScript
+	ld a, BANK(AutoSurfScript)
+	ld hl, AutoSurfScript
 	call CallScript
 
 	scf
@@ -525,17 +596,9 @@ TrySurfOW::
 	xor a
 	ret
 
-AskSurfScript:
+AutoSurfScript:
 	opentext
-	writetext AskSurfText
-	yesorno
-	iftrue UsedSurfScript
-	closetext
-	end
-
-AskSurfText:
-	text_far _AskSurfText
-	text_end
+	sjump UsedSurfScript
 
 FlyFunction:
 	call FieldMoveJumptableReset
@@ -625,6 +688,23 @@ FlyFunction:
 	call DelayFrame
 	jmp UpdatePlayerSprite
 
+CanFlyFromPokegear::
+; Return carry if Fly can't be used here right now: no STORMBADGE,
+; not outdoors, or no party mon knows Fly or can learn it from HM02.
+	ld de, ENGINE_STORMBADGE
+	call CheckEngineFlag
+	ret c
+	call GetMapEnvironment
+	call CheckOutdoorMap
+	jr nz, .no
+	ld hl, FLY
+	ld e, FLY_TMNUM
+	jmp CheckPartyMoveIndex
+
+.no
+	scf
+	ret
+
 WaterfallFunction:
 	call .TryWaterfall
 	and JUMPTABLE_INDEX_MASK
@@ -700,6 +780,7 @@ Script_UsedWaterfall:
 
 TryWaterfallOW::
 	ld hl, WATERFALL
+	ld e, WATERFALL_TMNUM
 	call CheckPartyMoveIndex
 	jr c, .failed
 	ld de, ENGINE_RISINGBADGE
@@ -707,8 +788,8 @@ TryWaterfallOW::
 	jr c, .failed
 	call CheckMapCanWaterfall
 	jr c, .failed
-	ld a, BANK(Script_AskWaterfall)
-	ld hl, Script_AskWaterfall
+	ld a, BANK(Script_AutoWaterfall)
+	ld hl, Script_AutoWaterfall
 	call CallScript
 	scf
 	ret
@@ -727,17 +808,9 @@ Script_CantDoWaterfall:
 	text_far _HugeWaterfallText
 	text_end
 
-Script_AskWaterfall:
+Script_AutoWaterfall:
 	opentext
-	writetext .AskWaterfallText
-	yesorno
-	iftrue Script_UsedWaterfall
-	closetext
-	end
-
-.AskWaterfallText:
-	text_far _AskWaterfallText
-	text_end
+	sjump Script_UsedWaterfall
 
 EscapeRopeFunction:
 	call FieldMoveJumptableReset
@@ -1008,8 +1081,9 @@ Script_UsedStrength:
 	text_end
 
 AskStrengthScript:
+; Boulders: use Strength right away if the party can.
 	callasm TryStrengthOW
-	iffalse .AskStrength
+	iffalse .UseStrength
 	ifequal $1, .DontMeetRequirements
 	sjump .AlreadyUsedStrength
 
@@ -1019,17 +1093,9 @@ AskStrengthScript:
 .AlreadyUsedStrength:
 	jumptext BouldersMoveText
 
-.AskStrength:
+.UseStrength:
 	opentext
-	writetext AskStrengthText
-	yesorno
-	iftrue Script_UsedStrength
-	closetext
-	end
-
-AskStrengthText:
-	text_far _AskStrengthText
-	text_end
+	sjump Script_UsedStrength
 
 BouldersMoveText:
 	text_far _BouldersMoveText
@@ -1041,6 +1107,7 @@ BouldersMayMoveText:
 
 TryStrengthOW:
 	ld hl, STRENGTH
+	ld e, STRENGTH_TMNUM
 	call CheckPartyMoveIndex
 	jr c, .nope
 
@@ -1172,6 +1239,7 @@ DisappearWhirlpool:
 
 TryWhirlpoolOW::
 	ld hl, WHIRLPOOL
+	ld e, WHIRLPOOL_TMNUM
 	call CheckPartyMoveIndex
 	jr c, .failed
 	ld de, ENGINE_GLACIERBADGE
@@ -1179,8 +1247,8 @@ TryWhirlpoolOW::
 	jr c, .failed
 	call TryWhirlpoolMenu
 	jr c, .failed
-	ld a, BANK(Script_AskWhirlpoolOW)
-	ld hl, Script_AskWhirlpoolOW
+	ld a, BANK(Script_AutoWhirlpoolOW)
+	ld hl, Script_AutoWhirlpoolOW
 	call CallScript
 	scf
 	ret
@@ -1199,17 +1267,9 @@ Script_MightyWhirlpool:
 	text_far _MayPassWhirlpoolText
 	text_end
 
-Script_AskWhirlpoolOW:
+Script_AutoWhirlpoolOW:
 	opentext
-	writetext AskWhirlpoolText
-	yesorno
-	iftrue Script_UsedWhirlpool
-	closetext
-	end
-
-AskWhirlpoolText:
-	text_far _AskWhirlpoolText
-	text_end
+	sjump Script_UsedWhirlpool
 
 HeadbuttFunction:
 	call TryHeadbuttFromMenu
@@ -1267,6 +1327,7 @@ HeadbuttScript:
 
 TryHeadbuttOW::
 	ld hl, HEADBUTT
+	ld e, 0 ; TMs are used up, so the move must be known
 	call CheckPartyMoveIndex
 	jr c, .no
 
@@ -1369,15 +1430,12 @@ UseRockSmashText:
 	text_end
 
 AskRockSmashScript:
+; Smashable rocks: use Rock Smash right away if the party can.
 	callasm HasRockSmash
 	ifequal 1, .no
 
 	opentext
-	writetext AskRockSmashText
-	yesorno
-	iftrue RockSmashScript
-	closetext
-	end
+	sjump RockSmashScript
 .no
 	jumptext MaySmashText
 
@@ -1385,12 +1443,9 @@ MaySmashText:
 	text_far _MaySmashText
 	text_end
 
-AskRockSmashText:
-	text_far _AskRockSmashText
-	text_end
-
 HasRockSmash:
 	ld hl, ROCK_SMASH
+	ld e, 0 ; TMs are used up, so the move must be known
 	call CheckPartyMoveIndex
 	; a = carry ? TRUE : FALSE
 	sbc a
@@ -1729,6 +1784,7 @@ GotOffBikeText:
 
 TryCutOW::
 	ld hl, CUT
+	ld e, CUT_TMNUM
 	call CheckPartyMoveIndex
 	jr c, .cant_cut
 
@@ -1736,8 +1792,8 @@ TryCutOW::
 	call CheckEngineFlag
 	jr c, .cant_cut
 
-	ld a, BANK(AskCutScript)
-	ld hl, AskCutScript
+	ld a, BANK(AutoCutScript)
+	ld hl, AutoCutScript
 	call CallScript
 	scf
 	ret
@@ -1749,14 +1805,10 @@ TryCutOW::
 	scf
 	ret
 
-AskCutScript:
+AutoCutScript:
 	opentext
-	writetext AskCutText
-	yesorno
-	iffalse .declined
 	callasm .CheckMap
 	iftrue Script_Cut
-.declined
 	closetext
 	end
 
@@ -1768,10 +1820,6 @@ AskCutScript:
 	ld a, TRUE
 	ld [wScriptVar], a
 	ret
-
-AskCutText:
-	text_far _AskCutText
-	text_end
 
 CantCutScript:
 	jumptext CanCutText
