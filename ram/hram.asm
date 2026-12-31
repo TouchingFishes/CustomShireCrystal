@@ -194,6 +194,6 @@ hRequestOpaque1bpp::    db
 
 hTilesetGFXBank:: db
 
-	ds 4
+hAppendVWFText:: ds 4 ; built by _BuildAppendVWFTextFunction
 
 ENDSECTION

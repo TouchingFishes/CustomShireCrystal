@@ -184,12 +184,17 @@ FarPlaceString::
 	ret
 
 PlaceVWFString::
-; Place string de at hl with offset in c.
+; Place string de at hl with VWF_* flags in b and offset in c.
+; With VWF_SINGLE, only one character is placed per call: returns nz with de
+; and c advanced, or z once the terminator is reached.
 ; Read while in ROM0 so [de] can be from any ROMX bank.
+	farcall _BuildAppendVWFTextFunction
 .loop
 	ld a, [de]
 	farcall PlaceNextVWFChar
-	jr nz, .loop
+	ret z
+	bit VWF_SINGLE_F, b
+	jr z, .loop
 	ret
 
 GetVWFLength::

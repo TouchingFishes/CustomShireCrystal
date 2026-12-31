@@ -1,7 +1,37 @@
+_BuildAppendVWFTextFunction::
+; Build the function at hAppendVWFText that writes glyph pixels a to [hl],
+; following the VWF_* flags in b:
+; - nothing:        or [hl] / ld [hld], a / ld [hl], a / ret
+; - invert:        xor [hl] / ld [hld], a / ld [hl], a / ret
+; - opaque:         or [hl] / ld [hld], a /              ret
+; - invert+opaque: xor [hl] / ld [hld], a /              ret
+	push af
+	push hl
+	ld hl, hAppendVWFText
+	bit VWF_INVERT_F, b
+	ld a, $ae ; xor [hl]
+	jr nz, .invert
+	ld a, $b6 ; or [hl]
+.invert
+	ld [hli], a
+	ld a, $32 ; ld [hld], a
+	ld [hli], a
+	bit VWF_OPAQUE_F, b
+	jr nz, .opaque
+	ld a, $77 ; ld [hl], a
+	ld [hli], a
+.opaque
+	ld [hl], $c9 ; ret
+	pop hl
+	pop af
+	ret
+
 PlaceNextVWFChar::
-; Place character a (just read from [de]) at hl with offset in c.
+; Place character a (just read from [de]) at hl with offset in c, using the
+; writer that _BuildAppendVWFTextFunction built for the flags in b.
 ; Advances de to the next character.
 ; Returns z if the character is the string terminator.
+; Preserves b.
 	inc de
 	cp '@'
 	ret z
@@ -70,15 +100,11 @@ PlaceNextVWFChar::
 	inc hl
 	push hl
 	ld a, d
-	or [hl]
-	ld [hld], a
-	ld [hl], a
+	call hAppendVWFText
 	ld a, e
 	ld de, 1 tiles + 1
 	add hl, de
-	or [hl]
-	ld [hld], a
-	ld [hl], a
+	call hAppendVWFText
 	pop hl
 	pop de
 	pop af
