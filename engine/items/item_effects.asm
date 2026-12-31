@@ -209,6 +209,7 @@ ItemEffects1:
 	dw NoEffect            ; HEAT_ROCK
 	dw NoEffect            ; SMOOTH_ROCK
 	dw NoEffect            ; ICY_ROCK
+	dw AbilityCapsuleEffect ; ABILITY_CAPSULE
 .IndirectEnd:
 
 ItemEffectsKeyItems:
@@ -893,6 +894,71 @@ RareCandy_StatBooster_ExitMenu:
 ItemStatRoseText:
 	text_far _ItemStatRoseText
 	text_end
+
+AbilityCapsuleEffect:
+; Switch a mon to its other ability slot. No effect if both slots hold the
+; same ability.
+	ld b, PARTYMENUACTION_HEALING_ITEM
+	call UseItem_SelectMon
+	jr c, RareCandy_StatBooster_ExitMenu
+
+	ld a, MON_ABILITY
+	call GetPartyParamLocation
+	ld a, [wCurPartySpecies]
+	ld c, a
+	call GetAbility
+	ld d, a
+	; the ability in the other slot
+	call .SwitchSlot
+	call GetAbility
+	ld e, a
+	call .SwitchSlot
+	cp d
+	jr z, NoEffectMessage
+
+	; "Change the ability to <new ability>?"
+	push hl
+	farcall BufferAbilityName
+	ld hl, wStringBuffer1
+	ld de, wStringBuffer2
+	ld bc, ABILITY_NAME_LENGTH
+	rst CopyBytes
+	ld hl, .ChangeAbilityText
+	call PrintText
+	call YesNoBox
+	pop hl
+	jr c, RareCandy_StatBooster_ExitMenu
+
+	call .SwitchSlot
+	call GetCurNickname
+	call Play_SFX_FULL_HEAL
+	ld hl, .AbilityChangedText
+	call PrintText
+	jmp UseDisposableItem
+
+.SwitchSlot:
+; Switch the personality byte at hl to the other ability slot. Preserves a.
+	push af
+	ld a, [hl]
+	xor ABILITY_SLOT_2
+	ld [hl], a
+	pop af
+	ret
+
+.ChangeAbilityText:
+	text "Change the ability"
+	line "to @"
+	text_ram wStringBuffer2
+	text "?"
+	done
+
+.AbilityChangedText:
+	text_ram wStringBuffer1
+	text " now has"
+	line "@"
+	text_ram wStringBuffer2
+	text "!"
+	prompt
 
 StatStrings:
 	dw .health
@@ -1894,26 +1960,40 @@ PokeFluteEffect:
 	xor a
 	ld [wPokeFluteCuredSleep], a
 
-	ld b, ~SLP_MASK
-
-	ld hl, wPartyMon1Status
+	; mons with Soundproof don't hear it (pokefirered's VARIOUS_CHECK_POKEFLUTE)
+	ld hl, wPartyMon1
+	ld a, [wPartyCount]
 	call .CureSleep
 
 	ld a, [wBattleMode]
 	cp WILD_BATTLE
 	jr z, .skip_otrainer
-	ld hl, wOTPartyMon1Status
+	ld hl, wOTPartyMon1
+	ld a, [wOTPartyCount]
 	call .CureSleep
 .skip_otrainer
 
+	; the mons on the field go by their battle abilities (Trace, Skill Swap)
+	ld a, [wPlayerAbility]
+	cp SOUNDPROOF
+	jr z, .enemy_mon
 	ld hl, wBattleMonStatus
 	ld a, [hl]
-	and b
+	and ~SLP_MASK
 	ld [hl], a
+	ld hl, wPlayerSubStatus1
+	res SUBSTATUS_NIGHTMARE, [hl]
+.enemy_mon
+	ld a, [wEnemyAbility]
+	cp SOUNDPROOF
+	jr z, .woke_battle_mons
 	ld hl, wEnemyMonStatus
 	ld a, [hl]
-	and b
+	and ~SLP_MASK
 	ld [hl], a
+	ld hl, wEnemySubStatus1
+	res SUBSTATUS_NIGHTMARE, [hl]
+.woke_battle_mons
 
 	ld a, [wPokeFluteCuredSleep]
 	and a
@@ -1931,21 +2011,37 @@ PokeFluteEffect:
 	jmp PrintText
 
 .CureSleep:
-	ld de, PARTYMON_STRUCT_LENGTH
-	ld c, PARTY_LENGTH
+; hl = the first party mon, a = the party count
+	and a
+	ret z
 .loop
-	ld a, [hl]
 	push af
+	push hl
+	ld c, [hl] ; MON_SPECIES
+	ld de, MON_PERSONALITY
+	add hl, de
+	call GetAbility
+	pop hl
+	cp SOUNDPROOF
+	jr z, .next
+	push hl
+	ld de, MON_STATUS
+	add hl, de
+	ld a, [hl]
 	and SLP_MASK
 	jr z, .not_asleep
+	ld a, [hl]
+	and ~SLP_MASK
+	ld [hl], a
 	ld a, TRUE
 	ld [wPokeFluteCuredSleep], a
 .not_asleep
-	pop af
-	and b
-	ld [hl], a
+	pop hl
+.next
+	ld de, PARTYMON_STRUCT_LENGTH
 	add hl, de
-	dec c
+	pop af
+	dec a
 	jr nz, .loop
 	ret
 

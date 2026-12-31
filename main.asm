@@ -691,6 +691,7 @@ INCLUDE "engine/gfx/dynamic_pals.asm"
 SECTION "Abilities", ROMX
 
 INCLUDE "engine/abilities/ability_prints.asm"
+INCLUDE "engine/abilities/battle_abilities.asm"
 
 
 SECTION "Ability Descriptions", ROMX

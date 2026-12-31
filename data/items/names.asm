@@ -178,6 +178,7 @@ ItemNames::
 	li "HEAT ROCK"    ; 00B0
 	li "SMOOTH ROCK"  ; 00B1
 	li "ICY ROCK"     ; 00B2
+	li "ABILITY CAP"  ; 00B3
 	assert_list_length NUM_ITEM_POCKET
 
 KeyItemNames::

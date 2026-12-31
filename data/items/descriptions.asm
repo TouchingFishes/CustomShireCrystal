@@ -189,6 +189,7 @@ ItemDescriptions1:
 	dw HeatRockDesc     ; 00B0
 	dw SmoothRockDesc   ; 00B1
 	dw IcyRockDesc      ; 00B2
+	dw AbilityCapsuleDesc ; 00B3
 .IndirectEnd:
 
 ItemDescriptionsKeyItems:
@@ -1215,3 +1216,7 @@ SmoothRockDesc:
 IcyRockDesc:
 	db   "Makes HAIL last"
 	next "longer. (HOLD)@"
+
+AbilityCapsuleDesc:
+	db   "Swaps a #MON's"
+	next "two abilities.@"

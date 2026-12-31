@@ -186,6 +186,7 @@
 	const HEAT_ROCK      ; 00B0
 	const SMOOTH_ROCK    ; 00B1
 	const ICY_ROCK       ; 00B2
+	const ABILITY_CAPSULE ; 00B3
 DEF NUM_ITEM_POCKET EQU const_value - 1
 
 	const_align 8 ; Key items assume the value of HIGH(FIRST_KEY_ITEM) when storing in bag.

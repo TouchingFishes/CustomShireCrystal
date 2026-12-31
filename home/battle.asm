@@ -261,6 +261,20 @@ StdBattleTextbox::
 	rst Bankswitch
 	ret
 
+StdAbilityTextbox::
+; Open a textbox and print ability text at BANK(AbilityText):hl.
+	ldh a, [hROMBank]
+	push af
+
+	ld a, BANK(AbilityText)
+	rst Bankswitch
+
+	call BattleTextbox
+
+	pop af
+	rst Bankswitch
+	ret
+
 BattleJumptable::
 ; hl = jumptable, a = target. Returns z if no jump was made, nz otherwise
 	; Maybe make this a common function? Maybe one exist?
