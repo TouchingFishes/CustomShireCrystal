@@ -1,4 +1,14 @@
 BattleCommand_Thief:
+	; Sticky Hold keeps the opponent's item
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	farcall CheckStickyHold
+	ret c
+	; pokefirered: a mon whose item was knocked off can't steal one
+	farcall CheckUserKnockedOff
+	ret nz
+
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy

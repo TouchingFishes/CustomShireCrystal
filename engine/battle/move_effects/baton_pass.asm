@@ -57,6 +57,9 @@ BattleCommand_BatonPass:
 	ld a, TRUE
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	farcall ApplyStatLevelMultiplierOnAllStats
+	ld hl, wEnemyFirstTurn
+	ld b, 1 << GEN3STATUS_INGRAIN ; Baton Pass passes on Ingrain
+	farcall ResetGen3BattlerState
 
 	farcall SpikesDamage
 

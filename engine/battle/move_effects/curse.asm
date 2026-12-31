@@ -42,7 +42,7 @@ BattleCommand_Curse:
 	ld a, SPEED
 	call LowerStat
 	call BattleCommand_SwitchTurn
-	call BattleCommand_StatDownMessage
+	call PrintStatDownMessage
 	call ResetMiss
 	call BattleCommand_SwitchTurn
 	call BattleCommand_AttackUp

@@ -20,6 +20,8 @@ BattleCommand_GetMagnitude:
 	ld hl, MagnitudeText
 	farcall DelayedMoveText
 	pop de
+	; the power boosts (Technician, Type Gems...) for the real power
+	farcall ApplyPowerAbilities
 	pop bc
 	ret
 

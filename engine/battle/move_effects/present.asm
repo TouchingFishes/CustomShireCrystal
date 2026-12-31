@@ -33,7 +33,8 @@ BattleCommand_Present:
 	call AnimateCurrentMoveEitherSide
 	ld d, [hl]
 	pop bc
-	ret
+	; the power boosts (Technician, Type Gems...) for the real power
+	farjp ApplyPowerAbilities
 
 .heal_effect
 	pop bc

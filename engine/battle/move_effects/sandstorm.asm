@@ -5,7 +5,8 @@ BattleCommand_StartSandstorm:
 
 	ld a, WEATHER_SANDSTORM
 	ld [wBattleWeather], a
-	ld a, 5
+	ld b, a
+	farcall WeatherRockDuration
 	ld [wWeatherCount], a
 	ld hl, SandstormBrewedText
 	jmp AnimateCurrentMoveText

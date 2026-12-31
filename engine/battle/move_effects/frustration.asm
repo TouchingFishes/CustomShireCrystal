@@ -25,5 +25,7 @@ BattleCommand_FrustrationPower:
 	inc a
 .done
 	ld d, a
+	; the power boosts (Technician, Type Gems...) for the real power
+	farcall ApplyPowerAbilities
 	pop bc
 	ret

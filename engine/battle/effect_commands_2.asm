@@ -22,6 +22,11 @@ BattleCommand_DoubleUndergroundDamage:
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
 	ret z
+	; Dive also sets SUBSTATUS_UNDERGROUND
+	ld a, BATTLE_VARS_SUBSTATUS2_OPP
+	call GetBattleVar
+	bit SUBSTATUS_UNDERWATER, a
+	ret nz
 
 	; fallthrough
 
@@ -39,7 +44,7 @@ DoubleDamage:
 
 BattleCommand_SkipSunCharge:
 ; mimicsuncharge
-    ld a, [wBattleWeather]
+    call GetActiveWeather
     cp WEATHER_SUN
     ret nz
     ld b, charge_command
@@ -63,7 +68,7 @@ BattleCommand_Screen:
 	bit SCREENS_LIGHT_SCREEN, [hl]
 	jr nz, .failed
 	set SCREENS_LIGHT_SCREEN, [hl]
-	ld a, 5
+	call ScreenDuration
 	ld [bc], a
 	ld hl, LightScreenEffectText
 	jr .good
@@ -76,7 +81,7 @@ BattleCommand_Screen:
 	; LightScreenCount -> ReflectCount
 	inc bc
 
-	ld a, 5
+	call ScreenDuration
 	ld [bc], a
 	ld hl, ReflectEffectText
 
@@ -86,7 +91,83 @@ BattleCommand_Screen:
 .failed
 	farjp BattleEffect_ButItFailed
 
+ScreenDuration:
+; a = 5 turns for Reflect or Light Screen, or 8 with Light Clay. Preserves bc.
+	push bc
+	farcall GetUserItem
+	ld a, b
+	pop bc
+	cp HELD_LIGHT_CLAY
+	ld a, 5
+	ret nz
+	ld a, 8
+	ret
+
+GetRecoilDamage:
+; bc = the recoil from the damage dealt (at least 1 HP): 1/4, or 1/3 for
+; EFFECT_DOUBLE_EDGE (Gen 3's Double-Edge and Volt Tackle), or 1/2 for EFFECT_HEAD_SMASH
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, [wCurDamage + 1]
+	ld c, a
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_DOUBLE_EDGE
+	jr z, .third
+	cp EFFECT_HEAD_SMASH
+	jr z, .half
+	srl b
+	rr c
+.half
+	srl b
+	rr c
+	jr .at_least_one
+
+.third
+	push de
+	xor a
+	ldh [hDividend + 0], a
+	ldh [hDividend + 1], a
+	ld a, b
+	ldh [hDividend + 2], a
+	ld a, c
+	ldh [hDividend + 3], a
+	ld a, 3
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 2]
+	ld b, a
+	ldh a, [hQuotient + 3]
+	ld c, a
+	pop de
+.at_least_one
+	ld a, b
+	or c
+	ret nz
+	inc c
+	ret
+
 BattleCommand_Recoil:
+	; no recoil from a hit that did no damage (Disguise took it)
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	; Rock Head and Magic Guard prevent recoil, except from Struggle
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVar
+	cp ROCK_HEAD
+	jr z, .no_recoil
+	cp MAGIC_GUARD
+	jr nz, .recoil
+.no_recoil
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	call GetMoveIndexFromID
+	cphl16 STRUGGLE
+	ret nz
+.recoil
 	ld hl, wBattleMonMaxHP
 	ldh a, [hBattleTurn]
 	and a
@@ -96,20 +177,9 @@ BattleCommand_Recoil:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld d, a
-; get 1/4 damage or 1 HP, whichever is higher
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, [wCurDamage + 1]
-	ld c, a
-	srl b
-	rr c
-	srl b
-	rr c
-	ld a, b
-	or c
-	jr nz, .min_damage
-	inc c
-.min_damage
+	push hl
+	call GetRecoilDamage
+	pop hl
 	ld a, [hli]
 	ld [wHPBuffer1 + 1], a
 	ld a, [hl]
@@ -207,6 +277,7 @@ BattleCommand_TrapTarget:
 	dw FIRE_SPIN, FireSpinTrapText  ; 'was trapped!'
 	dw CLAMP,     ClampedByText     ; 'was CLAMPED by'
 	dw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
+	dw SAND_TOMB, SandTombTrapText  ; 'was trapped by SAND TOMB!'
 
 BattleCommand_Curl:
 	ld a, BATTLE_VARS_SUBSTATUS2

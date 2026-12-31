@@ -11,7 +11,7 @@ BattleCommand_CheckFutureSight:
 	ld a, [hl]
 	and a
 	ret z
-	cp 1
+	dec a
 	ret nz
 
 	ld [hl], 0
@@ -46,8 +46,27 @@ BattleCommand_FutureSight:
 	and a
 	jr nz, .failed
 	ld [hl], 4
+	; Doom Desire uses this effect too, with its own messages
+	ld hl, wPlayerDoomDesire
+	call GetUserPairAddr
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	ld bc, DOOM_DESIRE
+	call CompareMove
+	ld a, 1
+	jr z, .got_move
+	dec a
+.got_move
+	ld [hl], a
 	call BattleCommand_LowerSub
+	ld hl, wPlayerDoomDesire
+	call GetUserPairAddr
+	ld a, [hl]
+	and a
 	ld hl, ForesawAttackText
+	jr z, .got_text
+	ld hl, ChoseDoomDesireText
+.got_text
 	call DelayedMoveText
 	call BattleCommand_RaiseSub
 	ld de, wPlayerFutureSightDamage

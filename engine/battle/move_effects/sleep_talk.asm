@@ -112,11 +112,18 @@ BattleCommand_SleepTalk:
 	ret
 
 .check_two_turn_move
+; z for moves Sleep Talk can't call: two-turn moves, and like pokefirered's
+; Cmd_trychoosesleeptalkmove, Focus Punch, Uproar, Mirror Move, Metronome and
+; moves sealed by Imprison
 	push hl
 	push de
 	push bc
 
 	ld b, a
+	push bc
+	farcall IsMoveRestricted
+	pop bc
+	jr c, .cant_call
 	farcall GetMoveEffect
 	ld a, b
 
@@ -134,5 +141,22 @@ BattleCommand_SleepTalk:
 	ret z
 	cp EFFECT_FLY
 	ret z
+	cp EFFECT_BOUNCE
+	ret z
+	cp EFFECT_FOCUS_PUNCH
+	ret z
+	cp EFFECT_UPROAR
+	ret z
+	cp EFFECT_MIRROR_MOVE
+	ret z
+	cp EFFECT_METRONOME
+	ret z
 	cp EFFECT_BIDE
+	ret
+
+.cant_call
+	pop bc
+	pop de
+	pop hl
+	xor a
 	ret

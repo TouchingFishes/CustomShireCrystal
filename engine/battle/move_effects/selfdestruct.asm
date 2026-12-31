@@ -1,4 +1,8 @@
 BattleCommand_Selfdestruct:
+	; Damp stops the move before the user faints
+	farcall CheckDampAbility
+	jmp c, EndMoveEffect
+
 	farcall StubbedTrainerRankings_Selfdestruct
 	ld a, ANIM_PLAYER_DAMAGE - BATTLE_AFTERANIMS
 	ld [wBattleAfterAnim], a

@@ -59,4 +59,4 @@ BattleCommand_Conversion2:
 	jmp StdBattleTextbox
 
 .failed
-	farjp FailMove
+	farjp BattleEffect_ButItFailed

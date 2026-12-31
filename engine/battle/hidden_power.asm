@@ -107,33 +107,43 @@ HiddenPowerDamage:
 	call Divide
 	ldh a, [hQuotient + 3]
 
-; Skip Normal
-	inc a
+; The type constants aren't in Hidden Power's order (Dark and Ghost are swapped)
+	ld c, a
+	ld b, 0
+	ld hl, HiddenPowerTypes
+	add hl, bc
+	ld a, [hl]
 
-; Skip Bird
-	cp BIRD
-	jr c, .done
-	inc a
-
-; Skip unused types
-	cp UNUSED_TYPES
-	jr c, .done
-	add UNUSED_TYPES_END - UNUSED_TYPES
-
-.done
-
-; Overwrite the current move type.
+; Overwrite the current move type and power.
 	push af
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
 	pop af
-	ld [hl], a
+	ld [hld], a
+	assert MOVE_TYPE == MOVE_POWER + 1
+	ld [hl], d
 
-; Get the rest of the damage formula variables
-; based on the new type, but keep base power.
-	ld a, d
-	push af
-	farcall BattleCommand_DamageStats ; damagestats
-	pop af
-	ld d, a
-	ret
+; Get the rest of the damage formula variables based on the new type and power
+; (this also applies the abilities that raise a move's power).
+	farjp BattleCommand_DamageStats ; damagestats
+
+HiddenPowerTypes:
+; Hidden Power's type index (0-15) to type, in Gen 3 order
+	table_width 1
+	db FIGHTING
+	db FLYING
+	db POISON
+	db GROUND
+	db ROCK
+	db BUG
+	db GHOST
+	db STEEL
+	db FIRE
+	db WATER
+	db GRASS
+	db ELECTRIC
+	db PSYCHIC_TYPE
+	db ICE
+	db DRAGON
+	db DARK
+	assert_table_length 16

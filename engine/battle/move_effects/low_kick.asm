@@ -1,6 +1,7 @@
 BattleCommand_LowKick:
-	push bc
-	push de
+; Low Kick, Grass Knot: the heavier the target, the higher the power. This comes
+; before damagestats, so the power goes in the move struct and the abilities
+; that raise a move's power still apply.
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wBattleMonSpecies
@@ -22,10 +23,9 @@ BattleCommand_LowKick:
 	ld a, [hli]
 	sbc d
 	jr nc, .loop2
-.got_power
-	pop de
-	ld d, c
-	pop bc
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], c
 	ret
 
 INCLUDE "data/moves/low_kick_power.asm"

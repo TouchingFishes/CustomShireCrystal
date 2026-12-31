@@ -19,4 +19,4 @@ BattleCommand_Spikes:
 	farjp AnimateCurrentMoveText
 
 .failed
-	farjp FailMove
+	farjp BattleEffect_ButItFailed

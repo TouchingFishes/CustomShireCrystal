@@ -6,6 +6,8 @@ BattleCommand_Attract:
 	jr c, .failed
 	call CheckHiddenOpponent
 	jr nz, .failed
+	farcall CheckAttractAbility
+	ret c
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_IN_LOVE, [hl]
@@ -42,21 +44,8 @@ CheckOppositeGender:
 	push bc
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurPartySpecies], a
-	ld hl, wEnemyMonIVs
-	ld a, [wEnemySubStatus5]
-	bit SUBSTATUS_TRANSFORMED, a
-	jr z, .not_transformed
-	ld hl, wEnemyBackupIVsAndPersonality
-.not_transformed
-	ld a, [hli]
-	ld [wTempMonIVs], a
-	ld a, [hli]
-	ld [wTempMonIVs + 1], a
-	ld a, [hli]
-	ld [wTempMonIVs + 2], a
-	ld a, [hl]
-	ld [wTempMonIVs + 3], a
-	ld a, TEMPMON
+	; Transform doesn't change the personality, so wEnemyMonGender is right
+	ld a, WILDMON
 	ld [wMonType], a
 	farcall GetGender
 	pop bc

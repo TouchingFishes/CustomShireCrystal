@@ -113,6 +113,12 @@ BattleText_TargetWasHitByFutureSight:
 	cont "SIGHT!"
 	prompt
 
+BattleText_TargetTookDoomDesire:
+	text "<TARGET>"
+	line "took the DOOM"
+	cont "DESIRE attack!"
+	prompt
+
 BattleText_SafeguardFaded:
 	text "<USER>'s"
 	line "SAFEGUARD faded!"
@@ -162,6 +168,7 @@ BattleText_TheSunlightFaded:
 BattleText_TheSandstormSubsided:
 	text "The SANDSTORM"
 	line "subsided."
+	prompt
 
 BattleText_TheHailStopped:
 	text "The HAIL stopped."
@@ -450,6 +457,12 @@ FireSpinTrapText:
 	line "was trapped!"
 	prompt
 
+SandTombTrapText:
+	text "<TARGET>"
+	line "was trapped by"
+	cont "SAND TOMB!"
+	prompt
+
 WrappedByText:
 	text "<TARGET>"
 	line "was WRAPPED by"
@@ -667,6 +680,12 @@ SpiteEffectText:
 BellChimedText:
 	text "A bell chimed!"
 	line ""
+	prompt
+
+SoothingAromaText:
+	text "A soothing aroma"
+	line "wafted through the"
+	cont "area!"
 	prompt
 
 FellAsleepText:
@@ -1062,6 +1081,12 @@ CopiedStatsText:
 ForesawAttackText:
 	text "<USER>"
 	line "foresaw an attack!"
+	prompt
+
+ChoseDoomDesireText:
+	text "<USER>"
+	line "chose DOOM DESIRE"
+	cont "as its destiny!"
 	prompt
 
 BeatUpAttackText:

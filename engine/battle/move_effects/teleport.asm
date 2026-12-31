@@ -9,18 +9,21 @@ BattleCommand_Teleport:
 	cp BATTLETYPE_SUICUNE
 	jr z, .failed
 
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVar
-	bit SUBSTATUS_CANT_RUN, a
-	jr nz, .failed
-	ldh a, [hBattleTurn]
-	and a
-	jr nz, .enemy_turn
-
 	; Can't teleport from a trainer battle
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .failed
+
+	; Skittish, Smoke Ball, trapping abilities, Mean Look, trapping moves and
+	; Ingrain (pokefirered's IsRunningFromBattleImpossible)
+	farcall CheckTeleportEscape
+	jr c, .failed
+	ret nz ; the trapping ability said so
+
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy_turn
+
 	; b = player level
 	ld a, [wCurPartyLevel]
 	ld b, a
@@ -48,10 +51,6 @@ BattleCommand_Teleport:
 	jmp BattleEffect_ButItFailed
 
 .enemy_turn
-	; Can't teleport from a trainer battle
-	ld a, [wBattleMode]
-	dec a
-	jr nz, .failed
 	; b = enemy level
 	ld a, [wBattleMonLevel]
 	ld b, a

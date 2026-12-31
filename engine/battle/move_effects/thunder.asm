@@ -2,7 +2,7 @@ BattleCommand_ThunderAccuracy:
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
 	inc hl
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_RAIN
 	jr z, .rain
 	cp WEATHER_SUN

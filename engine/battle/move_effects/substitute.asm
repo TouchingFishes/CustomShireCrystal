@@ -17,6 +17,7 @@ BattleCommand_Substitute:
 	ld hl, wEnemySubstituteHP
 
 .got_hp
+	ld [hl], c ; quarter max HP is at most 249
 	farcall SubtractHPFromUser
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
@@ -37,6 +38,7 @@ BattleCommand_Substitute:
 	call _CheckBattleScene
 	jr c, .no_anim
 
+	xor a
 	ld [wBattleAnimParam], a
 	ld hl, SUBSTITUTE
 	call GetMoveIDFromIndex

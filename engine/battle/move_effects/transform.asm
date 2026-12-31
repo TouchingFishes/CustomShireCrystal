@@ -55,6 +55,12 @@ BattleCommand_Transform:
 	inc de
 	ld a, [de]
 	ld [wEnemyBackupIVsAndPersonality + 3], a
+	; Transform doesn't change the personality, but catching the mon and the
+	; enemy HUD read it from the backup
+	ld a, [wEnemyMonPersonality]
+	ld [wEnemyBackupIVsAndPersonality + 4], a
+	ld a, [wEnemyMonPersonality + 1]
+	ld [wEnemyBackupIVsAndPersonality + 5], a
 	dec de
 	dec de
 	dec de
@@ -119,6 +125,13 @@ BattleCommand_Transform:
 	ld de, wPlayerStatLevels
 	ld bc, 8
 	call BattleSideCopy
+; Gen 3: the user also takes on the target's ability
+	ld a, BATTLE_VARS_ABILITY_OPP
+	call GetBattleVar
+	ld b, a
+	ld a, BATTLE_VARS_ABILITY
+	call GetBattleVarAddr
+	ld [hl], b
 	call _CheckBattleScene
 	jr c, .mimic_anims
 	ldh a, [hBattleTurn]
