@@ -33,8 +33,8 @@ CheckPlayerMoveTypeMatchups:
 
 ; not very effective
 	ld a, e
-	cp 1 ; 0.1
-	jr nc, .next
+	and a ; 0.1
+	jr nz, .next
 	ld e, 1
 	jr .next
 
@@ -158,15 +158,21 @@ CheckAbleToSwitch:
 	call FindAliveEnemyMons
 	ret c
 
+	; AIChooseMove would rather switch than use the encored move
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_AI_ESCAPE_ENCORE, a
+	jr nz, .must_switch
+
 	ld a, [wEnemySubStatus1]
 	bit SUBSTATUS_PERISH, a
 	jr z, .no_perish
 
 	ld a, [wEnemyPerishCount]
-	cp 1
+	dec a
 	jr nz, .no_perish
 
-	; Perish count is 1
+.must_switch
+	; Perish count is 1 (or the mon is escaping Encore)
 
 	call FindAliveEnemyMons
 	call FindEnemyMonsWithAtLeastQuarterMaxHP
@@ -468,7 +474,7 @@ FindEnemyMonsWithASuperEffectiveMove:
 	pop hl
 	cp 2
 	jr z, .done2 ; at least one move is super-effective
-	cp 1
+	dec a
 	jr nz, .next ; no move does more than half damage
 
 	; encourage this pokemon

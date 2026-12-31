@@ -46,6 +46,21 @@ AI_Redundant:
 	dbw EFFECT_FUTURE_SIGHT, .FutureSight
 	; New Effects
 	dbw EFFECT_HAIL,         .Hail
+	dbw EFFECT_FAKE_OUT,     .FakeOut
+	dbw EFFECT_TAUNT,        .Taunt
+	dbw EFFECT_YAWN,         .Yawn
+	dbw EFFECT_INGRAIN,      .Ingrain
+	dbw EFFECT_WISH,         .Wish
+	dbw EFFECT_IMPRISON,     .Imprison
+	dbw EFFECT_GRUDGE,       .Grudge
+	dbw EFFECT_REFRESH,      .Refresh
+	dbw EFFECT_STOCKPILE,    .Stockpile
+	dbw EFFECT_SPIT_UP,      .SpitUp
+	dbw EFFECT_SWALLOW,      .Swallow
+	dbw EFFECT_ENDEAVOR,     .Endeavor
+	dbw EFFECT_ROLE_PLAY,    .RolePlay
+	dbw EFFECT_SKILL_SWAP,   .SkillSwap
+	dbw EFFECT_WILL_O_WISP,  .WillOWisp
 	db -1
 
 .LightScreen:
@@ -204,3 +219,131 @@ AI_Redundant:
 .NotRedundant:
 	xor a
 	ret
+
+; Gen 3 effects (too far from .Redundant and .NotRedundant, so they have
+; their own copies in the middle)
+
+.FakeOut:
+	ld a, [wEnemyFirstTurn]
+	and a
+	jr z, .redundant
+	jr .not_redundant
+
+.Taunt:
+	ld a, [wPlayerTauntCount]
+	and a
+	ret
+
+.Yawn:
+	ld a, [wPlayerYawnCount]
+	and a
+	ret nz
+	ld a, [wPlayerScreens]
+	bit SCREENS_SAFEGUARD, a
+	ret
+
+.Ingrain:
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_INGRAIN, a
+	ret
+
+.Imprison:
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_IMPRISON, a
+	ret
+
+.Grudge:
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_GRUDGE, a
+	ret
+
+.Refresh:
+	ld a, [wEnemyMonStatus]
+	and 1 << PSN | 1 << BRN | 1 << PAR
+	jr z, .redundant
+	jr .not_redundant
+
+.Stockpile:
+	ld a, [wEnemyStockpileCount]
+	cp 3
+	jr nc, .redundant
+	jr .not_redundant
+
+.SpitUp:
+	ld a, [wEnemyStockpileCount]
+	and a
+	jr z, .redundant
+	jr .not_redundant
+
+.Endeavor:
+	; fails unless the player has more HP (carry if the enemy has less)
+	ld a, [wBattleMonHP + 1]
+	ld b, a
+	ld a, [wEnemyMonHP + 1]
+	sub b
+	ld a, [wBattleMonHP]
+	ld b, a
+	ld a, [wEnemyMonHP]
+	sbc b
+	jr nc, .redundant
+	jr .not_redundant
+
+.redundant_if_max_hp
+	farcall AICheckEnemyMaxHP
+	jr nc, .not_redundant
+.redundant
+	ld a, 1
+	and a
+	ret
+
+.not_redundant
+	xor a
+	ret
+
+.RolePlay:
+	ld a, [wEnemyAbility]
+	farcall CheckFormChangeAbility
+	jr z, .redundant
+	ld a, [wPlayerAbility]
+	and a
+	jr z, .redundant
+	farcall CheckUncopyableAbility
+	jr z, .redundant
+	ld b, a
+	ld a, [wEnemyAbility]
+	cp b
+	jr z, .redundant
+	jr .not_redundant
+
+.SkillSwap:
+	ld a, [wPlayerAbility]
+	farcall CheckUncopyableAbility
+	jr z, .redundant
+	ld b, a
+	ld a, [wEnemyAbility]
+	farcall CheckUncopyableAbility
+	jr z, .redundant
+	cp b
+	jr z, .redundant
+	jr .not_redundant
+
+.Wish:
+	ld a, [wEnemyWishCount]
+	and a
+	jr nz, .redundant
+	jr .redundant_if_max_hp
+
+.Swallow:
+	ld a, [wEnemyStockpileCount]
+	and a
+	jr z, .redundant
+	jr .redundant_if_max_hp
+
+.WillOWisp:
+	; pokefirered's AI_CBM_WillOWisp avoids targets that resist Fire
+	call SetEnemyTurn
+	farcall BattleCheckTypeMatchup
+	ld a, [wTypeMatchup]
+	cp EFFECTIVE
+	jr c, .redundant
+	jr .not_redundant

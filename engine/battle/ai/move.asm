@@ -2,6 +2,9 @@ AIChooseMove:
 ; Score each move of wEnemyMonMoves in wEnemyAIMoveScores. Lower is better.
 ; Pick the move with the lowest score.
 
+	ld hl, wEnemyGen3Status
+	res GEN3STATUS_AI_ESCAPE_ENCORE, [hl]
+
 ; Wildmons attack at random.
 	ld a, [wBattleMode]
 	dec a
@@ -62,6 +65,9 @@ AIChooseMove:
 
 ; Apply AI scoring layers depending on the trainer class.
 .ApplyLayers:
+	; Don't pick moves blocked by Taunt or Imprison.
+	farcall AIDiscourageRestrictedMoves
+
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 
 	; If we have a battle in Battle Tower, just load the attributes of the first
@@ -87,7 +93,7 @@ AIChooseMove:
 
 	ld a, c
 	cp 16 ; up to 16 scoring layers
-	jr z, .DecrementScores
+	jr z, .ScoringDone
 
 	push bc
 	ld d, BANK(TrainerClassAttributes)
@@ -115,6 +121,9 @@ AIChooseMove:
 	call FarCall_hl
 
 	jr .CheckLayer
+
+.ScoringDone:
+	call AICheckEncoreEscape
 
 ; Decrement the scores of all moves one by one until one reaches 0.
 .DecrementScores:
@@ -196,6 +205,82 @@ AIChooseMove:
 	ld [wCurEnemyMove], a
 	ld a, c
 	ld [wCurEnemyMoveNum], a
+
+; An encored mon has to use its encored move (ParseEnemyAction loads it), so
+; that's the slot whose PP it uses.
+	call AIGetEncoredMoveSlot
+	ret nc
+	ld [wCurEnemyMoveNum], a
+	ld a, [wLastEnemyMove]
+	ld [wCurEnemyMove], a
+	ret
+
+AICheckEncoreEscape:
+; polishedcrystal's AIChooseMove: if the enemy is encored into a move that isn't
+; among its best ones, and that's a status move or one the AI dismissed as
+; useless, CheckAbleToSwitch switches it out like with a perish count of 1.
+	; b = the best score
+	ld hl, wEnemyAIMoveScores
+	ld de, wEnemyMonMoves
+	lb bc, $ff, NUM_MOVES
+.best_loop
+	ld a, [de]
+	inc de
+	and a
+	jr z, .got_best
+	ld a, [hli]
+	cp b
+	jr nc, .next
+	ld b, a
+.next
+	dec c
+	jr nz, .best_loop
+.got_best
+	call AIGetEncoredMoveSlot
+	ret nc
+	ld e, a
+	ld d, 0
+	ld hl, wEnemyAIMoveScores
+	add hl, de
+	ld a, [hl]
+	sub b
+	ret z
+	cp 10 ; AIDiscourageMove
+	jr nc, .escape
+	ld a, [wLastEnemyMove]
+	ld l, a
+	ld a, MOVE_POWER
+	call GetMoveAttribute
+	and a
+	ret nz
+.escape
+	ld hl, wEnemyGen3Status
+	set GEN3STATUS_AI_ESCAPE_ENCORE, [hl]
+	ret
+
+AIGetEncoredMoveSlot:
+; If the enemy is encored, return carry and the slot of its encored move in a.
+; Preserves bc.
+	ld a, [wEnemySubStatus5]
+	and 1 << SUBSTATUS_ENCORED
+	ret z
+	ld a, [wLastEnemyMove]
+	ld d, a
+	ld hl, wEnemyMonMoves
+	ld e, 0
+.loop
+	ld a, [hli]
+	cp d
+	jr z, .found
+	inc e
+	ld a, e
+	cp NUM_MOVES
+	jr c, .loop
+	ret
+
+.found
+	ld a, e
+	scf
 	ret
 
 AIScoringPointers:

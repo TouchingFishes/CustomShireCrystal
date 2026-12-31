@@ -12,12 +12,29 @@ AI_SwitchOrTryItem:
 	farcall CheckEnemyLockedIn
 	ret nz
 
+	; a mon tightening its focus is committed to Focus Punch
+	ld a, [wEnemyTurnStatus]
+	bit TURNSTATUS_FOCUS_PUNCH, a
+	jr z, .not_focusing
+	and a
+	ret
+
+.not_focusing
+
 	ld a, [wPlayerSubStatus5]
 	bit SUBSTATUS_CANT_RUN, a
 	jr nz, DontSwitch
 
 	ld a, [wEnemyWrapCount]
 	and a
+	jr nz, DontSwitch
+
+	ld a, [wEnemyGen3Status]
+	bit GEN3STATUS_INGRAIN, a
+	jr nz, DontSwitch
+
+	; Shadow Tag, Arena Trap and Magnet Pull
+	farcall CheckEnemySwitchTrapAbility
 	jr nz, DontSwitch
 
 	; always load the first trainer class in wTrainerClass for Battle Tower trainers
@@ -673,6 +690,11 @@ AI_Switch:
 	call PrintText
 
 .skiptext
+	; 0 turns keeps EnemySwitch from offering the player a switch (core's
+	; wBattleHasJustStarted); restore it after, or a faint later this turn
+	; sends out party slot 0 (CheckWhetherSwitchmonIsPredetermined)
+	ld a, [wTotalBattleTurns]
+	push af
 	xor a
 	ld [wTotalBattleTurns], a
 	farcall NewEnemyMonStatus
@@ -681,9 +703,14 @@ AI_Switch:
 	res SUBSTATUS_IN_LOVE, [hl]
 	farcall EnemySwitch
 	farcall ResetBattleParticipants
+	pop af
+	ld [wTotalBattleTurns], a
 	ld a, [wLinkMode]
 	and a
 	ret nz
+	; Spikes and the switch-in ability (link battles: EnemyMonEntrance)
+	call SetEnemyTurn
+	farcall SpikesDamage
 	scf
 	ret
 

@@ -36,6 +36,16 @@ AI_Basic:
 	pop hl
 	jr nz, .discourage
 
+; Dismiss moves that the player's ability makes useless.
+	push hl
+	push de
+	push bc
+	farcall AICheckAbilityNullifies
+	pop bc
+	pop de
+	pop hl
+	jr nz, .discourage
+
 ; Dismiss status-only moves if the player can't be statused.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	push hl
@@ -166,7 +176,7 @@ AI_Types:
 	push bc
 	push de
 	call SetEnemyTurn
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 	pop de
 	pop bc
 	pop hl
@@ -322,6 +332,8 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_RAZOR_WIND,       AI_Smart_RazorWind
 	dbw EFFECT_SUPER_FANG,       AI_Smart_SuperFang
 	dbw EFFECT_TRAP_TARGET,      AI_Smart_TrapTarget
+	dbw EFFECT_WHIRLPOOL,        AI_Smart_Whirlpool
+	dbw EFFECT_SURF,             AI_Smart_Surf
 	dbw EFFECT_UNUSED_2B,        AI_Smart_Unused2B
 	dbw EFFECT_CONFUSE,          AI_Smart_Confuse
 	dbw EFFECT_SP_DEF_UP_2,      AI_Smart_SpDefenseUp2
@@ -385,6 +397,14 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_THUNDER,          AI_Smart_Thunder
 	dbw EFFECT_FLY,              AI_Smart_Fly
 	dbw EFFECT_HAIL,             AI_Smart_Hail
+	dbw EFFECT_BOUNCE,           AI_Smart_Fly
+	dbw EFFECT_FACADE,           AI_Smart_Facade
+	dbw EFFECT_SMELLINGSALT,     AI_Smart_SmellingSalt
+	dbw EFFECT_HEX,              AI_Smart_Hex
+	dbw EFFECT_ERUPTION,         AI_Smart_Eruption
+	dbw EFFECT_FAKE_OUT,         AI_Smart_FakeOut
+	dbw EFFECT_FOCUS_PUNCH,      AI_Smart_FocusPunch
+	dbw EFFECT_BRICK_BREAK,      AI_Smart_BrickBreak
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -409,7 +429,7 @@ AI_Smart_Sleep:
 AI_Smart_LeechHit:
 	push hl
 	call SetEnemyTurn
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 	pop hl
 
 ; 60% chance to discourage this move if not very effective.
@@ -487,7 +507,7 @@ AI_Smart_LockOn:
 
 	push hl
 	push bc
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 	ld a, [wTypeMatchup]
 	cp EFFECTIVE
 	pop bc
@@ -1150,6 +1170,80 @@ AI_Smart_Fly:
 	dec [hl]
 	ret
 
+AI_Smart_Facade:
+; Encourage this move if the enemy is poisoned, burned or paralyzed.
+
+	ld a, [wEnemyMonStatus]
+	and 1 << PSN | 1 << BRN | 1 << PAR
+	ret z
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_SmellingSalt:
+; Encourage this move if the player is paralyzed.
+
+	ld a, [wBattleMonStatus]
+	bit PAR, a
+	ret z
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_Hex:
+; Encourage this move if the player has a status condition.
+
+	ld a, [wBattleMonStatus]
+	and a
+	ret z
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_Eruption:
+; Eruption, Water Spout
+; Discourage this move if the enemy's HP is at or below 50%.
+
+	call AICheckEnemyHalfHP
+	ret c
+	inc [hl]
+	inc [hl]
+	ret
+
+AI_Smart_FakeOut:
+; Greatly encourage this move on the enemy's first turn out.
+
+	ld a, [wEnemyFirstTurn]
+	and a
+	ret z
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_FocusPunch:
+; Discourage this move unless the player is asleep
+; or the enemy is behind a substitute.
+
+	ld a, [wBattleMonStatus]
+	and SLP_MASK
+	ret nz
+	ld a, [wEnemySubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	ret nz
+	inc [hl]
+	inc [hl]
+	ret
+
+AI_Smart_BrickBreak:
+; Encourage this move if the player has Reflect or Light Screen up.
+
+	ld a, [wPlayerScreens]
+	and 1 << SCREENS_REFLECT | 1 << SCREENS_LIGHT_SCREEN
+	ret z
+	dec [hl]
+	ret
+
 AI_Smart_SuperFang:
 ; Discourage this move if player's HP is below 25%.
 
@@ -1191,7 +1285,7 @@ AI_Smart_SpeedDownHit:
 
 	ld a, [wEnemyMoveStruct + MOVE_ANIM]
 	push hl
-	call GetMoveIDFromIndex
+	call GetMoveIndexFromID
 	ld a, h
 	if HIGH(ICY_WIND)
 		cp HIGH(ICY_WIND)
@@ -1299,7 +1393,7 @@ AI_Smart_Mimic:
 	call AIGetEnemyMove
 
 	call SetEnemyTurn
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 
 	ld a, [wTypeMatchup]
 	cp EFFECTIVE
@@ -1473,7 +1567,7 @@ AI_Smart_SleepTalk:
 
 	ld a, [wEnemyMonStatus]
 	and SLP_MASK
-	cp 1
+	dec a
 	jr z, .discourage
 
 	dec [hl]
@@ -2103,8 +2197,8 @@ AI_Smart_Hail:
 	ret
 
 .GoodHailMoves
-	db BLIZZARD
-	db -1 ; end
+	dw BLIZZARD
+	dw -1 ; end
 
 AI_Smart_Endure:
 ; Greatly discourage this move if the enemy already used Protect.
@@ -2248,6 +2342,42 @@ AI_Smart_Safeguard:
 	inc [hl]
 	ret
 
+AI_Smart_Whirlpool:
+; Like Surf against a diving player, and it traps like Wrap.
+	call AI_Smart_Surf
+	jmp AI_Smart_TrapTarget
+
+AI_Smart_Surf:
+; Surf and Whirlpool do double damage to a mon underwater (Dive), which other
+; moves can't hit. Greatly encourage them if the player is underwater and the
+; enemy is faster.
+	ld a, [wPlayerSubStatus2]
+	bit SUBSTATUS_UNDERWATER, a
+	jr z, .could_dive
+
+	call AICompareSpeed
+	ret nc
+	dec [hl]
+	dec [hl]
+	ret
+
+.could_dive
+; If the player's last move was Dive, it may dive again this turn:
+; 50% chance to encourage this move if the enemy is slower.
+	ld a, [wLastPlayerCounterMove]
+	push hl
+	call GetMoveIndexFromID
+	cphl16 DIVE
+	pop hl
+	ret nz
+
+	call AICompareSpeed
+	ret c
+	call AI_50_50
+	ret c
+	dec [hl]
+	ret
+
 AI_Smart_Magnitude:
 AI_Smart_Earthquake:
 ; Greatly encourage this move if the player is underground and the enemy is faster.
@@ -2350,7 +2480,7 @@ AI_Smart_HiddenPower:
 
 ; Calculate Hidden Power's type and base power based on enemy's IVs.
 	farcall HiddenPowerDamage
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 	pop hl
 
 ; Discourage Hidden Power if not very effective.
@@ -2612,21 +2742,14 @@ AI_Smart_MirrorCoat:
 
 AI_Smart_Twister:
 AI_Smart_Gust:
-; Greatly encourage this move if the player is flying and the enemy is faster.
+; Greatly encourage this move if the player is flying (Fly or Bounce) and the
+; enemy is faster.
 	ld a, [wLastPlayerCounterMove]
 	push hl
-	call GetMoveIndexFromID
-	ld a, h
-	if HIGH(FLY)
-		cp HIGH(FLY)
-	else
-		and a
-	endc
-	ld a, l
+	ld hl, .FlyingMoves
+	call AI_CheckMoveInList
 	pop hl
-	ret nz
-	cp LOW(FLY)
-	ret nz
+	ret nc
 
 	ld a, [wPlayerSubStatus3]
 	bit SUBSTATUS_FLYING, a
@@ -2639,7 +2762,7 @@ AI_Smart_Gust:
 	dec [hl]
 	ret
 
-; Try to predict if the player will use Fly this turn.
+; Try to predict if the player will use Fly or Bounce this turn.
 .couldFly
 
 ; 50% chance to encourage this move if the enemy is slower than the player.
@@ -2649,6 +2772,11 @@ AI_Smart_Gust:
 	ret c
 	dec [hl]
 	ret
+
+.FlyingMoves:
+	dw FLY
+	dw BOUNCE
+	dw -1
 
 AI_Smart_FutureSight:
 ; Greatly encourage this move if the player is
@@ -2680,14 +2808,15 @@ AI_Smart_Stomp:
 
 AI_Smart_Solarbeam:
 ; 80% chance to encourage this move when it's sunny.
-; 90% chance to discourage this move when it's raining.
+; 90% chance to discourage this move in rain, sandstorm or hail (half power).
 
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_SUN
 	jr z, .encourage
 
-	cp WEATHER_RAIN
-	ret nz
+	assert WEATHER_NONE == 0
+	and a
+	ret z
 
 	call Random
 	cp 10 percent
@@ -2708,7 +2837,7 @@ AI_Smart_Solarbeam:
 AI_Smart_Thunder:
 ; 90% chance to discourage this move when it's sunny.
 
-	ld a, [wBattleWeather]
+	call GetActiveWeather
 	cp WEATHER_SUN
 	ret nz
 
@@ -2721,18 +2850,13 @@ AI_Smart_Thunder:
 
 AICompareSpeed:
 ; Return carry if enemy is faster than player.
-
+; Uses the battle engine's Speed check (polishedcrystal's AICompareSpeed), so
+; Swift Swim, Chlorophyll and Quick Feet count. Preserves bc, de and hl.
+	push hl
+	push de
 	push bc
-	ld a, [wEnemyMonSpeed + 1]
-	ld b, a
-	ld a, [wBattleMonSpeed + 1]
-	cp b
-	ld a, [wEnemyMonSpeed]
-	ld b, a
-	ld a, [wBattleMonSpeed]
-	sbc b
-	pop bc
-	ret
+	farcall CompareBattleSpeeds
+	jmp PopBCDEHL
 
 AICheckPlayerMaxHP:
 	push hl
@@ -3069,27 +3193,230 @@ AI_Aggressive:
 INCLUDE "data/battle/ai/reckless_moves.asm"
 
 AIDamageCalc:
+; wCurDamage = the damage of the enemy's move in wEnemyMoveStruct, without a
+; critical hit or the random factor (polishedcrystal's AIDamageCalc): moves
+; with a variable power use their real (or average) power, multi-hit moves
+; count their average number of hits, and a move the player is immune to
+; (by its type, ability or Air Balloon) does no damage.
 	call SetEnemyTurn
+	; a critical hit left over from the last move would double the damage
+	xor a
+	ld [wCriticalHit], a
+	call .GetDamage
+	farcall AIBattleCheckTypeMatchup
+	ld a, [wTypeMatchup]
+	and a
+	ret nz
+	ld [wCurDamage], a
+	ld [wCurDamage + 1], a
+	ret
+
+.GetDamage:
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
-	cp EFFECT_LOW_KICK
-	jr z, .low_kick
 	ld de, 1
 	ld hl, ConstantDamageEffects
 	call IsInArray
+	jr c, .constant_damage
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	ld de, 3
+	ld hl, .VariableDamageEffects
+	call IsInArray
 	jr nc, .regular_damage
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp hl
+
+.VariableDamageEffects:
+	dbw EFFECT_MULTI_HIT,        .multi_hit
+	dbw EFFECT_DOUBLE_HIT,       .double_hit
+	dbw EFFECT_POISON_MULTI_HIT, .double_hit
+	dbw EFFECT_TRIPLE_KICK,      .triple_kick
+	dbw EFFECT_REVERSAL,         .reversal
+	dbw EFFECT_RETURN,           .return
+	dbw EFFECT_FRUSTRATION,      .frustration
+	dbw EFFECT_MAGNITUDE,        .magnitude
+	dbw EFFECT_PRESENT,          .present
+	dbw EFFECT_HIDDEN_POWER,     .hidden_power
+	dbw EFFECT_LOW_KICK,         .low_kick
+	dbw EFFECT_ERUPTION,         .eruption
+	dbw EFFECT_WEATHER_BALL,     .weather_ball
+	dbw EFFECT_GYRO_BALL,        .gyro_ball
+	dbw EFFECT_HEAVY_SLAM,       .heavy_slam
+	dbw EFFECT_FACADE,           .facade
+	dbw EFFECT_HEX,              .hex
+	dbw EFFECT_SMELLINGSALT,     .smellingsalt
+	dbw EFFECT_SPIT_UP,          .spit_up
+	dbw EFFECT_ENDEAVOR,         .endeavor
+	db -1 ; end
+
+.constant_damage
 	farjp BattleCommand_ConstantDamage
 
+; These commands set the power (or type) in the move struct before damagestats
+; reads it, like they do in the move's effect script.
 .low_kick
-	farcall BattleCommand_DamageStats
 	farcall BattleCommand_LowKick
-	jr .damagecalc
+	jr .regular_damage
+
+.eruption
+	farcall BattleCommand_Eruption
+	jr .regular_damage
+
+.weather_ball
+	farcall BattleCommand_WeatherBall
+	jr .regular_damage
+
+.gyro_ball
+	farcall BattleCommand_GyroBall
+	jr .regular_damage
+
+.heavy_slam
+	farcall BattleCommand_HeavySlam
+	; fallthrough
 
 .regular_damage
 	farcall BattleCommand_DamageStats
 .damagecalc
 	farcall BattleCommand_DamageCalc
-.stab
 	farjp BattleCommand_Stab
+
+; These commands set the power (d) after damagestats.
+.return
+	farcall BattleCommand_DamageStats
+	farcall BattleCommand_HappinessPower
+	jr .damagecalc
+
+.frustration
+	farcall BattleCommand_DamageStats
+	farcall BattleCommand_FrustrationPower
+	jr .damagecalc
+
+.magnitude
+	; Magnitude 7, the most likely power (the average is 71)
+	ld a, 70
+	jr .set_power
+
+.present
+	; the average power, counting the 20% chance to heal as 0
+	ld a, 52
+.set_power
+	push af
+	farcall BattleCommand_DamageStats
+	pop af
+	ld d, a
+	; the power boosts (Technician, Type Gems...) for the set power
+	farcall ApplyPowerAbilities
+	jr .damagecalc
+
+.hidden_power
+	; sets the type and power from the IVs, then runs damagestats
+	farcall HiddenPowerDamage
+	jr .damagecalc
+
+.reversal
+	; sets the power from the HP and runs damagecalc
+	farcall BattleCommand_ConstantDamage
+	farjp BattleCommand_Stab
+
+; These commands double the damage after it's calculated.
+.facade
+	call .regular_damage
+	farjp BattleCommand_Facade
+
+.hex
+	call .regular_damage
+	farjp BattleCommand_Hex
+
+.smellingsalt
+	call .regular_damage
+	farjp BattleCommand_SmellingSalt
+
+.multi_hit
+	; 2-5 hits, 3 on average; Skill Link always hits 5 times, and Loaded
+	; Dice 4 or 5 times
+	ld b, 5
+	ld a, [wEnemyAbility]
+	cp SKILL_LINK
+	jr z, .got_hits
+	ld b, 4
+	farcall UserHoldsLoadedDice ; preserves bc
+	jr z, .got_hits
+	ld b, 3
+	jr .got_hits
+
+.triple_kick
+	; kick N does N times the damage: 1, 3 or 6 times the damage for 1-3 kicks,
+	; 3 on average; Skill Link and Loaded Dice land all three
+	ld b, 6
+	ld a, [wEnemyAbility]
+	cp SKILL_LINK
+	jr z, .got_hits
+	farcall UserHoldsLoadedDice ; preserves bc
+	jr z, .got_hits
+	ld b, 3
+	jr .got_hits
+
+.spit_up
+	; the damage times the stockpile count (and it fails without one)
+	ld a, [wEnemyStockpileCount]
+	and a
+	jr z, .no_damage
+	ld b, a
+	jr .got_hits
+
+.double_hit
+	ld b, 2
+.got_hits
+	push bc
+	call .regular_damage
+	pop bc
+	; wCurDamage *= b, at most $ffff
+	ld hl, wCurDamage
+	ld a, [hli]
+	ld e, [hl]
+	ld d, a
+	ld hl, 0
+.multiply_loop
+	add hl, de
+	jr c, .max_damage
+	dec b
+	jr nz, .multiply_loop
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
+	ret
+
+.max_damage
+	ld a, $ff
+	ld [wCurDamage], a
+	ld [wCurDamage + 1], a
+	ret
+
+.endeavor
+	; the player's HP minus the enemy's (and it fails unless that's above 0)
+	ld a, [wEnemyMonHP + 1]
+	ld c, a
+	ld a, [wBattleMonHP + 1]
+	sub c
+	ld c, a
+	ld a, [wEnemyMonHP]
+	ld b, a
+	ld a, [wBattleMonHP]
+	sbc b
+	jr c, .no_damage
+	ld [wCurDamage], a
+	ld a, c
+	ld [wCurDamage + 1], a
+	ret
+
+.no_damage
+	xor a
+	ld [wCurDamage], a
+	ld [wCurDamage + 1], a
+	ret
 
 INCLUDE "data/battle/ai/constant_damage_effects.asm"
 
@@ -3182,7 +3509,7 @@ AI_Status:
 	push bc
 	push de
 	call SetEnemyTurn
-	farcall BattleCheckTypeMatchup
+	farcall AIBattleCheckTypeMatchup
 	pop de
 	pop bc
 	pop hl
