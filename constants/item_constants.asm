@@ -148,6 +148,44 @@
 	const ITEM_DC      ; 008C
 	const ITEM_C3      ; 008D
 	const ITEM_FA      ; 008E
+; Type Gems (Gen 5): a move of the gem's type gets 1.5x power once
+	const NORMAL_GEM   ; 008F
+	const FIGHTING_GEM ; 0090
+	const FLYING_GEM   ; 0091
+	const POISON_GEM   ; 0092
+	const GROUND_GEM   ; 0093
+	const ROCK_GEM     ; 0094
+	const BUG_GEM      ; 0095
+	const GHOST_GEM    ; 0096
+	const STEEL_GEM    ; 0097
+	const FIRE_GEM     ; 0098
+	const WATER_GEM    ; 0099
+	const GRASS_GEM    ; 009A
+	const ELECTRIC_GEM ; 009B
+	const PSYCHIC_GEM  ; 009C
+	const ICE_GEM      ; 009D
+	const DRAGON_GEM   ; 009E
+	const DARK_GEM     ; 009F
+; Gen 4+ held items
+	const WISE_GLASSES   ; 00A0
+	const MUSCLE_BAND    ; 00A1
+	const BLACK_SLUDGE   ; 00A2
+	const LOADED_DICE    ; 00A3
+	const BIG_ROOT       ; 00A4
+	const AIR_BALLOON    ; 00A5
+	const ROCKY_HELMET   ; 00A6
+	const BOXING_GLOVES  ; 00A7
+	const WIDE_LENS      ; 00A8
+	const SAFETY_GOGGLES ; 00A9
+	const LIGHT_CLAY     ; 00AA
+	const WHITE_HERB     ; 00AB
+	const SHELL_BELL     ; 00AC
+	const EXPERT_BELT    ; 00AD
+	const FOCUS_SASH     ; 00AE
+	const DAMP_ROCK      ; 00AF
+	const HEAT_ROCK      ; 00B0
+	const SMOOTH_ROCK    ; 00B1
+	const ICY_ROCK       ; 00B2
 DEF NUM_ITEM_POCKET EQU const_value - 1
 
 	const_align 8 ; Key items assume the value of HIGH(FIRST_KEY_ITEM) when storing in bag.
@@ -221,6 +259,30 @@ DEF FIRST_BERRY_ITEM EQU const_value
 	const MYSTERYBERRY ; 030E
 	const BERRY        ; 030F
 	const GOLD_BERRY   ; 0310
+	const OCCA_BERRY   ; 0311
+	const PASSHO_BERRY ; 0312
+	const WACAN_BERRY  ; 0313
+	const RINDO_BERRY  ; 0314
+	const YACHE_BERRY  ; 0315
+	const CHOPLE_BERRY ; 0316
+	const KEBIA_BERRY  ; 0317
+	const SHUCA_BERRY  ; 0318
+	const COBA_BERRY   ; 0319
+	const PAYAPA_BERRY ; 031A
+	const TANGU_BERRY  ; 031B
+	const CHARTI_BERRY ; 031C
+	const KASIB_BERRY  ; 031D
+	const HABAN_BERRY  ; 031E
+	const COLBUR_BERRY ; 031F
+	const BABIRI_BERRY ; 0320
+	const KEE_BERRY    ; 0321
+	const MARAG_BERRY  ; 0322
+	const LIECHI_BERRY ; 0323
+	const GANLON_BERRY ; 0324
+	const SALAC_BERRY  ; 0325
+	const PETAYA_BERRY ; 0326
+	const APICOT_BERRY ; 0327
+	const STARF_BERRY  ; 0328
 DEF NUM_BERRY_ITEM_POCKET EQU const_value - FIRST_BERRY_ITEM
 assert NUM_BERRY_ITEM_POCKET <= $ff
 

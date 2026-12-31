@@ -153,6 +153,42 @@ ItemDescriptions1:
 	dw QuestionMarkDesc ; 008C
 	dw QuestionMarkDesc ; 008D
 	dw QuestionMarkDesc ; 008E
+	dw NormalGemDesc    ; 008F
+	dw FightingGemDesc  ; 0090
+	dw FlyingGemDesc    ; 0091
+	dw PoisonGemDesc    ; 0092
+	dw GroundGemDesc    ; 0093
+	dw RockGemDesc      ; 0094
+	dw BugGemDesc       ; 0095
+	dw GhostGemDesc     ; 0096
+	dw SteelGemDesc     ; 0097
+	dw FireGemDesc      ; 0098
+	dw WaterGemDesc     ; 0099
+	dw GrassGemDesc     ; 009A
+	dw ElectricGemDesc  ; 009B
+	dw PsychicGemDesc   ; 009C
+	dw IceGemDesc       ; 009D
+	dw DragonGemDesc    ; 009E
+	dw DarkGemDesc      ; 009F
+	dw WiseGlassesDesc  ; 00A0
+	dw MuscleBandDesc   ; 00A1
+	dw BlackSludgeDesc  ; 00A2
+	dw LoadedDiceDesc   ; 00A3
+	dw BigRootDesc      ; 00A4
+	dw AirBalloonDesc   ; 00A5
+	dw RockyHelmetDesc  ; 00A6
+	dw BoxingGlovesDesc ; 00A7
+	dw WideLensDesc     ; 00A8
+	dw SafetyGogglesDesc ; 00A9
+	dw LightClayDesc    ; 00AA
+	dw WhiteHerbDesc    ; 00AB
+	dw ShellBellDesc    ; 00AC
+	dw ExpertBeltDesc   ; 00AD
+	dw FocusSashDesc    ; 00AE
+	dw DampRockDesc     ; 00AF
+	dw HeatRockDesc     ; 00B0
+	dw SmoothRockDesc   ; 00B1
+	dw IcyRockDesc      ; 00B2
 .IndirectEnd:
 
 ItemDescriptionsKeyItems:
@@ -221,6 +257,30 @@ ItemDescriptionsBerries:
 	dw MysteryBerryDesc ; 030E
 	dw BerryDesc        ; 030F
 	dw GoldBerryDesc    ; 0310
+	dw OccaBerryDesc    ; 0311
+	dw PasshoBerryDesc  ; 0312
+	dw WacanBerryDesc   ; 0313
+	dw RindoBerryDesc   ; 0314
+	dw YacheBerryDesc   ; 0315
+	dw ChopleBerryDesc  ; 0316
+	dw KebiaBerryDesc   ; 0317
+	dw ShucaBerryDesc   ; 0318
+	dw CobaBerryDesc    ; 0319
+	dw PayapaBerryDesc  ; 031A
+	dw TanguBerryDesc   ; 031B
+	dw ChartiBerryDesc  ; 031C
+	dw KasibBerryDesc   ; 031D
+	dw HabanBerryDesc   ; 031E
+	dw ColburBerryDesc  ; 031F
+	dw BabiriBerryDesc  ; 0320
+	dw KeeBerryDesc     ; 0321
+	dw MaragBerryDesc   ; 0322
+	dw LiechiBerryDesc  ; 0323
+	dw GanlonBerryDesc  ; 0324
+	dw SalacBerryDesc   ; 0325
+	dw PetayaBerryDesc  ; 0326
+	dw ApicotBerryDesc  ; 0327
+	dw StarfBerryDesc   ; 0328
 .IndirectEnd:
 
 BrightpowderDesc:
@@ -257,7 +317,7 @@ DiveBallDesc:
 
 NestBallDesc:
 	db   "A BALL for catch-"
-	next "ing weaker #MON.@"
+	next "ing weak #MON.@"
 
 RepeatBallDesc:
 	db   "A BALL for #MON"
@@ -612,7 +672,7 @@ TinyMushroomDesc:
 
 BigMushroomDesc:
 	db   "A rare mushroom."
-	next "Sell high.@"
+	next "PARAS love it.@"
 
 SilverPowderDesc:
 	db   "Powers up bug-type"
@@ -862,8 +922,104 @@ BerryDesc:
 	next "item. (10HP, HOLD)@"
 
 GoldBerryDesc:
-	db   "A self-restore"
-	next "item. (30HP, HOLD)@"
+	db   "Restores 1/4 of"
+	next "max HP. (HOLD)@"
+
+OccaBerryDesc:
+	db   "Weakens one super-"
+	next "effective FIRE@"
+
+PasshoBerryDesc:
+	db   "Weakens one super-"
+	next "effective WATER@"
+
+WacanBerryDesc:
+	db   "Weakens one super-"
+	next "effective ELECTRIC@"
+
+RindoBerryDesc:
+	db   "Weakens one super-"
+	next "effective GRASS@"
+
+YacheBerryDesc:
+	db   "Weakens one super-"
+	next "effective ICE@"
+
+ChopleBerryDesc:
+	db   "Weakens one super-"
+	next "effective FIGHTING@"
+
+KebiaBerryDesc:
+	db   "Weakens one super-"
+	next "effective POISON@"
+
+ShucaBerryDesc:
+	db   "Weakens one super-"
+	next "effective GROUND@"
+
+CobaBerryDesc:
+	db   "Weakens one super-"
+	next "effective FLYING@"
+
+PayapaBerryDesc:
+	db   "Weakens one super-"
+	next "effective PSYCHIC@"
+
+TanguBerryDesc:
+	db   "Weakens one super-"
+	next "effective BUG@"
+
+ChartiBerryDesc:
+	db   "Weakens one super-"
+	next "effective ROCK@"
+
+KasibBerryDesc:
+	db   "Weakens one super-"
+	next "effective GHOST@"
+
+HabanBerryDesc:
+	db   "Weakens one super-"
+	next "effective DRAGON@"
+
+ColburBerryDesc:
+	db   "Weakens one super-"
+	next "effective DARK@"
+
+BabiriBerryDesc:
+	db   "Weakens one super-"
+	next "effective STEEL@"
+
+KeeBerryDesc:
+	db   "Hit by a physical"
+	next "move: DEFENSE up.@"
+
+MaragBerryDesc:
+	db   "Hit by a special"
+	next "move: SPCL.DEF up.@"
+
+LiechiBerryDesc:
+	db   "Raises ATTACK in a"
+	next "pinch. (HOLD)@"
+
+GanlonBerryDesc:
+	db   "Raises DEFENSE in"
+	next "a pinch. (HOLD)@"
+
+SalacBerryDesc:
+	db   "Raises SPEED in a"
+	next "pinch. (HOLD)@"
+
+PetayaBerryDesc:
+	db   "Raises SPCL.ATK in"
+	next "a pinch. (HOLD)@"
+
+ApicotBerryDesc:
+	db   "Raises SPCL.DEF in"
+	next "a pinch. (HOLD)@"
+
+StarfBerryDesc:
+	db   "Sharply raises a"
+	next "stat in a pinch.@"
 
 SquirtBottleDesc:
 	db   "A bottle used for"
@@ -915,3 +1071,147 @@ MusicMailDesc:
 MirageMailDesc:
 	db   "MEW-print MAIL."
 	next "(HOLD)@"
+
+NormalGemDesc:
+	db   "Boosts a normal"
+	next "move once. (HOLD)@"
+
+FightingGemDesc:
+	db   "Boosts a fighting"
+	next "move once. (HOLD)@"
+
+FlyingGemDesc:
+	db   "Boosts a flying"
+	next "move once. (HOLD)@"
+
+PoisonGemDesc:
+	db   "Boosts a poison"
+	next "move once. (HOLD)@"
+
+GroundGemDesc:
+	db   "Boosts a ground"
+	next "move once. (HOLD)@"
+
+RockGemDesc:
+	db   "Boosts a rock"
+	next "move once. (HOLD)@"
+
+BugGemDesc:
+	db   "Boosts a bug"
+	next "move once. (HOLD)@"
+
+GhostGemDesc:
+	db   "Boosts a ghost"
+	next "move once. (HOLD)@"
+
+SteelGemDesc:
+	db   "Boosts a steel"
+	next "move once. (HOLD)@"
+
+FireGemDesc:
+	db   "Boosts a fire"
+	next "move once. (HOLD)@"
+
+WaterGemDesc:
+	db   "Boosts a water"
+	next "move once. (HOLD)@"
+
+GrassGemDesc:
+	db   "Boosts a grass"
+	next "move once. (HOLD)@"
+
+ElectricGemDesc:
+	db   "Boosts an electric"
+	next "move once. (HOLD)@"
+
+PsychicGemDesc:
+	db   "Boosts a psychic"
+	next "move once. (HOLD)@"
+
+IceGemDesc:
+	db   "Boosts an ice"
+	next "move once. (HOLD)@"
+
+DragonGemDesc:
+	db   "Boosts a dragon"
+	next "move once. (HOLD)@"
+
+DarkGemDesc:
+	db   "Boosts a dark"
+	next "move once. (HOLD)@"
+
+WiseGlassesDesc:
+	db   "Powers up special"
+	next "moves. (HOLD)@"
+
+MuscleBandDesc:
+	db   "Powers up physical"
+	next "moves. (HOLD)@"
+
+BlackSludgeDesc:
+	db   "Heals POISON types"
+	next "but hurts others.@"
+
+LoadedDiceDesc:
+	db   "Multi-strike moves"
+	next "hit more. (HOLD)@"
+
+BigRootDesc:
+	db   "Drain moves heal"
+	next "more HP. (HOLD)@"
+
+AirBalloonDesc:
+	db   "GROUND moves miss"
+	next "until it is hit.@"
+
+RockyHelmetDesc:
+	db   "Hurts foes that"
+	next "touch it. (HOLD)@"
+
+BoxingGlovesDesc:
+	db   "Powers up punching"
+	next "moves. (HOLD)@"
+
+WideLensDesc:
+	db   "Raises accuracy"
+	next "of moves. (HOLD)@"
+
+SafetyGogglesDesc:
+	db   "Blocks weather and"
+	next "powder. (HOLD)@"
+
+LightClayDesc:
+	db   "Barrier moves last"
+	next "longer. (HOLD)@"
+
+WhiteHerbDesc:
+	db   "Restores lowered"
+	next "stats once. (HOLD)@"
+
+ShellBellDesc:
+	db   "Restores HP by"
+	next "dealing damage.@"
+
+ExpertBeltDesc:
+	db   "Powers up super-"
+	next "effective moves.@"
+
+FocusSashDesc:
+	db   "Endures one KO hit"
+	next "at full HP. (HOLD)@"
+
+DampRockDesc:
+	db   "Makes RAIN DANCE"
+	next "last longer.@"
+
+HeatRockDesc:
+	db   "Makes SUNNY DAY"
+	next "last longer.@"
+
+SmoothRockDesc:
+	db   "Makes SANDSTORM"
+	next "last longer.@"
+
+IcyRockDesc:
+	db   "Makes HAIL last"
+	next "longer. (HOLD)@"

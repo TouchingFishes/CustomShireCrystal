@@ -142,6 +142,42 @@ ItemNames::
 	li "TERU-SAMA"    ; 008C
 	li "TERU-SAMA"    ; 008D
 	li "TERU-SAMA"    ; 008E
+	li "NORMAL GEM"   ; 008F
+	li "FIGHTING GEM" ; 0090
+	li "FLYING GEM"   ; 0091
+	li "POISON GEM"   ; 0092
+	li "GROUND GEM"   ; 0093
+	li "ROCK GEM"     ; 0094
+	li "BUG GEM"      ; 0095
+	li "GHOST GEM"    ; 0096
+	li "STEEL GEM"    ; 0097
+	li "FIRE GEM"     ; 0098
+	li "WATER GEM"    ; 0099
+	li "GRASS GEM"    ; 009A
+	li "ELECTRIC GEM" ; 009B
+	li "PSYCHIC GEM"  ; 009C
+	li "ICE GEM"      ; 009D
+	li "DRAGON GEM"   ; 009E
+	li "DARK GEM"     ; 009F
+	li "WISE GLASSES" ; 00A0
+	li "MUSCLE BAND"  ; 00A1
+	li "BLACK SLUDGE" ; 00A2
+	li "LOADED DICE"  ; 00A3
+	li "BIG ROOT"     ; 00A4
+	li "AIR BALLOON"  ; 00A5
+	li "ROCKY HELMET" ; 00A6
+	li "BOXINGGLOVES" ; 00A7
+	li "WIDE LENS"    ; 00A8
+	li "SAFE GOGGLES" ; 00A9
+	li "LIGHT CLAY"   ; 00AA
+	li "WHITE HERB"   ; 00AB
+	li "SHELL BELL"   ; 00AC
+	li "EXPERT BELT"  ; 00AD
+	li "FOCUS SASH"   ; 00AE
+	li "DAMP ROCK"    ; 00AF
+	li "HEAT ROCK"    ; 00B0
+	li "SMOOTH ROCK"  ; 00B1
+	li "ICY ROCK"     ; 00B2
 	assert_list_length NUM_ITEM_POCKET
 
 KeyItemNames::
@@ -213,4 +249,28 @@ BerryNames::
 	li "MYSTERYBERRY" ; 030E
 	li "BERRY"        ; 030F
 	li "GOLD BERRY"   ; 0310
+	li "OCCA BERRY"   ; 0311
+	li "PASSHO BERRY" ; 0312
+	li "WACAN BERRY"  ; 0313
+	li "RINDO BERRY"  ; 0314
+	li "YACHE BERRY"  ; 0315
+	li "CHOPLE BERRY" ; 0316
+	li "KEBIA BERRY"  ; 0317
+	li "SHUCA BERRY"  ; 0318
+	li "COBA BERRY"   ; 0319
+	li "PAYAPA BERRY" ; 031A
+	li "TANGU BERRY"  ; 031B
+	li "CHARTI BERRY" ; 031C
+	li "KASIB BERRY"  ; 031D
+	li "HABAN BERRY"  ; 031E
+	li "COLBUR BERRY" ; 031F
+	li "BABIRI BERRY" ; 0320
+	li "KEE BERRY"    ; 0321
+	li "MARAG BERRY"  ; 0322
+	li "LIECHI BERRY" ; 0323
+	li "GANLON BERRY" ; 0324
+	li "SALAC BERRY"  ; 0325
+	li "PETAYA BERRY" ; 0326
+	li "APICOT BERRY" ; 0327
+	li "STARF BERRY"  ; 0328
 	assert_list_length NUM_BERRY_ITEM_POCKET

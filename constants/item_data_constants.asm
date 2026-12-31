@@ -49,7 +49,7 @@ DEF NUM_POCKETS EQU const_value
 DEF MAX_ITEMS     EQU 40
 DEF MAX_BALLS     EQU 12
 DEF MAX_KEY_ITEMS EQU 25
-DEF MAX_BERRIES   EQU 17
+DEF MAX_BERRIES   EQU 48
 DEF MAX_PC_ITEMS  EQU 50
 
 DEF MAX_ITEM_STACK EQU 99
@@ -147,3 +147,24 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 	const HELD_BRIGHTPOWDER
 	const_skip
 	const HELD_FOCUS_BAND
+	const HELD_TYPE_GEM ; parameter = the type (Type Gems)
+	const HELD_WISE_GLASSES
+	const HELD_MUSCLE_BAND
+	const HELD_BLACK_SLUDGE
+	const HELD_LOADED_DICE
+	const HELD_BIG_ROOT
+	const HELD_AIR_BALLOON
+	const HELD_ROCKY_HELMET
+	const HELD_PUNCH_BOOST
+	const HELD_WIDE_LENS
+	const HELD_SAFETY_GOGGLES
+	const HELD_LIGHT_CLAY
+	const HELD_WHITE_HERB
+	const HELD_SHELL_BELL
+	const HELD_EXPERT_BELT
+	const HELD_FOCUS_SASH
+	const HELD_WEATHER_ROCK
+	const HELD_BIG_MUSHROOM ; Leftovers for the Paras line
+	const HELD_RESIST_BERRY   ; parameter = the type: halves a super-effective hit of it
+	const HELD_HIT_STAT_BERRY ; parameter = DEFENSE (physical hit) or SP_DEFENSE (special hit)
+	const HELD_RANDOM_STAT_UP ; Starf Berry

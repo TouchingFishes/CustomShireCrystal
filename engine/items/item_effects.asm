@@ -173,6 +173,42 @@ ItemEffects1:
 	dw NoEffect            ; ITEM_DC
 	dw NoEffect            ; ITEM_C3
 	dw NoEffect            ; ITEM_FA
+	dw NoEffect            ; NORMAL_GEM
+	dw NoEffect            ; FIGHTING_GEM
+	dw NoEffect            ; FLYING_GEM
+	dw NoEffect            ; POISON_GEM
+	dw NoEffect            ; GROUND_GEM
+	dw NoEffect            ; ROCK_GEM
+	dw NoEffect            ; BUG_GEM
+	dw NoEffect            ; GHOST_GEM
+	dw NoEffect            ; STEEL_GEM
+	dw NoEffect            ; FIRE_GEM
+	dw NoEffect            ; WATER_GEM
+	dw NoEffect            ; GRASS_GEM
+	dw NoEffect            ; ELECTRIC_GEM
+	dw NoEffect            ; PSYCHIC_GEM
+	dw NoEffect            ; ICE_GEM
+	dw NoEffect            ; DRAGON_GEM
+	dw NoEffect            ; DARK_GEM
+	dw NoEffect            ; WISE_GLASSES
+	dw NoEffect            ; MUSCLE_BAND
+	dw NoEffect            ; BLACK_SLUDGE
+	dw NoEffect            ; LOADED_DICE
+	dw NoEffect            ; BIG_ROOT
+	dw NoEffect            ; AIR_BALLOON
+	dw NoEffect            ; ROCKY_HELMET
+	dw NoEffect            ; BOXING_GLOVES
+	dw NoEffect            ; WIDE_LENS
+	dw NoEffect            ; SAFETY_GOGGLES
+	dw NoEffect            ; LIGHT_CLAY
+	dw NoEffect            ; WHITE_HERB
+	dw NoEffect            ; SHELL_BELL
+	dw NoEffect            ; EXPERT_BELT
+	dw NoEffect            ; FOCUS_SASH
+	dw NoEffect            ; DAMP_ROCK
+	dw NoEffect            ; HEAT_ROCK
+	dw NoEffect            ; SMOOTH_ROCK
+	dw NoEffect            ; ICY_ROCK
 .IndirectEnd:
 
 ItemEffectsKeyItems:
@@ -241,6 +277,30 @@ ItemEffectsBerries:
 	dw RestorePPEffect     ; MYSTERYBERRY
 	dw RestoreHPEffect     ; BERRY
 	dw RestoreHPEffect     ; GOLD_BERRY
+	dw NoEffect            ; OCCA_BERRY
+	dw NoEffect            ; PASSHO_BERRY
+	dw NoEffect            ; WACAN_BERRY
+	dw NoEffect            ; RINDO_BERRY
+	dw NoEffect            ; YACHE_BERRY
+	dw NoEffect            ; CHOPLE_BERRY
+	dw NoEffect            ; KEBIA_BERRY
+	dw NoEffect            ; SHUCA_BERRY
+	dw NoEffect            ; COBA_BERRY
+	dw NoEffect            ; PAYAPA_BERRY
+	dw NoEffect            ; TANGU_BERRY
+	dw NoEffect            ; CHARTI_BERRY
+	dw NoEffect            ; KASIB_BERRY
+	dw NoEffect            ; HABAN_BERRY
+	dw NoEffect            ; COLBUR_BERRY
+	dw NoEffect            ; BABIRI_BERRY
+	dw NoEffect            ; KEE_BERRY
+	dw NoEffect            ; MARAG_BERRY
+	dw NoEffect            ; LIECHI_BERRY
+	dw NoEffect            ; GANLON_BERRY
+	dw NoEffect            ; SALAC_BERRY
+	dw NoEffect            ; PETAYA_BERRY
+	dw NoEffect            ; APICOT_BERRY
+	dw NoEffect            ; STARF_BERRY
 .IndirectEnd:
 
 PokeBallEffect:
